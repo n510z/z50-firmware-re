@@ -1,0 +1,73 @@
+BTSCAN v4
+pending code=0x0000FFFF
+  svc flags=00 power=0 last init answer=0000 p1=00000000 p2=00000000
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+start A: classic only
+  callback=1 ok=00000000 ms=808
+  svc flags=00 power=1 last init answer=0000 p1=00000000 p2=00000000
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+call BluetoothService stop
+stop done=0x00000001
+  svc flags=00 power=1 last init answer=0000 p1=00000000 p2=00000000
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+start C1: LE only
+  callback=1 ok=00000000 ms=404
+  svc flags=02 power=1 last init answer=7000 p1=00000001 p2=00000000
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+start C2: classic on top of LE
+  callback=1 ok=00000000 ms=808
+  svc flags=02 power=1 last init answer=7000 p1=00000001 p2=00000000
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+call BluetoothService stop
+stop done=0x00000001
+  svc flags=00 power=1 last init answer=7001 p1=00000001 p2=00000000
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+start B: classic and LE in one request
+  callback=1 ok=00000000 ms=1212
+  svc flags=02 power=1 last init answer=7000 p1=00000001 p2=00000000
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+call CAM_Inquiry
+inquiry ret=0x00000002
+scan 1 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 2 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 3 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 4 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 5 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 6 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 7 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 8 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 9 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 10 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 11 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+scan 12 ret=2 complete=0 status=00000000 devices=0
+ msg 100E p1=00000016 p2=00000000
+leaving
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+ msg 100E p1=00000016 p2=00000000
+pending code=0x0000FFFF
+call BluetoothService stop
+stop done=0x00000001
+  svc flags=00 power=1 last init answer=7001 p1=00000001 p2=00000000
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+exit

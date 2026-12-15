@@ -1,0 +1,14 @@
+# Power state 8 (vtable 0x11d28b98, entry 0x1006a148) methods and APPCTL dispatch, stock Z50 C2.60.
+0x1006a149 ps8_entry
+0x1006a25f ps8_m08
+0x1006a499 ps8_m1c
+0x1006a565 ps8_m20
+0x1006a629 ps8_m3c
+0x1006a639 ps8_m44
+0x1006a67f ps8_m48
+0x1006a6a5 ps8_m4c
+0x1005c8a9 appctl_handler
+0x1005d4e1 appctl_event_switch
+0x10099ec9 power_post_event
+0x10201301 mode_final_stage
+0x1020146f mode_stage_select

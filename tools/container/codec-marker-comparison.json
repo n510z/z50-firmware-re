@@ -1,0 +1,90 @@
+{
+  "Z_50_0260": {
+    "AHevcDriver": [],
+    "HevcSem0": [],
+    "HEVC_0": [],
+    "HEVC_1": [],
+    "eDSID_Setting_H265Mov10bitToneMode": [],
+    "H264EV1": [
+      "0x29ee20"
+    ],
+    "vdi_allocate_common_memory": [],
+    "vdi_allocate_dma_memory": [],
+    "VCE_BIN_PIC_PARAM": [],
+    "ENC_SET_PARAM": [],
+    "INIT_VPU": [],
+    "hevc_vcore_irq": []
+  },
+  "Z_8_0312": {
+    "AHevcDriver": [
+      "0x4ccbefb"
+    ],
+    "HevcSem0": [
+      "0x14f384c"
+    ],
+    "HEVC_0": [
+      "0x4ccde61"
+    ],
+    "HEVC_1": [
+      "0x4ccde7d"
+    ],
+    "eDSID_Setting_H265Mov10bitToneMode": [
+      "0x401ba33"
+    ],
+    "H264EV1": [],
+    "vdi_allocate_common_memory": [
+      "0x14f3a3c"
+    ],
+    "vdi_allocate_dma_memory": [
+      "0x14f3af0"
+    ],
+    "VCE_BIN_PIC_PARAM": [
+      "0x14f6419"
+    ],
+    "ENC_SET_PARAM": [
+      "0x14f5094"
+    ],
+    "INIT_VPU": [
+      "0x14f508b"
+    ],
+    "hevc_vcore_irq": [
+      "0x28e9a0c"
+    ]
+  },
+  "Z_9_0533": {
+    "AHevcDriver": [
+      "0x4ccf4cb"
+    ],
+    "HevcSem0": [
+      "0x14ad8ac"
+    ],
+    "HEVC_0": [
+      "0x4cd1975"
+    ],
+    "HEVC_1": [
+      "0x4cd1991"
+    ],
+    "eDSID_Setting_H265Mov10bitToneMode": [
+      "0x33d8f32"
+    ],
+    "H264EV1": [],
+    "vdi_allocate_common_memory": [
+      "0x14ada9c"
+    ],
+    "vdi_allocate_dma_memory": [
+      "0x14adb50"
+    ],
+    "VCE_BIN_PIC_PARAM": [
+      "0x14b0479"
+    ],
+    "ENC_SET_PARAM": [
+      "0x14af0f4"
+    ],
+    "INIT_VPU": [
+      "0x14af0eb"
+    ],
+    "hevc_vcore_irq": [
+      "0x1dc605c"
+    ]
+  }
+}

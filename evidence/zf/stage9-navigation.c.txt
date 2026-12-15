@@ -1,0 +1,4791 @@
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df142 (size 0x22)
+ * Module:    drivers/tg
+ * Name:      FUN_100df142 (auto)
+ * Signature: undefined __stdcall FUN_100df142(undefined4 param_1, int param_2)
+ * Callees:   0   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100d/100df142_FUN_100df142.c
+ */
+
+
+/* WARNING: Removing unreachable block (ram,0x100e13b4) */
+
+undefined4 FUN_100df142(undefined4 param_1,int param_2)
+
+{
+  if (param_2 == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x100e13c4. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(int *)(param_2 + 0x14) + 4))(0x42183081,param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df13c (size 0x6)
+ * Module:    drivers/tg
+ * Name:      FUN_100df13c (auto)
+ * Signature: undefined __stdcall FUN_100df13c(undefined4 param_1, int param_2)
+ * Callees:   0   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100d/100df13c_FUN_100df13c.c
+ */
+
+
+/* WARNING: Removing unreachable block (ram,0x100e13bc) */
+
+undefined4 FUN_100df13c(undefined4 param_1,int param_2)
+
+{
+  if (param_2 == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x100e13c4. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(int *)(param_2 + 0x14) + 8))(0x42183082,param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df112 (size 0x2a)
+ * Module:    drivers/tg
+ * Name:      FUN_100df112 (auto)
+ * Signature: undefined __stdcall FUN_100df112(void)
+ * Callees:   4   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df112_FUN_100df112.c
+ */
+
+
+undefined4 FUN_100df112(void)
+
+{
+  char *pcVar1;
+  
+  pcVar1 = (char *)FUN_101eea86(0x69);
+  FUN_101ee9a0((int *)0xc1d86da0,0x100df02b,pcVar1);
+  FUN_10172c64((int *)0xc1d86da0,0);
+  FUN_10172e9c((int *)0xc1d86dd0,(undefined1 *)0x0);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df198 (size 0x8)
+ * Module:    drivers/tg
+ * Name:      FUN_100df198 (auto)
+ * Signature: undefined __stdcall FUN_100df198(void)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df198_FUN_100df198.c
+ */
+
+
+undefined4 FUN_100df198(void)
+
+{
+  FUN_101ee9c2((int *)0xc1d86da0);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df180 (size 0x1e)
+ * Module:    drivers/tg
+ * Name:      FUN_100df180 (auto)
+ * Signature: undefined __stdcall FUN_100df180(void)
+ * Callees:   2   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df180_FUN_100df180.c
+ */
+
+
+undefined4 FUN_100df180(void)
+
+{
+  FUN_101198ec(0x100df149);
+  FUN_101198f2(0x100df143);
+  DAT_c180af08 = 0x100df13d;
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df1c6 (size 0x6)
+ * Module:    drivers/tg
+ * Name:      FUN_100df1c6 (auto)
+ * Signature: undefined __stdcall FUN_100df1c6(uint param_1, int param_2)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df1c6_FUN_100df1c6.c
+ */
+
+
+undefined4 FUN_100df1c6(uint param_1,int param_2)
+
+{
+  FUN_1011a088(param_1,param_2,1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df1a0 (size 0x1e)
+ * Module:    drivers/tg
+ * Name:      FUN_100df1a0 (auto)
+ * Signature: undefined __stdcall FUN_100df1a0(T_MSG * param_1)
+ * Callees:   3   Callers: 3
+ * Source:    z50-ghidra/export3l/c/100d/100df1a0_FUN_100df1a0.c
+ */
+
+
+undefined4 FUN_100df1a0(T_MSG *param_1)
+
+{
+  FUN_10172f44((int *)0xc1d86dd0);
+  FUN_101ee9c8(-0x3e279260,param_1);
+  FUN_10172f3e((int *)0xc1d86dd0);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df148 (size 0x38)
+ * Module:    drivers/tg
+ * Name:      FUN_100df148 (auto)
+ * Signature: undefined __stdcall FUN_100df148(undefined4 param_1, int param_2)
+ * Callees:   0   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100d/100df148_FUN_100df148.c
+ */
+
+
+undefined4 FUN_100df148(undefined4 param_1,int param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  
+  iVar1 = *(int *)(param_2 + 0x10);
+  uVar2 = 0;
+  if (iVar1 == 0x42183081) {
+    uVar2 = 0x42183081;
+  }
+  else if (iVar1 == 0x42183082) {
+    uVar2 = 0x42183082;
+  }
+  else if (iVar1 == 0x42183083) {
+    uVar2 = 0x42183083;
+  }
+  else if (iVar1 == 0x42183084) {
+    uVar2 = 0x42183084;
+  }
+                    /* WARNING: Could not recover jumptable at 0x100df17e. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(param_2 + 0xc))(uVar2,*(undefined4 *)(param_2 + 0x18));
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df1f6 (size 0xa)
+ * Module:    drivers/tg
+ * Name:      FUN_100df1f6 (auto)
+ * Signature: undefined4 __stdcall FUN_100df1f6(int param_1, uint param_2)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df1f6_FUN_100df1f6.c
+ */
+
+
+undefined4 FUN_100df1f6(int param_1,uint param_2)
+
+{
+  FUN_1011a64e(param_1,param_2);
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df200 (size 0xa)
+ * Module:    drivers/tg
+ * Name:      FUN_100df200 (auto)
+ * Signature: undefined4 __stdcall FUN_100df200(int param_1, int param_2)
+ * Callees:   1   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100d/100df200_FUN_100df200.c
+ */
+
+
+undefined4 FUN_100df200(int param_1,int param_2)
+
+{
+  FUN_1011a65a(param_1,param_2);
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df1be (size 0x4)
+ * Module:    drivers/tg
+ * Name:      thunk_100df1be_FUN_1011a482 [S] (rtti)
+ * Note:     sig: undefined thunk_FUN_1011a482(void); callers=1
+ * Signature: undefined __stdcall thunk_FUN_1011a482(int param_1)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df1be_thunk_FUN_1011a482.c
+ */
+
+
+undefined4 thunk_100df1be_FUN_1011a482(int param_1)
+
+{
+  int iStack_8;
+  
+  iStack_8 = -1;
+  FUN_1011a2a4(param_1,&iStack_8);
+  FUN_101906f8(*(int *)(iStack_8 * 4 + -0x3e2791f0),2,*(undefined4 *)(iStack_8 * 0x30 + -0x3e2788b4)
+              );
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df20a (size 0xa)
+ * Module:    drivers/tg
+ * Name:      FUN_100df20a (auto)
+ * Signature: undefined4 __stdcall FUN_100df20a(int param_1, int param_2)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df20a_FUN_100df20a.c
+ */
+
+
+undefined4 FUN_100df20a(int param_1,int param_2)
+
+{
+  FUN_1011a666(param_1,param_2);
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df1d0 (size 0x1e)
+ * Module:    drivers/tg
+ * Name:      FUN_100df1d0 (auto)
+ * Signature: undefined4 __stdcall FUN_100df1d0(uint param_1)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df1d0_FUN_100df1d0.c
+ */
+
+
+undefined4 FUN_100df1d0(uint param_1)
+
+{
+  char cVar1;
+  undefined4 uVar2;
+  
+  uVar2 = 0;
+  cVar1 = FUN_1011a53c(param_1);
+  if (cVar1 != '\0') {
+    if (cVar1 == '\x01') {
+      uVar2 = 1;
+    }
+    else if (cVar1 == '\x02') {
+      uVar2 = 2;
+    }
+  }
+  return uVar2;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df214 (size 0x4)
+ * Module:    drivers/tg
+ * Name:      thunk_100df214_FUN_1011a6d4 [S] (rtti)
+ * Note:     sig: undefined thunk_FUN_1011a6d4(void); callers=2
+ * Signature: undefined __stdcall thunk_FUN_1011a6d4(undefined4 param_1)
+ * Callees:   0   Callers: 2
+ * Source:    z50-ghidra/export3l/c/100d/100df214_thunk_FUN_1011a6d4.c
+ */
+
+
+undefined4 thunk_100df214_FUN_1011a6d4(int param_1)
+
+{
+  FUN_1018d1de(param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df218 (size 0x16)
+ * Module:    drivers/tg
+ * Name:      FUN_100df218 (auto)
+ * Signature: undefined __stdcall FUN_100df218(int param_1, int param_2)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df218_FUN_100df218.c
+ */
+
+
+undefined4 FUN_100df218(int param_1,int param_2)
+
+{
+  *(uint *)(param_2 + 0x10) =
+       *(uint *)(param_2 + 0x10) |
+       1 << *(sbyte *)(param_1 + (uint)*(byte *)(param_2 + 1) * 0x10 + 1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df3e4 (size 0x50)
+ * Module:    drivers/tg
+ * Name:      FUN_100df3e4 (auto)
+ * Signature: char __stdcall FUN_100df3e4(int param_1, byte * param_2, int param_3)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df3e4_FUN_100df3e4.c
+ */
+
+
+char FUN_100df3e4(int param_1,byte *param_2,int param_3)
+
+{
+  char cVar1;
+  uint uVar2;
+  
+  cVar1 = '\0';
+  for (uVar2 = 0; uVar2 < *param_2; uVar2 = uVar2 + 1 & 0xff) {
+    if (((*(char *)(param_1 + uVar2 * 0x10) == '\t') &&
+        (*(char *)(*(int *)(param_2 + 0x1c) + uVar2 * 3) ==
+         *(char *)(*(int *)(param_2 + 0x1c) + (uint)param_2[1] * 3))) &&
+       (*(int *)(*(int *)(param_1 + (uint)param_2[1] * 0x10 + 0xc) + param_3 * 4) != 0xff)) {
+      cVar1 = cVar1 + '\x01';
+    }
+  }
+  return cVar1;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df02a (size 0xe8)
+ * Module:    drivers/tg
+ * Name:      FUN_100df02a (auto)
+ * Signature: undefined __stdcall FUN_100df02a(int param_1)
+ * Callees:   11   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100d/100df02a_FUN_100df02a.c
+ */
+
+
+undefined4 FUN_100df02a(int param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  code *pcVar4;
+  byte extraout_r3;
+  uint local_70;
+  undefined1 local_6c [2];
+  uint auStack_6a [9];
+  int local_44;
+  undefined4 local_40;
+  uint auStack_3c [11];
+  
+  bzero(local_6c,0x30);
+  bzero(auStack_3c,0x28);
+  local_70 = 0xffffffff;
+  FUN_10172f44((int *)0xc1d86dd0);
+  iVar1 = *(int *)(param_1 + 0x10);
+  if (iVar1 == 0x42183081) {
+    iVar1 = FUN_100def20(*(int **)(param_1 + 0x14),(int)auStack_3c,&local_70);
+    if (iVar1 == 1) {
+      pcVar4 = *(code **)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0x18);
+      uVar2 = 0x42183085;
+    }
+    else {
+      if (iVar1 != 2) {
+        iVar1 = *(int *)(param_1 + 0x14);
+        if (*(char *)(iVar1 + 0x38) != '\0') {
+          local_6c[0] = 2;
+        }
+        memcpy_arm(auStack_6a,auStack_3c,0x26,extraout_r3);
+        local_40 = *(undefined4 *)(iVar1 + 0x3c);
+        local_44 = param_1;
+        FUN_10119f6a(local_70,local_6c);
+        FUN_10119fb0(local_70,1);
+        thunk_100def1c_FUN_1011a130(0xffffffff,0,iVar1 + 0x20);
+        goto LAB_100df0e6;
+      }
+      pcVar4 = *(code **)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0x18);
+      uVar2 = 0x42183086;
+    }
+  }
+  else {
+    if (iVar1 == 0x42183082) {
+      iVar1 = FUN_1011a2a4(param_1,(int *)&local_70);
+      if (iVar1 != 0) {
+        FUN_101194a0(local_70);
+        pcVar4 = *(code **)(param_1 + 0xc);
+        uVar3 = *(undefined4 *)(param_1 + 0x18);
+        uVar2 = 0x42183082;
+        goto LAB_100df0e4;
+      }
+    }
+    else {
+      if (iVar1 != 0x42183083) goto LAB_100df0e6;
+      iVar1 = FUN_1011a2a4(param_1,(int *)&local_70);
+      if (iVar1 != 0) {
+        if (*(char *)(*(int *)(param_1 + 0x14) + 0x38) != '\0') {
+          FUN_1011a6c0();
+        }
+        FUN_10119fb0(local_70,0);
+        goto LAB_100df0e6;
+      }
+    }
+    pcVar4 = *(code **)(param_1 + 0xc);
+    uVar2 = 0x42183088;
+    uVar3 = *(undefined4 *)(param_1 + 0x18);
+  }
+LAB_100df0e4:
+  (*pcVar4)(uVar2,uVar3);
+LAB_100df0e6:
+  FUN_10172f3e((int *)0xc1d86dd0);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df22e (size 0x62)
+ * Module:    drivers/tg
+ * Name:      FUN_100df22e (auto)
+ * Signature: undefined8 __stdcall FUN_100df22e(int param_1, byte * param_2)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df22e_FUN_100df22e.c
+ */
+
+
+undefined8 FUN_100df22e(int param_1,byte *param_2)
+
+{
+  char *pcVar1;
+  char cVar2;
+  uint uVar3;
+  int iVar4;
+  undefined8 uVar5;
+  
+  cVar2 = '\0';
+  uVar3 = 0;
+  iVar4 = param_1 + (uint)param_2[1] * 0x10;
+  pcVar1 = *(char **)(iVar4 + 0xc);
+  do {
+    if (*param_2 <= uVar3) {
+switchD_100df25a_caseD_39:
+      cVar2 = '\0';
+switchD_100df25a_default:
+      pcVar1[4] = cVar2;
+      pcVar1[0x10] = cVar2;
+      pcVar1[0x1c] = cVar2;
+      uVar5 = FUN_1011a15e(pcVar1);
+      return uVar5;
+    }
+    if (*(char *)(param_1 + uVar3 * 0x10 + 7) == *(char *)(iVar4 + 2)) {
+      switch(*(undefined1 *)(param_1 + uVar3 * 0x10 + 1)) {
+      case 0x39:
+        goto switchD_100df25a_caseD_39;
+      case 0x3a:
+        cVar2 = '\x01';
+        goto switchD_100df25a_default;
+      case 0x3b:
+        cVar2 = '\x02';
+        goto switchD_100df25a_default;
+      case 0x3c:
+        cVar2 = '\x03';
+        goto switchD_100df25a_default;
+      case 0x3d:
+        cVar2 = '\x04';
+        goto switchD_100df25a_default;
+      case 0x3e:
+        cVar2 = '\x05';
+        goto switchD_100df25a_default;
+      case 0x3f:
+        cVar2 = '\x06';
+        goto switchD_100df25a_default;
+      case 0x40:
+        cVar2 = '\a';
+      _default:
+        goto switchD_100df25a_default;
+      }
+    }
+    uVar3 = uVar3 + 1 & 0xff;
+  } while( true );
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df35a (size 0x8a)
+ * Module:    drivers/tg
+ * Name:      FUN_100df35a (auto)
+ * Signature: undefined1 __stdcall FUN_100df35a(int param_1, byte * param_2, uint param_3, uint param_4)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df35a_FUN_100df35a.c
+ */
+
+
+undefined1 FUN_100df35a(int param_1,byte *param_2,uint param_3,uint param_4)
+
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  
+  uVar2 = 0;
+  do {
+    if (*param_2 <= uVar2) {
+      return 0;
+    }
+    if (*(char *)(param_1 + uVar2 * 0x10) == '\v') {
+      iVar3 = *(int *)(param_2 + 0x1c);
+      if ((*(byte *)(iVar3 + uVar2 * 3 + 2) == param_3) &&
+         (*(byte *)(iVar3 + uVar2 * 3 + 1) == param_4)) {
+        if (uVar2 == 0) {
+          return 0;
+        }
+        uVar1 = 0;
+        while( true ) {
+          if (*param_2 <= uVar1) {
+            return 0;
+          }
+          if ((((uVar2 != uVar1) && (*(char *)(param_1 + uVar1 * 0x10) == '\v')) &&
+              (*(char *)(iVar3 + uVar1 * 3) == *(char *)(iVar3 + uVar2 * 3))) &&
+             (*(byte *)(iVar3 + uVar1 * 3 + 1) == param_4)) break;
+          uVar1 = uVar1 + 1 & 0xff;
+        }
+        return *(undefined1 *)(iVar3 + uVar1 * 3 + 2);
+      }
+    }
+    uVar2 = uVar2 + 1 & 0xff;
+  } while( true );
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df8a4 (size 0x58)
+ * Module:    drivers/tg
+ * Name:      FUN_100df8a4 (auto)
+ * Signature: undefined1 __stdcall FUN_100df8a4(int param_1, byte * param_2, uint param_3, uint param_4, uint param_5)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df8a4_FUN_100df8a4.c
+ */
+
+
+undefined1 FUN_100df8a4(int param_1,byte *param_2,uint param_3,uint param_4,uint param_5)
+
+{
+  uint uVar1;
+  char *pcVar2;
+  
+  uVar1 = 0;
+  do {
+    if (*param_2 <= uVar1) {
+      return 0;
+    }
+    pcVar2 = (char *)(param_1 + uVar1 * 0x10);
+    if (*pcVar2 == '\v') {
+      if (((*(byte *)(*(int *)(param_2 + 0x1c) + uVar1 * 3) == param_4) &&
+          (*(byte *)(*(int *)(param_2 + 0x1c) + uVar1 * 3 + 1) == param_5)) &&
+         ((*(uint *)(*(int *)(pcVar2 + 0xc) + 0x1c) & 0xffffff) >> 0x14 == param_3)) {
+        return *(undefined1 *)(param_1 + uVar1 * 0x10 + 2);
+      }
+    }
+    uVar1 = uVar1 + 1 & 0xff;
+  } while( true );
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df298 (size 0xc2)
+ * Module:    drivers/tg
+ * Name:      FUN_100df298 (auto)
+ * Signature: undefined __stdcall FUN_100df298(int param_1, byte * param_2, uint param_3, uint param_4, int param_5, int param_6)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df298_FUN_100df298.c
+ */
+
+
+undefined4 FUN_100df298(int param_1,byte *param_2,uint param_3,uint param_4,int param_5,int param_6)
+
+{
+  char cVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  char *pcVar6;
+  
+  uVar2 = 0;
+  uVar5 = 0;
+  do {
+    if (*param_2 <= uVar5) {
+      return;
+    }
+    if (param_2[1] != uVar5) {
+      pcVar6 = (char *)(param_1 + uVar5 * 0x10);
+      cVar1 = *pcVar6;
+      if ((((cVar1 == '\x04') || (cVar1 == '\a')) || (cVar1 == '\b')) || (cVar1 == '\t')) {
+        if ((*(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3 + 2) == param_3) &&
+           (*(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3 + 1) == param_4)) {
+          *(char *)(param_5 + uVar2) = pcVar6[2];
+          uVar2 = uVar2 + 1 & 0xff;
+          if (param_6 != 0) {
+            cVar1 = pcVar6[2];
+            for (uVar4 = 0; uVar4 < *param_2; uVar4 = uVar4 + 1 & 0xff) {
+              pcVar6 = (char *)(param_1 + uVar4 * 0x10);
+              if ((*pcVar6 == '\n') &&
+                 (*(char *)(*(int *)(param_2 + 0x1c) + uVar4 * 3 + 2) == cVar1)) {
+                for (uVar3 = 0; uVar3 < *param_2; uVar3 = uVar3 + 1 & 0xff) {
+                  if ((uVar3 != uVar4) && (pcVar6[7] == *(char *)(param_1 + uVar3 * 0x10 + 7))) {
+                    uVar2 = uVar2 - 1 & 0xff;
+                    *(undefined1 *)(param_5 + uVar2) = 0;
+                    break;
+                  }
+                }
+                if (uVar3 < *param_2) break;
+              }
+            }
+          }
+        }
+      }
+    }
+    uVar5 = uVar5 + 1 & 0xff;
+  } while( true );
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df888 (size 0x1c)
+ * Module:    drivers/tg
+ * Name:      FUN_100df888 (auto)
+ * Signature: undefined __stdcall FUN_100df888(void)
+ * Callees:   0   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100d/100df888_FUN_100df888.c
+ */
+
+
+undefined4 FUN_100df888(void)
+
+{
+  char cVar1;
+  undefined1 uVar2;
+  uint uVar3;
+  int iVar4;
+  int unaff_r4;
+  int unaff_r5;
+  byte *unaff_r6;
+  uint unaff_r7;
+  int unaff_r8;
+  uint unaff_r10;
+  
+code_r0x100df888:
+  iVar4 = unaff_r4 + unaff_r7;
+  uVar2 = 3;
+LAB_100df88c:
+  do {
+    *(undefined1 *)(iVar4 + 5) = uVar2;
+    do {
+      unaff_r7 = unaff_r7 + 1 & 0xff;
+      if ((unaff_r10 <= unaff_r7) || (*(char *)(unaff_r8 + unaff_r7) == '\0')) {
+        return;
+      }
+      *(char *)(unaff_r4 + 0x15) = *(char *)(unaff_r4 + 0x15) + '\x01';
+      uVar3 = FUN_100e13c8(unaff_r5,(uint)*(byte *)(unaff_r8 + unaff_r7),(uint)*unaff_r6);
+      cVar1 = *(char *)(unaff_r5 + uVar3 * 0x10 + 1);
+      if (cVar1 == ')') {
+        iVar4 = unaff_r4 + unaff_r7;
+        uVar2 = 2;
+        goto LAB_100df88c;
+      }
+      if (cVar1 == '*') goto code_r0x100df888;
+      if (cVar1 == '+') {
+        iVar4 = unaff_r4 + unaff_r7;
+        uVar2 = 4;
+        goto LAB_100df88c;
+      }
+    } while (cVar1 != ',');
+    iVar4 = unaff_r4 + unaff_r7;
+    uVar2 = 5;
+  } while( true );
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e0026 (size 0xb4)
+ * Module:    core/runtime
+ * Name:      FUN_100e0026 (auto)
+ * Signature: undefined __stdcall FUN_100e0026(int param_1, byte * param_2)
+ * Callees:   5   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e0026_FUN_100e0026.c
+ */
+
+
+undefined4 FUN_100e0026(int param_1,byte *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  undefined1 uVar6;
+  undefined4 uStack_30;
+  byte local_2b;
+  byte local_2a;
+  byte local_29;
+  byte local_28;
+  
+  uVar6 = 8;
+  uVar5 = *(uint *)(param_1 + (uint)param_2[1] * 0x10 + 0xc);
+  bzero(&uStack_30,0x18);
+  uVar3 = FUN_100e13c8(param_1,(uint)*(byte *)(param_1 + (uint)param_2[1] * 0x10 + 3),(uint)*param_2
+                      );
+  uVar3 = (uint)*(byte *)(param_1 + uVar3 * 0x10 + 1);
+  if (uVar3 - 8 < 8) {
+    *(uint *)(uVar5 + 4) = uVar3;
+  }
+  FUN_100df454(param_1,param_2,&uStack_30);
+  uVar4 = *(uint *)(uVar5 + 0x15c);
+  uVar3 = local_2b & 0xf;
+  *(uint *)(uVar5 + 0x15c) = uVar4 & 0xfffffff0 | uVar3;
+  uVar1 = (local_2a & 0xf) << 4;
+  *(uint *)(uVar5 + 0x15c) = uVar4 & 0xffffff00 | uVar3 | uVar1;
+  uVar2 = (local_29 & 0xf) << 8;
+  *(uint *)(uVar5 + 0x15c) = uVar4 & 0xfffff000 | uVar3 | uVar1 | uVar2;
+  *(uint *)(uVar5 + 0x15c) = uVar4 & 0xffff0000 | uVar3 | uVar1 | uVar2 | (local_28 & 0xf) << 0xc;
+  *(uint *)(uVar5 + 0x160) = *(uint *)(uVar5 + 0x160) & 0xfffff0ff;
+  if (*(char *)(param_1 + (uint)param_2[1] * 0x10 + 1) != '#') {
+    uVar6 = 9;
+  }
+  *(undefined1 *)(uVar5 + 0x168) = uVar6;
+  *(undefined1 *)(uVar5 + 0x174) = uVar6;
+  *(undefined1 *)(uVar5 + 0x180) = uVar6;
+  FUN_1011a15e((char *)(uVar5 + 0x164));
+  cache_clean(uVar5,0x18c);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100dfd96 (size 0x122)
+ * Module:    drivers/tg
+ * Name:      FUN_100dfd96 (auto)
+ * Signature: undefined4 __stdcall FUN_100dfd96(char * param_1, int param_2, byte * param_3, undefined1 * param_4, byte param_5)
+ * Callees:   0   Callers: 11
+ * Source:    z50-ghidra/export3l/c/100d/100dfd96_FUN_100dfd96.c
+ */
+
+
+undefined4 FUN_100dfd96(char *param_1,int param_2,byte *param_3,undefined1 *param_4,byte param_5)
+
+{
+  char cVar1;
+  char cVar2;
+  int iVar3;
+  uint uVar4;
+  undefined1 uVar5;
+  uint uVar6;
+  undefined4 uVar7;
+  bool bVar8;
+  
+  uVar6 = 0;
+  uVar7 = 1;
+  *param_3 = 4;
+  uVar4 = 0;
+  if (*param_1 == '\x01') {
+    for (; uVar6 < (byte)param_1[3]; uVar6 = uVar6 + 1 & 0xff) {
+      if (param_1[1] == *(char *)(param_2 + uVar6 * 0x10 + 2)) {
+        iVar3 = param_2 + uVar6 * 0x10;
+        bVar8 = param_1[2] == *(char *)(iVar3 + 3);
+        if (bVar8) {
+          *param_3 = 0;
+        }
+        uVar4 = (uint)bVar8;
+        if (param_1[2] == *(char *)(iVar3 + 4)) {
+          uVar4 = uVar4 | 2;
+          *param_3 = 1;
+        }
+        if (param_1[2] == *(char *)(iVar3 + 5)) {
+          uVar4 = uVar4 | 4;
+          *param_3 = 2;
+        }
+        cVar1 = param_1[2];
+        cVar2 = *(char *)(iVar3 + 6);
+        goto LAB_100dfe6a;
+      }
+    }
+LAB_100dfe84:
+    uVar5 = (undefined1)uVar6;
+    if ((byte)param_1[3] != uVar6) {
+LAB_100dfe8a:
+      if ((((uVar4 == 1) || (uVar4 == 2)) || (uVar4 == 4)) || (uVar4 == 8)) {
+        *param_4 = uVar5;
+        return uVar7;
+      }
+      if ((1 << param_5 & ~uVar4) == 0) {
+        *param_4 = uVar5;
+        *param_3 = param_5;
+        return uVar7;
+      }
+    }
+    return 0;
+  }
+LAB_100dfe80:
+  if (uVar6 < (byte)param_1[3]) {
+    if (param_1[1] != *(char *)(param_2 + uVar6 * 0x10 + 2)) goto LAB_100dfe7c;
+    iVar3 = param_2 + uVar6 * 0x10;
+    bVar8 = param_1[2] == *(char *)(iVar3 + 7);
+    if (bVar8) {
+      *param_3 = 0;
+    }
+    uVar4 = (uint)bVar8;
+    if (param_1[2] == *(char *)(iVar3 + 8)) {
+      uVar4 = uVar4 | 2;
+      *param_3 = 1;
+    }
+    if (param_1[2] == *(char *)(iVar3 + 9)) {
+      uVar4 = uVar4 | 4;
+      *param_3 = 2;
+    }
+    cVar1 = param_1[2];
+    cVar2 = *(char *)(iVar3 + 10);
+LAB_100dfe6a:
+    uVar5 = (undefined1)uVar6;
+    if (cVar1 == cVar2) {
+      *param_3 = 3;
+      uVar4 = uVar4 | 8;
+      goto LAB_100dfe84;
+    }
+    if (*param_3 != 4) goto LAB_100dfe84;
+    uVar7 = 0;
+    goto LAB_100dfe8a;
+  }
+  goto LAB_100dfe84;
+LAB_100dfe7c:
+  uVar6 = uVar6 + 1 & 0xff;
+  goto LAB_100dfe80;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df1c2 (size 0x4)
+ * Module:    drivers/tg
+ * Name:      thunk_100df1c2_FUN_1011a2d0 [S] (rtti)
+ * Note:     sig: undefined thunk_FUN_1011a2d0(void); callers=1
+ * Signature: undefined __stdcall thunk_FUN_1011a2d0(int param_1)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/100d/100df1c2_thunk_FUN_1011a2d0.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 thunk_100df1c2_FUN_1011a2d0(int param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  undefined1 uVar7;
+  undefined4 uVar8;
+  uint uVar9;
+  byte abStack_190 [160];
+  byte abStack_f0 [120];
+  uint auStack_78 [4];
+  uint auStack_68 [4];
+  undefined1 auStack_58 [52];
+  
+  auStack_78[0] = 0;
+  auStack_78[1] = 0;
+  auStack_78[2] = 0;
+  auStack_68[1] = 0;
+  auStack_68[2] = 0;
+  auStack_68[3] = 0;
+  bzero(auStack_58,0x28);
+  auStack_68[0] = 0xffffffff;
+  uVar9 = 0;
+  FUN_101bc5be();
+  FUN_1011a6f8(1);
+  FUN_1018cc62(DAT_c180aef4,auStack_68 + 1);
+  auStack_78[1] = 0x1ff01ff;
+  FUN_1018ccac(DAT_c180aef4,auStack_78,0);
+  FUN_1011a2a4(param_1,(int *)auStack_68);
+  FUN_1019072e(*(int *)(auStack_68[0] * 4 + -0x3e2791f0),2);
+  do {
+    if ((auStack_68[0] != uVar9) && (((uint)_DAT_c1d87900 & 1 << (uVar9 & 0xff) & 0xffffU) != 0)) {
+      if ((int)uVar9 < 8) {
+        if (*(char *)(uVar9 * 0x30 + -0x3e2788e0) == '\0') {
+          uVar7 = 1;
+        }
+        else {
+          uVar7 = 3;
+        }
+        FUN_10190134(*(int *)(uVar9 * 4 + -0x3e2791f0),uVar7);
+      }
+      else {
+        FUN_1019072e(*(int *)(uVar9 * 4 + -0x3e2791f0),3);
+      }
+    }
+    uVar9 = uVar9 + 1;
+  } while ((int)uVar9 < 10);
+  FUN_1018cc7a();
+  FUN_1018cb66(DAT_c180aef4,(int)auStack_58);
+  uVar9 = 0;
+  do {
+    abStack_f0[uVar9 * 0xc] = (byte)uVar9;
+    abStack_190[uVar9 * 0x10] = (byte)uVar9;
+    FUN_1018cbda(DAT_c180aef4,abStack_f0 + uVar9 * 0xc);
+    FUN_1018cc30(DAT_c180aef4,abStack_190 + uVar9 * 0x10);
+    uVar9 = uVar9 + 1 & 0xff;
+  } while (uVar9 < 10);
+  do {
+    uVar9 = FUN_101be04a(5);
+    uVar1 = FUN_101be04a(6);
+    uVar2 = FUN_101be04a(7);
+    uVar3 = FUN_101be04a(0x85);
+    uVar4 = FUN_101be04a(0x86);
+    uVar5 = FUN_101be04a(0x87);
+  } while ((int)((uVar5 | uVar9 | uVar1 | uVar2 | uVar3 | uVar4) << 0x1d) < 0);
+  FUN_1018d3c2(1);
+  FUN_1018d3c2(0);
+  FUN_1018cc9a(DAT_c180aef4,auStack_68 + 1);
+  FUN_1011a24a();
+  uVar9 = 0;
+  do {
+    FUN_1018cbbe(DAT_c180aef4,abStack_f0 + uVar9 * 0xc);
+    FUN_1018cbfa(DAT_c180aef4,abStack_190 + uVar9 * 0x10);
+    uVar9 = uVar9 + 1 & 0xff;
+  } while (uVar9 < 10);
+  FUN_1018caf6(DAT_c180aef4,(int)auStack_58);
+  uVar9 = 0;
+  do {
+    if (((uint)_DAT_c1d87900 & 1 << (uVar9 & 0xff) & 0xffffU) != 0) {
+      uVar8 = *(undefined4 *)(uVar9 * 0x30 + -0x3e2788b4);
+      iVar6 = *(int *)(uVar9 * 4 + -0x3e2791f0);
+      if ((int)uVar9 < 8) {
+        FUN_10190114(iVar6,3,uVar8);
+      }
+      else {
+        FUN_101906f8(iVar6,3,uVar8);
+      }
+    }
+    uVar9 = uVar9 + 1;
+  } while ((int)uVar9 < 10);
+  FUN_1011a6f8(0);
+  FUN_101bc5d4();
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100dfeb8 (size 0x16e)
+ * Module:    drivers/tg
+ * Name:      FUN_100dfeb8 (auto)
+ * Signature: undefined __stdcall FUN_100dfeb8(int param_1, byte * param_2)
+ * Callees:   7   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100d/100dfeb8_FUN_100dfeb8.c
+ */
+
+
+undefined4 FUN_100dfeb8(int param_1,byte *param_2)
+
+{
+  char cVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  char local_3c [2];
+  undefined2 uStack_3a;
+  byte local_38;
+  byte local_37;
+  byte local_34;
+  byte local_33;
+  byte local_32;
+  byte local_26;
+  byte local_20 [4];
+  byte local_1c [8];
+  
+  uVar5 = *(uint *)(param_1 + (uint)param_2[1] * 0x10 + 0xc);
+  _local_3c = 0;
+  local_20[0] = 0;
+  local_1c[0] = 0;
+  bzero(&local_38,0x18);
+  _local_3c = CONCAT22(CONCAT11(*param_2,*(undefined1 *)(param_1 + (uint)param_2[1] * 0x10 + 2)),
+                       CONCAT11(*(undefined1 *)(param_1 + (uint)param_2[1] * 0x10 + 7),1));
+  iVar2 = FUN_100dfd96(local_3c,param_1,local_20,local_1c,0);
+  if (iVar2 != 0) {
+    iVar2 = FUN_10119f5e((uint)*(byte *)(param_1 + (uint)local_1c[0] * 0x10 + 1),(uint)local_20[0]);
+    *(int *)(uVar5 + 4) = iVar2;
+  }
+  uVar3 = FUN_100e13c8(param_1,(uint)*(byte *)(param_1 + (uint)param_2[1] * 0x10 + 3),(uint)*param_2
+                      );
+  cVar1 = *(char *)(param_1 + uVar3 * 0x10);
+  if ((cVar1 == '\x05') || (cVar1 == '\x06')) {
+    uVar3 = FUN_100e13c8(param_1,(uint)*(byte *)(*(int *)(param_2 + 0x1c) + uVar3 * 3),
+                         (uint)*param_2);
+  }
+  uVar3 = (uint)*(byte *)(param_1 + uVar3 * 0x10 + 1);
+  if (uVar3 < 0x18) {
+    *(uint *)(uVar5 + 0xc) = *(uint *)(uVar5 + 0xc) & 0xffffff0f | (uVar3 & 0xf) << 4;
+  }
+  FUN_100df8fc(param_1,param_2,&local_38);
+  uVar3 = *(uint *)(uVar5 + 0x2c);
+  *(uint *)(uVar5 + 0x2c) = uVar3 & 0xffffffe0 | local_38 & 0x1f;
+  *(uint *)(uVar5 + 0x2c) = uVar3 & 0xffffe0e0 | local_38 & 0x1f | (local_37 & 0x1f) << 8;
+  *(uint *)(uVar5 + 0x34) = *(uint *)(uVar5 + 0x34) & 0xfffffffc | local_34 & 3;
+  FUN_100df454(param_1,param_2,(undefined4 *)&local_38);
+  if (local_33 == 8) {
+    for (uVar3 = 0; uVar3 < *param_2; uVar3 = uVar3 + 1 & 0xff) {
+      if (*(char *)(param_1 + uVar3 * 0x10) == '\a') {
+        if ((*(uint *)(*(int *)(param_1 + uVar3 * 0x10 + 0xc) + 0x10) & 0x30000) == 0)
+        goto LAB_100e0006;
+        *(uint *)(uVar5 + 0x30) = *(uint *)(uVar5 + 0x30) & 0xfffff0f0;
+        *(uint *)(uVar5 + 0x34) = *(uint *)(uVar5 + 0x34) & 0xffffffcf;
+        break;
+      }
+    }
+  }
+  else {
+LAB_100e0006:
+    uVar4 = *(uint *)(uVar5 + 0x30);
+    uVar3 = local_33 & 0xf;
+    *(uint *)(uVar5 + 0x30) = uVar4 & 0xfffffff0 | uVar3;
+    *(uint *)(uVar5 + 0x30) = uVar4 & 0xfffff0f0 | uVar3 | (local_32 & 0xf) << 8;
+    *(uint *)(uVar5 + 0x34) = *(uint *)(uVar5 + 0x34) & 0xffffffcf | (local_26 & 3) << 4;
+  }
+  *(uint *)(uVar5 + 0x10) = *(uint *)(uVar5 + 0x10) & 0xffffcfcc;
+  *(uint *)(uVar5 + 0x2c) = *(uint *)(uVar5 + 0x2c) & 0xffe0ffff;
+  *(uint *)(uVar5 + 0x30) = *(uint *)(uVar5 + 0x30) & 0xfff0ffff;
+  cache_clean(uVar5,0x48);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e0970 (size 0x98)
+ * Module:    core/runtime
+ * Name:      FUN_100e0970 (auto)
+ * Signature: undefined __stdcall FUN_100e0970(uint * param_1, int param_2, uint param_3, uint param_4)
+ * Callees:   4   Callers: 7
+ * Source:    z50-ghidra/export3l/c/100e/100e0970_FUN_100e0970.c
+ */
+
+
+undefined4 FUN_100e0970(uint *param_1,int param_2,uint param_3,uint param_4)
+
+{
+  char cVar1;
+  uint uVar2;
+  char *pcVar3;
+  int iVar4;
+  uint uVar5;
+  uint uVar6;
+  undefined4 local_24;
+  uint local_20;
+  uint local_1c;
+  
+  uVar6 = 0;
+  local_24 = 0;
+  local_20 = param_3 & 0xffffff00;
+  local_1c = param_4 & 0xffffff00;
+  memcpy_arm(&local_24,param_1,4,(byte)param_4);
+  uVar2 = local_24;
+  uVar5 = local_24 >> 8;
+  local_24 = uVar5 << 8;
+  uVar2 = FUN_100e13c8(param_2,uVar5 & 0xff,uVar2 >> 0x18);
+  uVar5 = local_24;
+  pcVar3 = (char *)(param_2 + uVar2 * 0x10);
+  if (*pcVar3 == '\x03') {
+    local_24._3_1_ = SUB41(uVar5,3);
+    local_24._0_3_ = CONCAT12(pcVar3[2],CONCAT11(pcVar3[3],(char)local_24));
+  }
+  iVar4 = FUN_100dfd96((char *)&local_24,param_2,(byte *)&local_1c,(undefined1 *)&local_20,
+                       (byte)param_3);
+  if (iVar4 != 0) {
+    pcVar3 = (char *)(param_2 + (local_20 & 0xff) * 0x10);
+    if (*pcVar3 == '\x02') {
+      uVar5 = FUN_100e13c8(param_2,(uint)(byte)pcVar3[3],(uint)*(byte *)((int)param_1 + 3));
+      pcVar3 = (char *)(param_2 + uVar5 * 0x10);
+      cVar1 = *pcVar3;
+      if ((cVar1 == '\t') || (cVar1 == '\b')) {
+        uVar6 = (uint)(byte)pcVar3[1];
+      }
+    }
+    else {
+      uVar6 = (uint)(byte)pcVar3[1];
+    }
+  }
+  FUN_10119f5e(uVar6,local_1c & 0xff);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e00da (size 0x268)
+ * Module:    core/runtime
+ * Name:      FUN_100e00da (auto)
+ * Signature: undefined __stdcall FUN_100e00da(int param_1, byte * param_2)
+ * Callees:   7   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e00da_FUN_100e00da.c
+ */
+
+
+undefined4 FUN_100e00da(int param_1,byte *param_2)
+
+{
+  uint *puVar1;
+  char cVar2;
+  uint uVar3;
+  int iVar4;
+  char *pcVar5;
+  uint uVar6;
+  uint uVar7;
+  undefined4 local_5c;
+  byte local_58 [4];
+  char local_54 [4];
+  uint local_50;
+  uint local_44;
+  byte local_40;
+  byte local_3f;
+  byte local_3c;
+  byte local_3b;
+  byte local_3a;
+  byte local_2e;
+  
+  uVar7 = *(uint *)(param_1 + (uint)param_2[1] * 0x10 + 0xc);
+  local_58[0] = 0;
+  local_54[0] = '\0';
+  local_54[1] = '\0';
+  local_54[2] = '\0';
+  local_54[3] = '\0';
+  local_50 = 0;
+  local_5c = 0;
+  local_44 = 0;
+  bzero(&local_40,0x18);
+  local_54[2] = *(undefined1 *)(param_1 + (uint)param_2[1] * 0x10 + 2);
+  local_54[3] = *param_2;
+  local_5c = (uint)*(ushort *)(param_1 + (uint)param_2[1] * 0x10 + 7);
+  do {
+    if (local_58[local_58[0] - 4] != 0) {
+      uVar3 = FUN_100e13c8(param_1,(uint)local_58[local_58[0] - 4],(uint)*param_2);
+      *(char *)((int)&local_44 + (uint)local_58[0]) = (char)uVar3;
+    }
+    local_58[0] = local_58[0] + 1;
+  } while (local_58[0] < 4);
+  local_54[0] = 1;
+  *(undefined1 *)(uVar7 + 4) = 0xff;
+  uVar3 = 0;
+  *(undefined1 *)(uVar7 + 5) = 0xff;
+  do {
+    if (local_58[uVar3 - 4] != 0) {
+      local_54[1] = local_58[uVar3 - 4];
+      iVar4 = FUN_100dfd96(local_54,param_1,(byte *)(local_54 + uVar3 + 4),local_58,(byte)uVar3);
+      if (iVar4 != 0) {
+        if (uVar3 == 0) {
+          iVar4 = FUN_10119f5e((uint)*(byte *)(param_1 + (uint)local_58[0] * 0x10 + 1),
+                               local_50 & 0xff);
+          *(char *)(uVar7 + 4) = (char)iVar4;
+        }
+        else {
+          iVar4 = FUN_10119f5e((uint)*(byte *)(param_1 + (uint)local_58[0] * 0x10 + 1),
+                               (uint)(byte)local_54[uVar3 + 4]);
+          *(char *)(uVar7 + 5) = (char)iVar4;
+        }
+      }
+    }
+    uVar3 = uVar3 + 1 & 0xff;
+  } while (uVar3 < 2);
+  local_5c = (uint)*(ushort *)(param_1 + (uint)param_2[1] * 0x10 + 3);
+  local_58[0] = 0;
+  do {
+    if (local_58[local_58[0] - 4] != 0) {
+      uVar3 = FUN_100e13c8(param_1,(uint)local_58[local_58[0] - 4],(uint)*param_2);
+      *(char *)((int)&local_44 + (uint)local_58[0]) = (char)uVar3;
+    }
+    local_58[0] = local_58[0] + 1;
+  } while (local_58[0] < 4);
+  if ((char)local_5c != '\0') {
+    pcVar5 = (char *)(param_1 + (local_44 & 0xff) * 0x10);
+    uVar3 = (uint)(byte)pcVar5[1];
+    if ((uVar3 < 0x10) || (uVar3 = uVar3 - 0x10, uVar3 < 8)) {
+      *(uint *)(uVar7 + 8) = *(uint *)(uVar7 + 8) & 0xfffffff0 | uVar3 & 0xf;
+    }
+    else {
+      cVar2 = *pcVar5;
+      if ((cVar2 == '\x05') || (cVar2 == '\x06')) {
+        uVar3 = FUN_100e13c8(param_1,(uint)*(byte *)(*(int *)(param_2 + 0x1c) +
+                                                    (local_44 & 0xff) * 3),(uint)*param_2);
+        local_44 = CONCAT31(local_44._1_3_,(char)uVar3);
+        *(uint *)(uVar7 + 8) =
+             *(uint *)(uVar7 + 8) & 0xfffffff0 | *(byte *)(param_1 + uVar3 * 0x10 + 1) & 0xf;
+      }
+    }
+  }
+  if ((local_5c._1_1_ != '\0') &&
+     (uVar3 = *(byte *)(param_1 + (local_44 >> 8 & 0xff) * 0x10 + 1) - 0x10, uVar3 < 8)) {
+    *(uint *)(uVar7 + 8) = *(uint *)(uVar7 + 8) & 0xfff0ffff | (uVar3 & 0xf) << 0x10;
+  }
+  FUN_100df8fc(param_1,param_2,&local_40);
+  uVar3 = *(uint *)(uVar7 + 0xe8);
+  uVar6 = *(uint *)(uVar7 + 0xf0);
+  puVar1 = (uint *)(uVar7 + 0xe8);
+  *puVar1 = uVar3 & 0xffffffe0 | local_40 & 0x1f;
+  *puVar1 = uVar3 & 0xffffe0e0 | local_40 & 0x1f | (local_3f & 0x1f) << 8;
+  *(uint *)(uVar7 + 0xf0) = uVar6 & 0xfffffffc | local_3c & 3;
+  if ((*(uint *)(uVar7 + 0x10) & 0x30000) == 0) {
+    FUN_100df454(param_1,param_2,(undefined4 *)&local_40);
+    uVar3 = *(uint *)(uVar7 + 0xec);
+    *(uint *)(uVar7 + 0xec) = uVar3 & 0xfffffff0 | local_3b & 0xf;
+    *(uint *)(uVar7 + 0xec) = uVar3 & 0xfffff0f0 | local_3b & 0xf | (local_3a & 0xf) << 8;
+    *(uint *)(uVar7 + 0xf0) = *(uint *)(uVar7 + 0xf0) & 0xffffffcf | (local_2e & 3) << 4;
+  }
+  else {
+    *(uint *)(uVar7 + 0xec) = *(uint *)(uVar7 + 0xec) & 0xfffff0f0;
+    *(uint *)(uVar7 + 0xf0) = uVar6 & 0xffffffcc | local_3c & 3;
+  }
+  *(undefined4 *)(uVar7 + 0x5c) = 0;
+  *(uint *)(uVar7 + 0x24) = *(uint *)(uVar7 + 0x24) | 4;
+  *puVar1 = *puVar1 & 0xffe0ffff;
+  *(uint *)(uVar7 + 0xec) = *(uint *)(uVar7 + 0xec) & 0xfff0ffff;
+  *(uint *)(uVar7 + 0xc) = *(uint *)(uVar7 + 0xc) & 0xffffccff;
+  *(uint *)(uVar7 + 0x10) = *(uint *)(uVar7 + 0x10) & 0xfffffffc;
+  cache_clean(uVar7,0xf8);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e0ca0 (size 0x12a)
+ * Module:    core/runtime
+ * Name:      FUN_100e0ca0 (auto)
+ * Signature: undefined8 __stdcall FUN_100e0ca0(int param_1, byte * param_2, undefined4 param_3, uint param_4)
+ * Callees:   4   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e0ca0_FUN_100e0ca0.c
+ */
+
+
+undefined8 FUN_100e0ca0(int param_1,byte *param_2,undefined4 param_3,uint param_4)
+
+{
+  byte bVar1;
+  undefined1 uVar2;
+  uint uVar3;
+  int iVar4;
+  uint extraout_r3;
+  uint extraout_r3_00;
+  uint extraout_r3_01;
+  uint uVar5;
+  int iVar6;
+  uint uVar7;
+  byte local_38 [4];
+  undefined4 local_34;
+  undefined4 uStack_30;
+  undefined4 local_2c;
+  
+  uVar7 = 0;
+  iVar6 = 8;
+  uVar5 = *(uint *)(param_1 + (uint)param_2[1] * 0x10 + 0xc);
+  local_34._0_1_ = 0;
+  local_34._1_1_ = 0;
+  local_2c = 0;
+  local_34._2_1_ = *(undefined1 *)(param_1 + (uint)param_2[1] * 0x10 + 2);
+  local_34._3_1_ = *param_2;
+  iVar4 = param_1 + (uint)param_2[1] * 0x10;
+  local_38[0] = *(byte *)(iVar4 + 3);
+  local_38[1] = *(undefined1 *)(iVar4 + 4);
+  local_38[2] = 0;
+  local_38[3] = 0;
+  uStack_30 = param_3;
+  do {
+    if (local_38[uVar7] != 0) {
+      uVar3 = FUN_100e13c8(param_1,(uint)local_38[uVar7],(uint)*param_2);
+      *(char *)((int)&local_2c + uVar7) = (char)uVar3;
+      param_4 = extraout_r3;
+    }
+    uVar7 = uVar7 + 1 & 0xff;
+  } while (uVar7 < 4);
+  *(undefined1 *)(uVar5 + 6) = 0xff;
+  uVar7 = 0;
+  *(undefined1 *)(uVar5 + 10) = 0xff;
+  do {
+    bVar1 = local_38[uVar7];
+    if (bVar1 != 0) {
+      local_34._1_1_ = bVar1;
+      if (uVar7 == 0) {
+        uVar2 = FUN_100e0970(&local_34,param_1,0,param_4);
+        *(undefined1 *)(uVar5 + 6) = uVar2;
+        param_4 = extraout_r3_01;
+      }
+      else {
+        uVar2 = FUN_100e0970(&local_34,param_1,uVar7,param_4);
+        *(undefined1 *)(uVar5 + 10) = uVar2;
+        param_4 = extraout_r3_00;
+      }
+    }
+    uVar7 = uVar7 + 1 & 0xff;
+  } while (uVar7 < 2);
+  uVar7 = 0;
+  local_38[0] = *(byte *)(param_1 + (uint)param_2[1] * 0x10 + 7);
+  local_38[1] = 0;
+  local_38[2] = 0;
+  local_38[3] = 0;
+  do {
+    if (local_38[uVar7] != 0) {
+      uVar3 = FUN_100e13c8(param_1,(uint)local_38[uVar7],(uint)*param_2);
+      *(char *)((int)&local_2c + uVar7) = (char)uVar3;
+    }
+    uVar7 = uVar7 + 1 & 0xff;
+  } while (uVar7 < 4);
+  *(undefined4 *)(uVar5 + 0x6c) = 0;
+  *(undefined4 *)(uVar5 + 0x88) = 0;
+  *(uint *)(uVar5 + 0x1c) = *(uint *)(uVar5 + 0x1c) & 0xffffffe8;
+  switch(*(undefined1 *)(param_1 + (uint)param_2[1] * 0x10 + 1)) {
+  case 0x39:
+    iVar6 = 8;
+    break;
+  case 0x3a:
+    iVar6 = 9;
+    break;
+  case 0x3b:
+    iVar6 = 10;
+    break;
+  case 0x3c:
+    iVar6 = 0xb;
+    break;
+  case 0x3d:
+    iVar6 = 0xc;
+    break;
+  case 0x3e:
+    iVar6 = 0xd;
+    break;
+  case 0x3f:
+    iVar6 = 0xe;
+    break;
+  case 0x40:
+    iVar6 = 0xf;
+  }
+  FUN_1011947c(*(undefined4 *)(uVar5 + 0x90),iVar6);
+  cache_clean(uVar5,0xa0);
+  return CONCAT17(local_34._3_1_,
+                  CONCAT16(local_34._2_1_,
+                           CONCAT15(local_34._1_1_,
+                                    CONCAT14((undefined1)local_34,
+                                             CONCAT13(local_38[3],
+                                                      CONCAT12(local_38[2],
+                                                               CONCAT11(local_38[1],local_38[0])))))
+                          ));
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e0dd2 (size 0x106)
+ * Module:    core/runtime
+ * Name:      FUN_100e0dd2 (auto)
+ * Signature: undefined __stdcall FUN_100e0dd2(int param_1, undefined1 * param_2, undefined4 param_3, uint param_4)
+ * Callees:   4   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e0dd2_FUN_100e0dd2.c
+ */
+
+
+undefined4 FUN_100e0dd2(int param_1,undefined1 *param_2,undefined4 param_3,uint param_4)
+
+{
+  undefined1 uVar1;
+  int iVar2;
+  uint extraout_r3;
+  uint uVar3;
+  uint uVar4;
+  undefined4 local_2c;
+  undefined4 local_28;
+  byte local_24 [8];
+  
+  uVar4 = 0;
+  uVar3 = *(uint *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 0xc);
+  local_24[0] = 0;
+  local_24[1] = 0;
+  local_24[2] = 0;
+  local_24[3] = 0;
+  local_24[4] = 0;
+  local_28 = (uint)CONCAT11(*param_2,*(undefined1 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 2))
+             << 0x10;
+  local_2c = *(undefined4 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 3);
+  *(undefined1 *)(uVar3 + 6) = 0xff;
+  *(undefined1 *)(uVar3 + 10) = 0xff;
+  *(undefined1 *)(uVar3 + 0xe) = 0xff;
+  *(undefined1 *)(uVar3 + 0x12) = 0xff;
+  do {
+    if (local_24[uVar4 - 8] != 0) {
+      local_28._0_2_ = CONCAT11(local_24[uVar4 - 8],(char)local_28);
+      uVar1 = FUN_100e0970(&local_28,param_1,uVar4,param_4);
+      *(undefined1 *)(uVar3 + uVar4 * 4 + 6) = uVar1;
+      param_4 = extraout_r3;
+    }
+    uVar4 = uVar4 + 1 & 0xff;
+  } while (uVar4 < 4);
+  uVar4 = 0;
+  local_2c = *(undefined4 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 7);
+  local_28 = CONCAT31(local_28._1_3_,1);
+  *(undefined1 *)(uVar3 + 4) = 0xff;
+  *(undefined1 *)(uVar3 + 8) = 0xff;
+  *(undefined1 *)(uVar3 + 0xc) = 0xff;
+  *(undefined1 *)(uVar3 + 0x10) = 0xff;
+  do {
+    if (local_24[uVar4 - 8] != 0) {
+      local_28._0_2_ = CONCAT11(local_24[uVar4 - 8],(char)local_28);
+      iVar2 = FUN_100dfd96((char *)&local_28,param_1,local_24 + uVar4,local_24 + 4,(byte)uVar4);
+      if (iVar2 != 0) {
+        iVar2 = FUN_10119f5e((uint)*(byte *)(param_1 + (uint)local_24[4] * 0x10 + 1),
+                             (uint)local_24[uVar4]);
+        *(char *)(uVar3 + uVar4 * 4 + 4) = (char)iVar2;
+      }
+    }
+    uVar4 = uVar4 + 1 & 0xff;
+  } while (uVar4 < 4);
+  cache_clean(uVar3,0xe0);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e0342 (size 0x2e8)
+ * Module:    core/runtime
+ * Name:      FUN_100e0342 (auto)
+ * Signature: undefined __stdcall FUN_100e0342(int param_1, byte * param_2)
+ * Callees:   7   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e0342_FUN_100e0342.c
+ */
+
+
+undefined4 FUN_100e0342(int param_1,byte *param_2)
+
+{
+  uint uVar1;
+  char cVar2;
+  byte bVar3;
+  char *pcVar4;
+  int iVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  char local_58 [2];
+  undefined2 uStack_56;
+  byte local_54 [4];
+  undefined4 local_50;
+  uint local_4c;
+  byte local_48 [4];
+  char local_44 [4];
+  undefined4 local_40;
+  byte local_3c;
+  byte local_3b;
+  byte local_3a;
+  byte local_2e;
+  
+  uVar9 = 0;
+  uVar8 = *(uint *)(param_1 + (uint)param_2[1] * 0x10 + 0xc);
+  _local_58 = 0;
+  local_54[0] = 0;
+  local_54[1] = 0;
+  local_54[2] = 0;
+  local_54[3] = 0;
+  local_50 = 0;
+  local_4c = 0;
+  local_48[0] = 0;
+  local_44[0] = '\0';
+  local_44[1] = '\0';
+  local_44[2] = '\0';
+  local_44[3] = '\0';
+  bzero(&local_40,0x18);
+  cVar2 = *(char *)(param_1 + (uint)param_2[1] * 0x10 + 2);
+  do {
+    local_44[uVar9] = cVar2;
+    uVar9 = uVar9 + 1 & 0xff;
+  } while (uVar9 < 4);
+  _local_58 = CONCAT13(*param_2,_local_58);
+  local_50 = *(undefined4 *)(param_1 + (uint)param_2[1] * 0x10 + 7);
+  local_48[0] = 0;
+  do {
+    if (local_54[local_48[0] + 4] != 0) {
+      uVar9 = FUN_100e13c8(param_1,(uint)local_54[local_48[0] + 4],(uint)*param_2);
+      local_48[local_48[0] - 4] = (byte)uVar9;
+    }
+    local_48[0] = local_48[0] + 1;
+  } while (local_48[0] < 4);
+  pcVar4 = (char *)(param_1 + (local_4c & 0xff) * 0x10);
+  if (*pcVar4 == '\x02') {
+    uVar9 = 0;
+    *(uint *)(uVar8 + 0x20) = *(uint *)(uVar8 + 0x20) & 0xfffcffff | ((byte)pcVar4[1] & 3) << 0x10;
+    local_50 = *(undefined4 *)(pcVar4 + 7);
+    cVar2 = pcVar4[2];
+    do {
+      local_44[uVar9] = cVar2;
+      uVar9 = uVar9 + 1 & 0xff;
+    } while (uVar9 < 4);
+    local_48[0] = 0;
+    do {
+      if (local_54[local_48[0] + 4] != 0) {
+        uVar9 = FUN_100e13c8(param_1,(uint)local_54[local_48[0] + 4],(uint)*param_2);
+        local_48[local_48[0] - 4] = (byte)uVar9;
+      }
+      local_48[0] = local_48[0] + 1;
+    } while (local_48[0] < 4);
+  }
+  pcVar4 = (char *)(param_1 + (local_4c >> 8 & 0xff) * 0x10);
+  if (*pcVar4 == '\x03') {
+    local_50._0_2_ = CONCAT11(pcVar4[8],(undefined1)local_50);
+    *(uint *)(uVar8 + 0x24) = *(uint *)(uVar8 + 0x24) & 0xffffff8f | ((byte)pcVar4[1] + 4 & 7) << 4;
+    local_44[1] = pcVar4[2];
+  }
+  pcVar4 = (char *)(param_1 + (local_4c >> 0x10 & 0xff) * 0x10);
+  if (*pcVar4 == '\x03') {
+    local_50._0_3_ = CONCAT12(pcVar4[9],(undefined2)local_50);
+    *(uint *)(uVar8 + 0x24) =
+         *(uint *)(uVar8 + 0x24) & 0xffff8fff | ((byte)pcVar4[1] + 4 & 7) << 0xc;
+    local_44[2] = pcVar4[2];
+  }
+  pcVar4 = (char *)(param_1 + (local_4c >> 0x18) * 0x10);
+  if (*pcVar4 == '\x03') {
+    local_50 = CONCAT13(pcVar4[10],(undefined3)local_50);
+    *(uint *)(uVar8 + 0x24) =
+         *(uint *)(uVar8 + 0x24) & 0xff8fffff | ((byte)pcVar4[1] + 4 & 7) << 0x14;
+    local_44[3] = pcVar4[2];
+  }
+  _local_58 = CONCAT31(stack0xffffffa9,1);
+  *(undefined4 *)(uVar8 + 4) = 0xff;
+  uVar9 = 0;
+  *(undefined4 *)(uVar8 + 8) = 0xff;
+  *(undefined4 *)(uVar8 + 0xc) = 0xff;
+  *(undefined4 *)(uVar8 + 0x10) = 0xff;
+  do {
+    if (local_54[uVar9 + 4] != 0) {
+      _local_58 = CONCAT22(CONCAT11(uStack_56._1_1_,local_44[uVar9]),
+                           CONCAT11(local_54[uVar9 + 4],local_58[0]));
+      iVar5 = FUN_100dfd96(local_58,param_1,local_54 + uVar9,local_48,(byte)uVar9);
+      if (iVar5 != 0) {
+        iVar5 = FUN_10119f5e((uint)*(byte *)(param_1 + (uint)local_48[0] * 0x10 + 1),
+                             (uint)local_54[uVar9]);
+        *(int *)(uVar8 + uVar9 * 4 + 4) = iVar5;
+      }
+    }
+    uVar9 = uVar9 + 1 & 0xff;
+  } while (uVar9 < 4);
+  bVar3 = *(byte *)(param_1 + (uint)param_2[1] * 0x10 + 3);
+  local_50 = CONCAT31(local_50._1_3_,bVar3);
+  uVar9 = FUN_100e13c8(param_1,(uint)bVar3,(uint)*param_2);
+  local_4c._0_1_ = (char)uVar9;
+  if ((*(char *)(param_1 + uVar9 * 0x10) == '\x05') || (*(char *)(param_1 + uVar9 * 0x10) == '\x06')
+     ) {
+    uVar9 = FUN_100e13c8(param_1,(uint)*(byte *)(*(int *)(param_2 + 0x1c) + uVar9 * 3),
+                         (uint)*param_2);
+    local_4c._0_1_ = (undefined1)uVar9;
+  }
+  uVar9 = (uint)*(byte *)(param_1 + (uVar9 & 0xff) * 0x10 + 1);
+  if (uVar9 < 0x18) {
+    *(uint *)(uVar8 + 0x1c) = *(uint *)(uVar8 + 0x1c) & 0xffffff0f | (uVar9 & 0xf) << 4;
+  }
+  FUN_100df8fc(param_1,param_2,(byte *)&local_40);
+  uVar6 = *(uint *)(uVar8 + 0x68);
+  uVar9 = (byte)local_40 & 0x1f;
+  *(uint *)(uVar8 + 0x68) = uVar6 & 0xffffffe0 | uVar9;
+  uVar1 = (local_40._1_1_ & 0x1f) << 8;
+  *(uint *)(uVar8 + 0x68) = uVar6 & 0xffffe0e0 | uVar9 | uVar1;
+  uVar7 = (local_40._2_1_ & 0x1f) << 0x10;
+  *(uint *)(uVar8 + 0x68) = uVar6 & 0xffe0e0e0 | uVar9 | uVar1 | uVar7;
+  *(uint *)(uVar8 + 0x68) =
+       uVar6 & 0xe0e0e0e0 | uVar9 | uVar1 | uVar7 | (local_40._3_1_ & 0x1f) << 0x18;
+  if (local_3c == 4) {
+    local_3c = 3;
+  }
+  *(uint *)(uVar8 + 0x74) = *(uint *)(uVar8 + 0x74) & 0xfffffffc | local_3c & 3;
+  FUN_100df454(param_1,param_2,&local_40);
+  uVar7 = *(uint *)(uVar8 + 0x6c);
+  uVar9 = local_3b & 0xf;
+  *(uint *)(uVar8 + 0x6c) = uVar7 & 0xfffffff0 | uVar9;
+  uVar1 = (local_3a & 0xf) << 8;
+  *(uint *)(uVar8 + 0x6c) = uVar7 & 0xfffff0f0 | uVar9 | uVar1;
+  *(uint *)(uVar8 + 100) = *(uint *)(uVar8 + 100) & 0xfffffeff;
+  *(uint *)(uVar8 + 0x20) = *(uint *)(uVar8 + 0x20) | 0x100;
+  *(uint *)(uVar8 + 0x74) = *(uint *)(uVar8 + 0x74) & 0xffffff8f | (local_2e & 7) << 4;
+  *(uint *)(uVar8 + 0x14) = *(uint *)(uVar8 + 0x14) & 0xffefefff;
+  *(uint *)(uVar8 + 0x6c) = uVar7 & 0xf0f0f0f0 | uVar9 | uVar1;
+  cache_clean(uVar8,0x80);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e0ed8 (size 0x12c)
+ * Module:    core/runtime
+ * Name:      FUN_100e0ed8 (auto)
+ * Signature: undefined __stdcall FUN_100e0ed8(int param_1, undefined1 * param_2)
+ * Callees:   4   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e0ed8_FUN_100e0ed8.c
+ */
+
+
+undefined4 FUN_100e0ed8(int param_1,undefined1 *param_2)
+
+{
+  undefined1 uVar1;
+  int iVar2;
+  uint uVar3;
+  uint extraout_r3;
+  uint extraout_r3_00;
+  uint extraout_r3_01;
+  uint uVar4;
+  uint uVar5;
+  uint local_34;
+  undefined4 local_30;
+  uint local_2c;
+  byte local_28 [8];
+  
+  uVar5 = 0;
+  uVar4 = *(uint *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 0xc);
+  local_2c = 0;
+  local_28[0] = 0;
+  local_30 = (uint)CONCAT11(*param_2,*(undefined1 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 2))
+             << 0x10;
+  iVar2 = param_1 + (uint)(byte)param_2[1] * 0x10;
+  uVar3 = (uint)*(byte *)(iVar2 + 4);
+  local_34 = (uint)*(uint3 *)(iVar2 + 3);
+  *(undefined1 *)(uVar4 + 6) = 0xff;
+  *(undefined1 *)(uVar4 + 10) = 0xff;
+  *(undefined1 *)(uVar4 + 0xe) = 0xff;
+  do {
+    if (local_28[uVar5 - 0xc] != 0) {
+      local_30._0_2_ = CONCAT11(local_28[uVar5 - 0xc],(char)local_30);
+      if (uVar5 == 0) {
+        uVar1 = FUN_100e0970(&local_30,param_1,0,uVar3);
+        *(undefined1 *)(uVar4 + 6) = uVar1;
+        uVar3 = extraout_r3_00;
+      }
+      else if (uVar5 == 1) {
+        uVar1 = FUN_100e0970(&local_30,param_1,1,uVar3);
+        *(undefined1 *)(uVar4 + 10) = uVar1;
+        uVar3 = extraout_r3_01;
+      }
+      else {
+        uVar1 = FUN_100e0970(&local_30,param_1,uVar5,uVar3);
+        *(undefined1 *)(uVar4 + 0xe) = uVar1;
+        uVar3 = extraout_r3;
+      }
+    }
+    uVar5 = uVar5 + 1 & 0xff;
+  } while (uVar5 < 3);
+  uVar3 = 0;
+  local_34 = (uint)*(ushort *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 7);
+  local_30 = CONCAT31(local_30._1_3_,1);
+  *(undefined1 *)(uVar4 + 4) = 0xff;
+  *(undefined1 *)(uVar4 + 8) = 0xff;
+  do {
+    if (local_28[uVar3 - 0xc] != 0) {
+      local_30._0_2_ = CONCAT11(local_28[uVar3 - 0xc],(char)local_30);
+      iVar2 = FUN_100dfd96((char *)&local_30,param_1,local_28 + (uVar3 - 4),local_28,(byte)uVar3);
+      if (iVar2 != 0) {
+        iVar2 = param_1 + (uint)local_28[0] * 0x10;
+        if (uVar3 == 0) {
+          iVar2 = FUN_10119f5e((uint)*(byte *)(iVar2 + 1),local_2c & 0xff);
+          *(char *)(uVar4 + 4) = (char)iVar2;
+        }
+        else {
+          iVar2 = FUN_10119f5e((uint)*(byte *)(iVar2 + 1),(uint)local_28[uVar3 - 4]);
+          *(char *)(uVar4 + 8) = (char)iVar2;
+        }
+      }
+    }
+    uVar3 = uVar3 + 1 & 0xff;
+  } while (uVar3 < 2);
+  cache_clean(uVar4,0x78);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e1004 (size 0x112)
+ * Module:    services/imp
+ * Name:      FUN_100e1004 (auto)
+ * Signature: undefined __stdcall FUN_100e1004(int param_1, undefined1 * param_2)
+ * Callees:   4   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e1004_FUN_100e1004.c
+ */
+
+
+undefined4 FUN_100e1004(int param_1,undefined1 *param_2)
+
+{
+  ushort *puVar1;
+  undefined1 uVar2;
+  int iVar3;
+  uint uVar4;
+  uint extraout_r3;
+  uint uVar5;
+  uint uVar6;
+  uint local_34;
+  undefined4 local_30;
+  uint local_2c;
+  byte local_28 [8];
+  
+  uVar6 = 0;
+  uVar5 = *(uint *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 0xc);
+  local_2c = 0;
+  local_28[0] = 0;
+  local_30 = (uint)CONCAT11(*param_2,*(undefined1 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 2))
+             << 0x10;
+  puVar1 = (ushort *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 3);
+  uVar4 = (uint)*(byte *)puVar1;
+  local_34 = (uint)*puVar1;
+  *(undefined1 *)(uVar5 + 6) = 0xff;
+  *(undefined1 *)(uVar5 + 10) = 0xff;
+  do {
+    if (local_28[uVar6 - 0xc] != 0) {
+      local_30._0_2_ = CONCAT11(local_28[uVar6 - 0xc],(char)local_30);
+      uVar2 = FUN_100e0970(&local_30,param_1,uVar6,uVar4);
+      *(undefined1 *)(uVar5 + uVar6 * 4 + 6) = uVar2;
+      uVar4 = extraout_r3;
+    }
+    uVar6 = uVar6 + 1 & 0xff;
+  } while (uVar6 < 2);
+  uVar4 = 0;
+  local_34 = (uint)*(ushort *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 7);
+  local_30 = CONCAT31(local_30._1_3_,1);
+  *(undefined1 *)(uVar5 + 4) = 0xff;
+  *(undefined1 *)(uVar5 + 8) = 0xff;
+  do {
+    if (local_28[uVar4 - 0xc] != 0) {
+      local_30._0_2_ = CONCAT11(local_28[uVar4 - 0xc],(char)local_30);
+      iVar3 = FUN_100dfd96((char *)&local_30,param_1,local_28 + (uVar4 - 4),local_28,(byte)uVar4);
+      if (iVar3 != 0) {
+        iVar3 = param_1 + (uint)local_28[0] * 0x10;
+        if (uVar4 == 0) {
+          iVar3 = FUN_10119f5e((uint)*(byte *)(iVar3 + 1),local_2c & 0xff);
+          *(char *)(uVar5 + 4) = (char)iVar3;
+        }
+        else {
+          iVar3 = FUN_10119f5e((uint)*(byte *)(iVar3 + 1),(uint)local_28[uVar4 - 4]);
+          *(char *)(uVar5 + 8) = (char)iVar3;
+        }
+      }
+    }
+    uVar4 = uVar4 + 1 & 0xff;
+  } while (uVar4 < 2);
+  *(uint *)(uVar5 + 0x10) = *(uint *)(uVar5 + 0x10) & 0xffffffef;
+  cache_clean(uVar5,0x18);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e121c (size 0x58)
+ * Module:    services/imp
+ * Name:      FUN_100e121c (auto)
+ * Signature: undefined __stdcall FUN_100e121c(int param_1, byte * param_2)
+ * Callees:   2   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e121c_FUN_100e121c.c
+ */
+
+
+undefined4 FUN_100e121c(int param_1,byte *param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  
+  uVar3 = 0;
+  iVar1 = param_1 + (uint)param_2[1] * 0x10;
+  uVar4 = *(uint *)(iVar1 + 0xc);
+  uVar2 = FUN_100e13c8(param_1,(uint)*(byte *)(iVar1 + 3),(uint)*param_2);
+  switch(*(undefined1 *)(param_1 + uVar2 * 0x10 + 1)) {
+  case 0x32:
+    uVar3 = 1;
+    break;
+  case 0x33:
+    uVar3 = 2;
+    break;
+  case 0x34:
+    uVar3 = 3;
+    break;
+  case 0x39:
+    uVar3 = 4;
+    break;
+  case 0x3a:
+    uVar3 = 5;
+    break;
+  case 0x3b:
+    uVar3 = 6;
+    break;
+  case 0x3c:
+    uVar3 = 7;
+  }
+  *(uint *)(uVar4 + 8) = *(uint *)(uVar4 + 8) & 0xfffffff8 | uVar3;
+  cache_clean(uVar4,0x54);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e1280 (size 0xa4)
+ * Module:    services/imp
+ * Name:      FUN_100e1280 (auto)
+ * Signature: undefined __stdcall FUN_100e1280(int param_1, undefined1 * param_2)
+ * Callees:   3   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e1280_FUN_100e1280.c
+ */
+
+
+undefined4 FUN_100e1280(int param_1,undefined1 *param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  byte local_2c [4];
+  undefined4 local_28;
+  byte local_18 [4];
+  
+  uVar2 = *(uint *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 0xc);
+  local_2c[0] = 0;
+  local_18[0] = 0;
+  local_28 = (uint)CONCAT21(CONCAT11(*param_2,*(undefined1 *)
+                                               (param_1 + (uint)(byte)param_2[1] * 0x10 + 2)),
+                            *(undefined1 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 3)) << 8;
+  iVar1 = FUN_100dfd96((char *)&local_28,param_1,local_2c,local_18,0);
+  if (iVar1 != 0) {
+    iVar1 = FUN_10119f5e((uint)*(byte *)(param_1 + (uint)local_18[0] * 0x10 + 1),(uint)local_2c[0]);
+    *(char *)(uVar2 + 6) = (char)iVar1;
+  }
+  local_28._0_2_ = CONCAT11(*(undefined1 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 7),1);
+  iVar1 = FUN_100dfd96((char *)&local_28,param_1,local_2c,local_18,0);
+  if (iVar1 != 0) {
+    iVar1 = FUN_10119f5e((uint)*(byte *)(param_1 + (uint)local_18[0] * 0x10 + 1),(uint)local_2c[0]);
+    *(char *)(uVar2 + 4) = (char)iVar1;
+  }
+  cache_clean(uVar2,0x20);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e1324 (size 0x88)
+ * Module:    services/imp
+ * Name:      FUN_100e1324 (auto)
+ * Signature: undefined8 __stdcall FUN_100e1324(int param_1, undefined1 * param_2, uint param_3, uint param_4)
+ * Callees:   4   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e1324_FUN_100e1324.c
+ */
+
+
+undefined8 FUN_100e1324(int param_1,undefined1 *param_2,uint param_3,uint param_4)
+
+{
+  undefined1 uVar1;
+  int iVar2;
+  uint uVar3;
+  undefined4 uVar4;
+  undefined4 local_24;
+  uint local_20;
+  uint local_1c;
+  
+  uVar3 = *(uint *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 0xc);
+  local_24._0_1_ = '\0';
+  local_20 = param_3 & 0xffffff00;
+  local_1c = param_4 & 0xffffff00;
+  local_24._2_1_ = *(undefined1 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 2);
+  local_24._3_1_ = *param_2;
+  local_24._1_1_ = *(undefined1 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 3);
+  uVar1 = FUN_100e0970(&local_24,param_1,0,param_4);
+  *(undefined1 *)(uVar3 + 6) = uVar1;
+  local_24._1_1_ = *(undefined1 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 7);
+  local_24._0_1_ = '\x01';
+  uVar4 = 0;
+  iVar2 = FUN_100dfd96((char *)&local_24,param_1,(byte *)&local_20,(undefined1 *)&local_1c,0);
+  if (iVar2 != 0) {
+    iVar2 = FUN_10119f5e((uint)*(byte *)(param_1 + (local_1c & 0xff) * 0x10 + 1),local_20 & 0xff);
+    *(char *)(uVar3 + 4) = (char)iVar2;
+  }
+  cache_clean(uVar3,0x74);
+  return CONCAT17(local_24._3_1_,
+                  CONCAT16(local_24._2_1_,CONCAT15(local_24._1_1_,CONCAT14((char)local_24,uVar4))));
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e13c8 (size 0x22)
+ * Module:    services/imp
+ * Name:      FUN_100e13c8 (auto)
+ * Signature: uint __stdcall FUN_100e13c8(int param_1, uint param_2, uint param_3)
+ * Callees:   0   Callers: 11
+ * Source:    z50-ghidra/export3l/c/100e/100e13c8_FUN_100e13c8.c
+ */
+
+
+uint FUN_100e13c8(int param_1,uint param_2,uint param_3)
+
+{
+  uint uVar1;
+  
+  uVar1 = 0;
+  while( true ) {
+    if (param_3 <= uVar1) {
+      return 0;
+    }
+    if (*(byte *)(param_1 + uVar1 * 0x10 + 2) == param_2) break;
+    uVar1 = uVar1 + 1 & 0xff;
+  }
+  return uVar1;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e1116 (size 0x106)
+ * Module:    services/imp
+ * Name:      FUN_100e1116 (auto)
+ * Signature: undefined __stdcall FUN_100e1116(int param_1, undefined1 * param_2)
+ * Callees:   4   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e1116_FUN_100e1116.c
+ */
+
+
+/* WARNING: Heritage AFTER dead removal. Example location: s0xffffffd4 : 0x100e11c4 */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+undefined4 FUN_100e1116(int param_1,undefined1 *param_2)
+
+{
+  byte bVar1;
+  uint uVar2;
+  undefined1 uVar3;
+  int iVar4;
+  uint uVar5;
+  uint extraout_r3;
+  uint extraout_r3_00;
+  uint extraout_r3_01;
+  uint uVar6;
+  uint uVar7;
+  uint local_2c;
+  undefined4 local_28;
+  uint local_24;
+  byte local_20 [4];
+  
+  uVar7 = 0;
+  uVar6 = *(uint *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 0xc);
+  local_24 = 0;
+  local_20[0] = 0;
+  local_28 = (uint)CONCAT11(*param_2,*(undefined1 *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 2))
+             << 0x10;
+  iVar4 = param_1 + (uint)(byte)param_2[1] * 0x10;
+  uVar5 = (uint)*(byte *)(iVar4 + 4);
+  local_2c = (uint)*(uint3 *)(iVar4 + 3);
+  *(undefined1 *)(uVar6 + 5) = 0xff;
+  *(undefined1 *)(uVar6 + 6) = 0xff;
+  *(undefined1 *)(uVar6 + 7) = 0xff;
+  do {
+    if (local_20[uVar7 - 0xc] != 0) {
+      local_28._0_2_ = CONCAT11(local_20[uVar7 - 0xc],(char)local_28);
+      if (uVar7 == 0) {
+        uVar3 = FUN_100e0970(&local_28,param_1,0,uVar5);
+        *(undefined1 *)(uVar6 + 5) = uVar3;
+        uVar5 = extraout_r3_00;
+      }
+      else if (uVar7 == 1) {
+        uVar3 = FUN_100e0970(&local_28,param_1,1,uVar5);
+        *(undefined1 *)(uVar6 + 6) = uVar3;
+        uVar5 = extraout_r3_01;
+      }
+      else {
+        uVar3 = FUN_100e0970(&local_28,param_1,uVar7,uVar5);
+        *(undefined1 *)(uVar6 + 7) = uVar3;
+        uVar5 = extraout_r3;
+      }
+    }
+    uVar2 = local_28;
+    uVar7 = uVar7 + 1 & 0xff;
+  } while (uVar7 < 3);
+  bVar1 = *(byte *)(param_1 + (uint)(byte)param_2[1] * 0x10 + 7);
+  local_2c = (uint)bVar1;
+  local_28 = CONCAT31(local_28._1_3_,1);
+  if (bVar1 != 0) {
+    local_28._2_2_ = SUB42(uVar2,2);
+    local_28._0_2_ = CONCAT11(bVar1,1);
+    iVar4 = FUN_100dfd96((char *)&local_28,param_1,(byte *)&local_24,local_20,0);
+    if (iVar4 != 0) {
+      iVar4 = FUN_10119f5e((uint)*(byte *)(param_1 + (uint)local_20[0] * 0x10 + 1),local_24 & 0xff);
+      *(char *)(uVar6 + 4) = (char)iVar4;
+    }
+  }
+  cache_clean(uVar6,0x44);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e062a (size 0x346)
+ * Module:    core/runtime
+ * Name:      FUN_100e062a (auto)
+ * Signature: undefined __stdcall FUN_100e062a(int param_1, byte * param_2)
+ * Callees:   7   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e062a_FUN_100e062a.c
+ */
+
+
+undefined4 FUN_100e062a(int param_1,byte *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  char cVar3;
+  byte bVar4;
+  char *pcVar5;
+  int iVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  uint uVar10;
+  uint uVar11;
+  uint uVar12;
+  uint uVar13;
+  char local_58 [2];
+  undefined2 uStack_56;
+  byte local_54 [4];
+  undefined4 local_50;
+  byte local_4c [4];
+  uint local_48;
+  char local_44 [4];
+  undefined4 local_40;
+  byte local_3c;
+  byte local_3b;
+  byte local_3a;
+  byte local_39;
+  byte local_38;
+  byte local_37;
+  byte local_36;
+  byte local_35;
+  byte local_34;
+  byte local_33;
+  byte local_32;
+  byte local_31;
+  byte local_30;
+  byte local_2f;
+  byte local_2e;
+  byte local_2d;
+  byte local_2c;
+  byte local_2b;
+  
+  uVar13 = 0;
+  uVar11 = *(uint *)(param_1 + (uint)param_2[1] * 0x10 + 0xc);
+  _local_58 = 0;
+  local_54[0] = 0;
+  local_54[1] = 0;
+  local_54[2] = 0;
+  local_54[3] = 0;
+  local_50 = 0;
+  local_4c[0] = 0;
+  local_48 = 0;
+  local_44[0] = '\0';
+  local_44[1] = '\0';
+  local_44[2] = '\0';
+  local_44[3] = '\0';
+  bzero(&local_40,0x18);
+  cVar3 = *(char *)(param_1 + (uint)param_2[1] * 0x10 + 2);
+  do {
+    local_44[uVar13] = cVar3;
+    uVar13 = uVar13 + 1 & 0xff;
+  } while (uVar13 < 4);
+  _local_58 = CONCAT13(*param_2,_local_58);
+  local_50 = *(undefined4 *)(param_1 + (uint)param_2[1] * 0x10 + 7);
+  local_4c[0] = 0;
+  do {
+    if (local_54[local_4c[0] + 4] != 0) {
+      uVar13 = FUN_100e13c8(param_1,(uint)local_54[local_4c[0] + 4],(uint)*param_2);
+      local_4c[local_4c[0] + 4] = (byte)uVar13;
+    }
+    local_4c[0] = local_4c[0] + 1;
+  } while (local_4c[0] < 4);
+  pcVar5 = (char *)(param_1 + (local_48 & 0xff) * 0x10);
+  if (*pcVar5 == '\x02') {
+    uVar13 = 0;
+    *(uint *)(uVar11 + 0x20) = *(uint *)(uVar11 + 0x20) & 0xfffcffff | ((byte)pcVar5[1] & 3) << 0x10
+    ;
+    local_50 = *(undefined4 *)(pcVar5 + 7);
+    cVar3 = pcVar5[2];
+    do {
+      local_44[uVar13] = cVar3;
+      uVar13 = uVar13 + 1 & 0xff;
+    } while (uVar13 < 4);
+    local_4c[0] = 0;
+    do {
+      if (local_54[local_4c[0] + 4] != 0) {
+        uVar13 = FUN_100e13c8(param_1,(uint)local_54[local_4c[0] + 4],(uint)*param_2);
+        local_4c[local_4c[0] + 4] = (byte)uVar13;
+      }
+      local_4c[0] = local_4c[0] + 1;
+    } while (local_4c[0] < 4);
+  }
+  pcVar5 = (char *)(param_1 + (local_48 >> 8 & 0xff) * 0x10);
+  if (*pcVar5 == '\x03') {
+    local_50._0_2_ = CONCAT11(pcVar5[8],(undefined1)local_50);
+    *(uint *)(uVar11 + 0x24) =
+         *(uint *)(uVar11 + 0x24) & 0xffffff8f | ((byte)pcVar5[1] + 4 & 7) << 4;
+    local_44[1] = pcVar5[2];
+  }
+  pcVar5 = (char *)(param_1 + (local_48 >> 0x10 & 0xff) * 0x10);
+  if (*pcVar5 == '\x03') {
+    local_50._0_3_ = CONCAT12(pcVar5[9],(undefined2)local_50);
+    *(uint *)(uVar11 + 0x24) =
+         *(uint *)(uVar11 + 0x24) & 0xffff8fff | ((byte)pcVar5[1] + 4 & 7) << 0xc;
+    local_44[2] = pcVar5[2];
+  }
+  pcVar5 = (char *)(param_1 + (local_48 >> 0x18) * 0x10);
+  if (*pcVar5 == '\x03') {
+    local_50 = CONCAT13(pcVar5[10],(undefined3)local_50);
+    *(uint *)(uVar11 + 0x24) =
+         *(uint *)(uVar11 + 0x24) & 0xff8fffff | ((byte)pcVar5[1] + 4 & 7) << 0x14;
+    local_44[3] = pcVar5[2];
+  }
+  _local_58 = CONCAT31(stack0xffffffa9,1);
+  *(undefined4 *)(uVar11 + 4) = 0xff;
+  uVar13 = 0;
+  *(undefined4 *)(uVar11 + 8) = 0xff;
+  *(undefined4 *)(uVar11 + 0xc) = 0xff;
+  *(undefined4 *)(uVar11 + 0x10) = 0xff;
+  do {
+    if (local_54[uVar13 + 4] != 0) {
+      _local_58 = CONCAT22(CONCAT11(uStack_56._1_1_,local_44[uVar13]),
+                           CONCAT11(local_54[uVar13 + 4],local_58[0]));
+      iVar6 = FUN_100dfd96(local_58,param_1,local_54 + uVar13,local_4c,(byte)uVar13);
+      if (iVar6 != 0) {
+        iVar6 = FUN_10119f5e((uint)*(byte *)(param_1 + (uint)local_4c[0] * 0x10 + 1),
+                             (uint)local_54[uVar13]);
+        *(int *)(uVar11 + uVar13 * 4 + 4) = iVar6;
+      }
+    }
+    uVar13 = uVar13 + 1 & 0xff;
+  } while (uVar13 < 4);
+  bVar4 = *(byte *)(param_1 + (uint)param_2[1] * 0x10 + 3);
+  local_50 = CONCAT31(local_50._1_3_,bVar4);
+  uVar13 = FUN_100e13c8(param_1,(uint)bVar4,(uint)*param_2);
+  local_48._0_1_ = (char)uVar13;
+  if ((*(char *)(param_1 + uVar13 * 0x10) == '\x05') ||
+     (*(char *)(param_1 + uVar13 * 0x10) == '\x06')) {
+    uVar13 = FUN_100e13c8(param_1,(uint)*(byte *)(*(int *)(param_2 + 0x1c) + uVar13 * 3),
+                          (uint)*param_2);
+    local_48._0_1_ = (undefined1)uVar13;
+  }
+  uVar13 = (uint)*(byte *)(param_1 + (uVar13 & 0xff) * 0x10 + 1);
+  if (uVar13 < 0x10) {
+    *(uint *)(uVar11 + 0x1c) = *(uint *)(uVar11 + 0x1c) & 0xffffff0f | (uVar13 & 0xf) << 4;
+  }
+  FUN_100df8fc(param_1,param_2,(byte *)&local_40);
+  *(uint *)(uVar11 + 0x68) = *(uint *)(uVar11 + 0x68) & 0xffffffe0 | (byte)local_40 & 0x1f;
+  *(uint *)(uVar11 + 0x7c) = *(uint *)(uVar11 + 0x7c) & 0xfffffffc | local_3c & 3;
+  FUN_100df454(param_1,param_2,&local_40);
+  uVar8 = *(uint *)(uVar11 + 0x7c);
+  uVar7 = *(uint *)(uVar11 + 0x6c);
+  uVar9 = *(uint *)(uVar11 + 0x70);
+  uVar10 = *(uint *)(uVar11 + 0x74);
+  uVar12 = *(uint *)(uVar11 + 0x78);
+  uVar13 = local_3b & 0xf;
+  *(uint *)(uVar11 + 0x6c) = uVar7 & 0xfffffff0 | uVar13;
+  uVar1 = (local_3a & 0xf) << 8;
+  *(uint *)(uVar11 + 0x6c) = uVar7 & 0xfffff0f0 | uVar13 | uVar1;
+  uVar2 = (local_39 & 0xf) << 0x10;
+  *(uint *)(uVar11 + 0x6c) = uVar7 & 0xfff0f0f0 | uVar13 | uVar1 | uVar2;
+  *(uint *)(uVar11 + 0x6c) = uVar7 & 0xf0f0f0f0 | uVar13 | uVar1 | uVar2 | (local_38 & 0xf) << 0x18;
+  uVar1 = (local_2e & 7) << 4;
+  *(uint *)(uVar11 + 0x7c) = uVar8 & 0xffffff8f | uVar1;
+  uVar13 = local_37 & 0xf;
+  *(uint *)(uVar11 + 0x70) = uVar9 & 0xfffffff0 | uVar13;
+  uVar2 = (local_36 & 0xf) << 8;
+  *(uint *)(uVar11 + 0x70) = uVar9 & 0xfffff0f0 | uVar13 | uVar2;
+  *(uint *)(uVar11 + 0x70) = uVar9 & 0xfff0f0f0 | uVar13 | uVar2 | (local_35 & 0xf) << 0x10;
+  uVar2 = (local_2d & 3) << 8;
+  *(uint *)(uVar11 + 0x7c) = uVar8 & 0xfffffc8f | uVar1 | uVar2;
+  uVar13 = local_34 & 0xf;
+  *(uint *)(uVar11 + 0x74) = uVar10 & 0xfffffff0 | uVar13;
+  uVar7 = (local_33 & 0xf) << 8;
+  *(uint *)(uVar11 + 0x74) = uVar10 & 0xfffff0f0 | uVar13 | uVar7;
+  *(uint *)(uVar11 + 0x74) = uVar10 & 0xfff0f0f0 | uVar13 | uVar7 | (local_32 & 0xf) << 0x10;
+  uVar7 = (local_2c & 3) << 0xc;
+  *(uint *)(uVar11 + 0x7c) = uVar8 & 0xffffcc8f | uVar1 | uVar2 | uVar7;
+  uVar13 = local_31 & 0xf;
+  *(uint *)(uVar11 + 0x78) = uVar12 & 0xfffffff0 | uVar13;
+  uVar9 = (local_30 & 0xf) << 8;
+  *(uint *)(uVar11 + 0x78) = uVar12 & 0xfffff0f0 | uVar13 | uVar9;
+  *(uint *)(uVar11 + 0x78) = uVar12 & 0xfff0f0f0 | uVar13 | uVar9 | (local_2f & 0xf) << 0x10;
+  *(uint *)(uVar11 + 100) = *(uint *)(uVar11 + 100) & 0xfffffeff;
+  *(uint *)(uVar11 + 0x14) = *(uint *)(uVar11 + 0x14) & 0xffffefff;
+  *(uint *)(uVar11 + 0x20) = *(uint *)(uVar11 + 0x20) & 0xffffff3f | 0x100;
+  *(uint *)(uVar11 + 0x7c) = uVar8 & 0xfffccc8f | uVar1 | uVar2 | uVar7 | (local_2b & 3) << 0x10;
+  cache_clean(uVar11,0x88);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100e0a08 (size 0x284)
+ * Module:    core/runtime
+ * Name:      FUN_100e0a08 (auto)
+ * Signature: undefined8 __stdcall FUN_100e0a08(int param_1, byte * param_2, undefined4 param_3, uint param_4)
+ * Callees:   5   Callers: 0
+ * Source:    z50-ghidra/export3l/c/100e/100e0a08_FUN_100e0a08.c
+ */
+
+
+/* WARNING: Heritage AFTER dead removal. Example location: s0xffffffc8 : 0x100e0a7e */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+undefined8 FUN_100e0a08(int param_1,byte *param_2,undefined4 param_3,uint param_4)
+
+{
+  undefined1 uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  uint extraout_r3;
+  uint uVar5;
+  uint *puVar6;
+  uint uVar7;
+  int iVar8;
+  uint uVar9;
+  int iVar10;
+  byte local_38 [4];
+  undefined4 local_34;
+  uint local_30;
+  uint local_2c;
+  
+  uVar7 = 0;
+  iVar10 = 0;
+  uVar5 = *(uint *)(param_1 + (uint)param_2[1] * 0x10 + 0xc);
+  local_34._0_1_ = 0;
+  local_34._1_1_ = 0;
+  local_2c = 0;
+  local_30 = 0;
+  local_34._2_1_ = *(undefined1 *)(param_1 + (uint)param_2[1] * 0x10 + 2);
+  local_34._3_1_ = *param_2;
+  local_38[0] = *(byte *)(param_1 + (uint)param_2[1] * 0x10 + 3);
+  local_38[1] = 0;
+  local_38[2] = 0;
+  local_38[3] = 0;
+  do {
+    if (local_38[uVar7] != 0) {
+      uVar2 = FUN_100e13c8(param_1,(uint)local_38[uVar7],(uint)*param_2);
+      *(char *)((int)&local_2c + uVar7) = (char)uVar2;
+      param_4 = extraout_r3;
+    }
+    uVar7 = uVar7 + 1 & 0xff;
+  } while (uVar7 < 4);
+  if (local_38[0] != 0) {
+    local_34._1_1_ = local_38[0];
+    uVar1 = FUN_100e0970(&local_34,param_1,0,param_4);
+    *(undefined1 *)(uVar5 + 6) = uVar1;
+  }
+  uVar7 = 0;
+  local_38[0] = *(byte *)(param_1 + (uint)param_2[1] * 0x10 + 7);
+  local_38[1] = 0;
+  local_38[2] = 0;
+  local_38[3] = 0;
+  do {
+    if (local_38[uVar7] != 0) {
+      uVar2 = FUN_100e13c8(param_1,(uint)local_38[uVar7],(uint)*param_2);
+      *(char *)((int)&local_2c + uVar7) = (char)uVar2;
+    }
+    uVar7 = uVar7 + 1 & 0xff;
+  } while (uVar7 < 4);
+  uVar7 = (uint)*(byte *)(param_1 + (local_2c & 0xff) * 0x10 + 1);
+  if (uVar7 < 0x10) {
+    *(uint *)(uVar5 + 0xc) = *(uint *)(uVar5 + 0xc) & 0xfffffff0 | uVar7 & 0xf;
+  }
+  *(uint *)(uVar5 + 0xc) = *(uint *)(uVar5 + 0xc) & 0xffcfffff | 0x10000;
+  *(undefined4 *)(uVar5 + 0x6c) = 0;
+  *(undefined4 *)(uVar5 + 0x88) = 0;
+  *(uint *)(uVar5 + 0x1c) = *(uint *)(uVar5 + 0x1c) & 0xffffffe8;
+  switch(*(undefined1 *)(param_1 + (uint)param_2[1] * 0x10 + 1)) {
+  case 0x31:
+    iVar10 = 0;
+    break;
+  case 0x32:
+    iVar10 = 1;
+    break;
+  case 0x33:
+    iVar10 = 2;
+    break;
+  case 0x34:
+    iVar10 = 3;
+    break;
+  case 0x35:
+    iVar10 = 4;
+    break;
+  case 0x36:
+    iVar10 = 5;
+    break;
+  case 0x37:
+    iVar10 = 6;
+    break;
+  case 0x38:
+    iVar10 = 7;
+  }
+  puVar6 = (uint *)(uVar5 + 0x1c);
+  FUN_1011947c(*(undefined4 *)(uVar5 + 0x90),iVar10);
+  *(undefined4 *)(uVar5 + 0x94) = *(undefined4 *)(param_2 + 8);
+  *(undefined4 *)(uVar5 + 0x98) = *(undefined4 *)(param_2 + 0xc);
+  uVar3 = FUN_1011a6c8(*(int *)(param_2 + 0x18));
+  *(undefined4 *)(uVar5 + 0x8c) = uVar3;
+  uVar2 = *puVar6;
+  uVar7 = (uVar2 & 0xffffff) >> 0x14;
+  switch(uVar7) {
+  case 4:
+  case 5:
+    for (uVar7 = 0; uVar7 < *param_2; uVar7 = uVar7 + 1 & 0xff) {
+      iVar10 = param_1 + uVar7 * 0x10;
+      iVar8 = param_1 + (uint)param_2[1] * 0x10;
+      if (((*(char *)(iVar8 + 7) == *(char *)(iVar10 + 7)) &&
+          (*(char *)(iVar8 + 2) != *(char *)(iVar10 + 2))) &&
+         ((*(uint *)(*(int *)(iVar10 + 0xc) + 0x1c) & 0xf00000) != 0)) {
+        uVar7 = (*(byte *)(param_1 + uVar7 * 0x10 + 1) - 1 & 0xf) << 0x18;
+        *puVar6 = uVar2 & 0xf0ffffff | uVar7;
+        *puVar6 = uVar2 & 0xffffff | uVar7 | (*(byte *)(iVar10 + 1) - 1) * 0x10000000;
+        break;
+      }
+    }
+    break;
+  _default:
+    *puVar6 = uVar2 | 0xff000000;
+    break;
+  case 0xc:
+  case 0xd:
+  case 0xe:
+  case 0xf:
+    if (uVar7 == 0xc) {
+      uVar7 = 0xf;
+      uVar2 = 0xd;
+    }
+    else if (uVar7 == 0xd) {
+      uVar7 = 0xc;
+      uVar2 = 0xe;
+    }
+    else if (uVar7 == 0xe) {
+      uVar7 = 0xd;
+      uVar2 = 0xf;
+    }
+    else {
+      uVar7 = 0xe;
+      uVar2 = 0xc;
+    }
+    for (uVar4 = 0; uVar4 < *param_2; uVar4 = uVar4 + 1 & 0xff) {
+      iVar10 = param_1 + uVar4 * 0x10;
+      iVar8 = param_1 + (uint)param_2[1] * 0x10;
+      if (((*(char *)(iVar8 + 7) == *(char *)(iVar10 + 7)) &&
+          (*(char *)(iVar8 + 2) != *(char *)(iVar10 + 2))) &&
+         (uVar9 = *(uint *)(*(int *)(iVar10 + 0xc) + 0x1c), (uVar9 & 0xf00000) != 0)) {
+        uVar9 = (uVar9 & 0xffffff) >> 0x14;
+        if (uVar9 == uVar7) {
+          local_30 = local_30 + 1 & 0xff;
+          *puVar6 = *puVar6 & 0xf0ffffff | (*(byte *)(iVar10 + 1) - 1 & 0xf) << 0x18;
+        }
+        else if (uVar9 == uVar2) {
+          local_30 = local_30 + 1 & 0xff;
+          *puVar6 = *puVar6 & 0xfffffff | (*(byte *)(iVar10 + 1) - 1) * 0x10000000;
+        }
+        if (local_30 == 2) break;
+      }
+    }
+  }
+  if (*(int *)(uVar5 + 0x9c) != 0) {
+    param_2[0x14] =
+         param_2[0x14] |
+         (byte)(1 << (*(byte *)(param_1 + (uint)param_2[1] * 0x10 + 1) - 0x31 & 0xff));
+  }
+  cache_clean(uVar5,0xa0);
+  return CONCAT17(local_34._3_1_,
+                  CONCAT16(local_34._2_1_,
+                           CONCAT15(local_34._1_1_,
+                                    CONCAT14((undefined1)local_34,
+                                             CONCAT13(local_38[3],
+                                                      CONCAT12(local_38[2],
+                                                               CONCAT11(local_38[1],local_38[0])))))
+                          ));
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df8fc (size 0x47c)
+ * Module:    drivers/tg
+ * Name:      FUN_100df8fc (auto)
+ * Signature: undefined __stdcall FUN_100df8fc(int param_1, byte * param_2, byte * param_3)
+ * Callees:   3   Callers: 4
+ * Source:    z50-ghidra/export3l/c/100d/100df8fc_FUN_100df8fc.c
+ */
+
+
+undefined4 FUN_100df8fc(int param_1,byte *param_2,byte *param_3)
+
+{
+  char cVar1;
+  byte bVar2;
+  undefined1 uVar3;
+  char *pcVar4;
+  uint uVar5;
+  uint uVar6;
+  byte bVar7;
+  int iVar8;
+  uint uVar9;
+  uint uVar10;
+  uint uVar11;
+  bool bVar12;
+  uint local_34;
+  char local_30 [4];
+  undefined4 local_2c;
+  uint local_28;
+  
+  uVar9 = 0;
+  uVar10 = 0;
+  uVar11 = 0;
+  bVar12 = false;
+  local_2c = 0;
+  local_30[0] = '\0';
+  local_30[1] = '\0';
+  local_30[2] = '\0';
+  local_30[3] = '\0';
+  local_34 = 0;
+  FUN_10172f6c((undefined4 *)param_3,0x16);
+  pcVar4 = (char *)(param_1 + (uint)param_2[1] * 0x10);
+  cVar1 = *pcVar4;
+  uVar5 = (uint)(byte)pcVar4[3];
+  if ((cVar1 == '\x04') || (cVar1 == '\a')) {
+    uVar11 = 2;
+  }
+  else if (cVar1 == '\b') {
+    uVar11 = 4;
+  }
+  else if (cVar1 == '\t') {
+    uVar11 = 1;
+  }
+  uVar6 = FUN_100e13c8(param_1,uVar5,(uint)*param_2);
+  local_34 = CONCAT31(local_34._1_3_,(char)uVar6);
+  pcVar4 = (char *)(param_1 + uVar6 * 0x10);
+  local_2c = CONCAT31(local_2c._1_3_,pcVar4[2]);
+  cVar1 = *pcVar4;
+  local_30[0] = cVar1;
+  if ((cVar1 == '\0') || (cVar1 == '\x01')) {
+    bVar7 = *param_2;
+    for (; uVar10 < bVar7; uVar10 = uVar10 + 1 & 0xff) {
+      pcVar4 = (char *)(param_1 + uVar10 * 0x10);
+      if ((byte)pcVar4[7] == uVar5) {
+        bVar12 = true;
+        local_30[uVar9 - 4] = (char)uVar10;
+        local_30[uVar9 + 4] = pcVar4[2];
+        local_30[uVar9] = *pcVar4;
+        uVar9 = uVar9 + 1 & 0xff;
+      }
+    }
+    if (!bVar12) {
+      local_2c = local_2c & 0xffffff00;
+      if (param_2[0x20] == 2) {
+        bVar7 = param_3[4];
+        bVar2 = 1;
+      }
+      else {
+        if (param_2[0x20] != 3) goto LAB_100df9e6;
+        bVar7 = param_3[4];
+        bVar2 = 2;
+      }
+      *param_3 = bVar2;
+      param_3[4] = bVar7 + 1;
+    }
+  }
+  else {
+    bVar12 = true;
+  }
+LAB_100df9e6:
+  pcVar4 = (char *)(param_1 + (uint)param_2[1] * 0x10);
+  if (*pcVar4 == '\a') {
+    uVar5 = (uint)(byte)pcVar4[4];
+    if (uVar5 == 0) goto LAB_100dfa70;
+    uVar10 = FUN_100e13c8(param_1,uVar5,(uint)*param_2);
+    pcVar4 = (char *)(param_1 + uVar10 * 0x10);
+    local_30[uVar9 - 4] = (char)uVar10;
+    local_30[uVar9 + 4] = pcVar4[2];
+    cVar1 = *pcVar4;
+    local_30[uVar9] = cVar1;
+    if ((cVar1 == '\0') || (cVar1 == '\x01')) {
+      bVar7 = *param_2;
+      for (uVar10 = 0; uVar10 < bVar7; uVar10 = uVar10 + 1 & 0xff) {
+        pcVar4 = (char *)(param_1 + uVar10 * 0x10);
+        if ((byte)pcVar4[7] == uVar5) {
+          bVar12 = true;
+          local_30[uVar9 - 4] = (char)uVar10;
+          local_30[uVar9 + 4] = pcVar4[2];
+          local_30[uVar9] = *pcVar4;
+          uVar9 = uVar9 + 1 & 0xff;
+        }
+      }
+      if (!bVar12) {
+        local_30[uVar9 + 4] = '\0';
+      }
+    }
+  }
+  if (*(char *)(param_1 + (uint)param_2[1] * 0x10) == '\t') {
+LAB_100dfcb2:
+    bVar7 = param_3[4];
+    uVar5 = 0;
+    do {
+      if (((uVar11 - bVar7 & 0xff) <= uVar5) || ((byte)local_30[uVar5 + 4] == 0)) {
+        if ((*(char *)(param_1 + (uint)param_2[1] * 0x10) == '\t') && (5 < *param_3)) {
+          *param_3 = 0;
+          param_3[4] = 0;
+        }
+        return;
+      }
+      uVar9 = FUN_100e13c8(param_1,(uint)(byte)local_30[uVar5 + 4],(uint)*param_2);
+      switch(*(undefined1 *)(param_1 + uVar9 * 0x10 + 1)) {
+      case 0x23:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 4;
+        break;
+      case 0x24:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 5;
+        break;
+      _default:
+        goto switchD_100dfcda_caseD_25;
+      case 0x31:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0x10;
+        break;
+      case 0x32:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0x11;
+        break;
+      case 0x33:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0x12;
+        break;
+      case 0x34:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0x13;
+        break;
+      case 0x35:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0x14;
+        break;
+      case 0x36:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0x15;
+        break;
+      case 0x37:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0x16;
+        break;
+      case 0x38:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0x17;
+        break;
+      case 0x39:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 8;
+        break;
+      case 0x3a:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 9;
+        break;
+      case 0x3b:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 10;
+        break;
+      case 0x3c:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0xb;
+        break;
+      case 0x3d:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0xc;
+        break;
+      case 0x3e:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0xd;
+        break;
+      case 0x3f:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0xe;
+        break;
+      case 0x40:
+        uVar9 = (uint)param_3[4];
+        bVar2 = 0xf;
+      }
+      param_3[uVar9] = bVar2;
+switchD_100dfcda_caseD_25:
+      uVar5 = uVar5 + 1 & 0xff;
+      param_3[4] = param_3[4] + 1;
+    } while( true );
+  }
+LAB_100dfa70:
+  bVar12 = local_30[0] == '\v';
+LAB_100dfa76:
+  while (bVar12) {
+    uVar5 = local_34 & 0xff;
+    bVar12 = true;
+    uVar9 = (*(uint *)(*(int *)(param_1 + uVar5 * 0x10 + 0xc) + 0x1c) & 0xffffff) >> 0x14;
+    if (uVar9 == 0xc) {
+      bVar7 = *(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3 + 1);
+      uVar9 = 0xd;
+      bVar2 = *(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3);
+LAB_100dfb00:
+      uVar3 = FUN_100df8a4(param_1,param_2,uVar9,(uint)bVar2,(uint)bVar7);
+      local_2c._0_2_ = CONCAT11(uVar3,(undefined1)local_2c);
+      iVar8 = (local_34 & 0xff) * 3;
+      bVar7 = *(byte *)(*(int *)(param_2 + 0x1c) + iVar8 + 1);
+      uVar5 = 0xe;
+      bVar2 = *(byte *)(*(int *)(param_2 + 0x1c) + iVar8);
+LAB_100dfb20:
+      uVar3 = FUN_100df8a4(param_1,param_2,uVar5,(uint)bVar2,(uint)bVar7);
+      local_2c._0_3_ = CONCAT12(uVar3,(undefined2)local_2c);
+      iVar8 = (local_34 & 0xff) * 3;
+      bVar7 = *(byte *)(*(int *)(param_2 + 0x1c) + iVar8 + 1);
+      uVar5 = 0xf;
+      bVar2 = *(byte *)(*(int *)(param_2 + 0x1c) + iVar8);
+LAB_100dfb40:
+      uVar3 = FUN_100df8a4(param_1,param_2,uVar5,(uint)bVar2,(uint)bVar7);
+      local_2c = CONCAT13(uVar3,(undefined3)local_2c);
+      break;
+    }
+    if (uVar9 < 0xd) {
+      if (uVar9 == 0) {
+        uVar10 = (uint)*param_2;
+        for (uVar9 = 0; uVar9 < uVar10; uVar9 = uVar9 + 1 & 0xff) {
+          pcVar4 = (char *)(param_1 + uVar9 * 0x10);
+          if ((*pcVar4 == '\n') &&
+             (*(char *)(*(int *)(param_2 + 0x1c) + uVar9 * 3 + 2) ==
+              *(char *)(param_1 + (uint)param_2[1] * 0x10 + 2))) {
+            for (uVar6 = 0; uVar6 < uVar10; uVar6 = uVar6 + 1 & 0xff) {
+              if ((uVar6 != uVar9) && (pcVar4[7] == *(char *)(param_1 + uVar6 * 0x10 + 7))) {
+                bVar12 = false;
+                break;
+              }
+            }
+          }
+        }
+        if (bVar12) {
+          local_2c = local_2c & 0xffffff00;
+          iVar8 = *(int *)(param_2 + 0x1c);
+          uVar9 = 0;
+          cVar1 = *(char *)(iVar8 + uVar5 * 3);
+          local_28 = (uint)*(byte *)(iVar8 + uVar5 * 3 + 1);
+          for (uVar5 = 0; uVar5 < uVar10; uVar5 = uVar5 + 1 & 0xff) {
+            pcVar4 = (char *)(param_1 + uVar5 * 0x10);
+            if ((((*pcVar4 == '\v') && (*(char *)(iVar8 + uVar5 * 3) == cVar1)) &&
+                (*(byte *)(iVar8 + uVar5 * 3 + 1) == local_28)) &&
+               ((*(uint *)(*(int *)(pcVar4 + 0xc) + 0x1c) & 0xf00000) == 0)) {
+              local_30[uVar9 + 4] = pcVar4[2];
+              uVar9 = uVar9 + 1 & 0xff;
+              if (uVar11 <= uVar9) break;
+            }
+          }
+        }
+        break;
+      }
+      if (uVar9 != 4) goto code_r0x100dfa9a;
+      bVar7 = *(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3 + 1);
+      uVar9 = 5;
+      bVar2 = *(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3);
+      goto LAB_100dfad0;
+    }
+    if (uVar9 == 0xd) {
+      bVar7 = *(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3 + 1);
+      uVar9 = 0xc;
+      bVar2 = *(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3);
+      goto LAB_100dfb00;
+    }
+    if (uVar9 == 0xe) {
+      uVar3 = FUN_100df8a4(param_1,param_2,0xc,(uint)*(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3)
+                           ,(uint)*(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3 + 1));
+      local_2c._0_2_ = CONCAT11(uVar3,(undefined1)local_2c);
+      iVar8 = (local_34 & 0xff) * 3;
+      bVar7 = *(byte *)(*(int *)(param_2 + 0x1c) + iVar8 + 1);
+      uVar5 = 0xd;
+      bVar2 = *(byte *)(*(int *)(param_2 + 0x1c) + iVar8);
+      goto LAB_100dfb20;
+    }
+    bVar12 = false;
+    if (uVar9 == 0xf) {
+      uVar3 = FUN_100df8a4(param_1,param_2,0xc,(uint)*(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3)
+                           ,(uint)*(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3 + 1));
+      local_2c._0_2_ = CONCAT11(uVar3,(undefined1)local_2c);
+      iVar8 = (local_34 & 0xff) * 3;
+      uVar3 = FUN_100df8a4(param_1,param_2,0xd,(uint)*(byte *)(*(int *)(param_2 + 0x1c) + iVar8),
+                           (uint)*(byte *)(*(int *)(param_2 + 0x1c) + iVar8 + 1));
+      local_2c._0_3_ = CONCAT12(uVar3,(undefined2)local_2c);
+      iVar8 = (local_34 & 0xff) * 3;
+      bVar7 = *(byte *)(*(int *)(param_2 + 0x1c) + iVar8 + 1);
+      uVar5 = 0xe;
+      bVar2 = *(byte *)(*(int *)(param_2 + 0x1c) + iVar8);
+      goto LAB_100dfb40;
+    }
+  }
+  goto LAB_100dfcb2;
+code_r0x100dfa9a:
+  bVar12 = false;
+  if (uVar9 == 5) goto LAB_100dfac0;
+  goto LAB_100dfa76;
+LAB_100dfac0:
+  bVar7 = *(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3 + 1);
+  uVar9 = 4;
+  bVar2 = *(byte *)(*(int *)(param_2 + 0x1c) + uVar5 * 3);
+LAB_100dfad0:
+  uVar3 = FUN_100df8a4(param_1,param_2,uVar9,(uint)bVar2,(uint)bVar7);
+  local_2c._0_2_ = CONCAT11(uVar3,(undefined1)local_2c);
+  goto LAB_100dfcb2;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x100df454 (size 0x412)
+ * Module:    drivers/tg
+ * Name:      FUN_100df454 (auto)
+ * Signature: undefined __stdcall FUN_100df454(int param_1, byte * param_2, undefined4 * param_3)
+ * Callees:   5   Callers: 5
+ * Source:    z50-ghidra/export3l/c/100d/100df454_FUN_100df454.c
+ */
+
+
+undefined4 FUN_100df454(int param_1,byte *param_2,undefined4 *param_3)
+
+{
+  char cVar1;
+  bool bVar2;
+  byte bVar3;
+  undefined1 uVar4;
+  undefined1 *puVar5;
+  uint uVar6;
+  int iVar7;
+  uint uVar8;
+  uint uVar9;
+  uint uVar10;
+  char *pcVar11;
+  bool bVar12;
+  byte *pbVar13;
+  byte local_38 [4];
+  undefined4 local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  
+  uVar8 = 0;
+  uVar9 = 0;
+  bVar2 = false;
+  local_38[0] = 0;
+  local_38[1] = 0;
+  local_38[2] = 0;
+  local_38[3] = 0;
+  local_34 = 0;
+  local_30 = 0;
+  local_2c = 0;
+  FUN_10172f6c(param_3,0x16);
+  puVar5 = (undefined1 *)(param_1 + (uint)param_2[1] * 0x10);
+  uVar10 = (uint)(byte)puVar5[2];
+  switch(*puVar5) {
+  case 4:
+  case 7:
+    pbVar13 = local_38;
+    break;
+  case 5:
+  case 6:
+    bVar2 = true;
+    uVar8 = 0;
+    uVar9 = 4;
+    bVar3 = 1;
+    do {
+      for (uVar6 = 0; uVar6 < *param_2; uVar6 = uVar6 + 1 & 0xff) {
+        if (param_2[1] != uVar6) {
+          pcVar11 = (char *)(param_1 + uVar6 * 0x10);
+          cVar1 = *pcVar11;
+          if ((((cVar1 == '\x04') || (cVar1 == '\a')) || (cVar1 == '\b')) || (cVar1 == '\t')) {
+            if ((*(byte *)(*(int *)(param_2 + 0x1c) + uVar6 * 3 + 2) == uVar10) &&
+               (*(byte *)(*(int *)(param_2 + 0x1c) + uVar6 * 3 + 1) == bVar3)) {
+              local_38[uVar8] = pcVar11[2];
+              uVar8 = uVar8 + 1 & 0xff;
+            }
+          }
+          if (3 < uVar8) goto LAB_100df574;
+        }
+      }
+    } while ((uVar8 < 4) && (bVar3 = bVar3 + 1, bVar3 < 5));
+LAB_100df574:
+    uVar8 = 0;
+    goto LAB_100df69e;
+  case 8:
+    uVar9 = 2;
+    iVar7 = FUN_100df298(param_1,param_2,uVar10,1,(int)local_38,0);
+    bVar12 = (*(uint *)(*(int *)(param_1 + (uint)param_2[1] * 0x10 + 0xc) + 0x14) & 0x3000000) == 0;
+    do {
+      if (bVar12) goto switchD_100df494_default;
+      bVar3 = FUN_100df35a(param_1,param_2,uVar10,1);
+      bVar12 = true;
+    } while (bVar3 == 0);
+    pbVar13 = local_38 + iVar7;
+    uVar10 = (uint)bVar3;
+    break;
+  case 9:
+    iVar7 = FUN_100df298(param_1,param_2,uVar10,1,(int)local_38,0);
+    bVar3 = FUN_100df3e4(param_1,param_2,1);
+    if (1 < bVar3) {
+      bVar3 = FUN_100df35a(param_1,param_2,uVar10,1);
+      if (bVar3 != 0) {
+        FUN_100df298(param_1,param_2,(uint)bVar3,1,(int)(local_38 + iVar7),0);
+      }
+    }
+    iVar7 = FUN_100df298(param_1,param_2,uVar10,2,(int)&local_34,0);
+    bVar3 = FUN_100df3e4(param_1,param_2,2);
+    if (1 < bVar3) {
+      bVar3 = FUN_100df35a(param_1,param_2,uVar10,2);
+      if (bVar3 != 0) {
+        FUN_100df298(param_1,param_2,(uint)bVar3,2,(int)(local_38 + iVar7 + 4),0);
+      }
+    }
+    iVar7 = FUN_100df298(param_1,param_2,uVar10,3,(int)&local_34 + 3,0);
+    bVar3 = FUN_100df3e4(param_1,param_2,3);
+    if (1 < bVar3) {
+      bVar3 = FUN_100df35a(param_1,param_2,uVar10,3);
+      if (bVar3 != 0) {
+        FUN_100df298(param_1,param_2,(uint)bVar3,3,(int)(local_38 + iVar7 + 7),0);
+      }
+    }
+    iVar7 = FUN_100df298(param_1,param_2,uVar10,4,(int)&local_30 + 2,0);
+    bVar3 = FUN_100df3e4(param_1,param_2,4);
+    if (1 < bVar3) {
+      bVar3 = FUN_100df35a(param_1,param_2,uVar10,4);
+      if (bVar3 != 0) {
+        FUN_100df298(param_1,param_2,(uint)bVar3,4,(int)(local_38 + iVar7 + 10),0);
+      }
+    }
+    do {
+      if (local_38[uVar8] == 0) break;
+      *(char *)((int)param_3 + 0x12) = *(char *)((int)param_3 + 0x12) + '\x01';
+      uVar10 = FUN_100e13c8(param_1,(uint)local_38[uVar8],(uint)*param_2);
+      switch(*(undefined1 *)(param_1 + uVar10 * 0x10 + 1)) {
+      case 0x25:
+        uVar4 = 9;
+        break;
+      case 0x26:
+        uVar4 = 10;
+        break;
+      case 0x27:
+        uVar4 = 0xb;
+        break;
+      case 0x28:
+        uVar4 = 8;
+        break;
+      case 0x29:
+        uVar4 = 2;
+        break;
+      case 0x2a:
+        uVar4 = 3;
+        break;
+      case 0x2b:
+        uVar4 = 4;
+        break;
+      case 0x2c:
+        uVar4 = 5;
+        break;
+      _default:
+        goto switchD_100df762_default;
+      }
+      *(undefined1 *)((int)param_3 + uVar8 + 5) = uVar4;
+switchD_100df762_default:
+      uVar8 = uVar8 + 1 & 0xff;
+    } while (uVar8 < 4);
+    uVar10 = 4;
+    do {
+      if (local_38[uVar10] == 0) break;
+      *(char *)((int)param_3 + 0x13) = *(char *)((int)param_3 + 0x13) + '\x01';
+      uVar8 = FUN_100e13c8(param_1,(uint)local_38[uVar10],(uint)*param_2);
+      cVar1 = *(char *)(param_1 + uVar8 * 0x10 + 1);
+      if (cVar1 == ')') {
+        uVar4 = 2;
+LAB_100df7e2:
+        *(undefined1 *)((int)param_3 + uVar10 + 5) = uVar4;
+      }
+      else {
+        if (cVar1 == '*') {
+          uVar4 = 3;
+          goto LAB_100df7e2;
+        }
+        if (cVar1 == '+') {
+          uVar4 = 4;
+          goto LAB_100df7e2;
+        }
+        if (cVar1 == ',') {
+          uVar4 = 5;
+          goto LAB_100df7e2;
+        }
+      }
+      uVar10 = uVar10 + 1 & 0xff;
+    } while (uVar10 < 7);
+    uVar10 = 7;
+    do {
+      if (local_38[uVar10] == 0) break;
+      *(char *)(param_3 + 5) = *(char *)(param_3 + 5) + '\x01';
+      uVar8 = FUN_100e13c8(param_1,(uint)local_38[uVar10],(uint)*param_2);
+      cVar1 = *(char *)(param_1 + uVar8 * 0x10 + 1);
+      if (cVar1 == ')') {
+        uVar4 = 2;
+LAB_100df834:
+        *(undefined1 *)((int)param_3 + uVar10 + 5) = uVar4;
+      }
+      else {
+        if (cVar1 == '*') {
+          uVar4 = 3;
+          goto LAB_100df834;
+        }
+        if (cVar1 == '+') {
+          uVar4 = 4;
+          goto LAB_100df834;
+        }
+        if (cVar1 == ',') {
+          uVar4 = 5;
+          goto LAB_100df834;
+        }
+      }
+      uVar10 = uVar10 + 1 & 0xff;
+    } while (uVar10 < 10);
+    uVar10 = 10;
+    do {
+      if ((0xc < uVar10) || (local_38[uVar10] == 0)) {
+        return;
+      }
+      *(char *)((int)param_3 + 0x15) = *(char *)((int)param_3 + 0x15) + '\x01';
+      uVar8 = FUN_100e13c8(param_1,(uint)local_38[uVar10],(uint)*param_2);
+      cVar1 = *(char *)(param_1 + uVar8 * 0x10 + 1);
+      if (cVar1 == ')') {
+        uVar4 = 2;
+LAB_100df88c:
+        *(undefined1 *)((int)param_3 + uVar10 + 5) = uVar4;
+      }
+      else {
+        if (cVar1 == '*') {
+          uVar4 = 3;
+          goto LAB_100df88c;
+        }
+        if (cVar1 == '+') {
+          uVar4 = 4;
+          goto LAB_100df88c;
+        }
+        if (cVar1 == ',') {
+          uVar4 = 5;
+          goto LAB_100df88c;
+        }
+      }
+      uVar10 = uVar10 + 1 & 0xff;
+    } while( true );
+  _default:
+    goto switchD_100df494_default;
+  }
+  uVar9 = 2;
+  FUN_100df298(param_1,param_2,uVar10,1,(int)pbVar13,0);
+switchD_100df494_default:
+  do {
+    if (uVar9 <= uVar8) {
+      return;
+    }
+LAB_100df69e:
+    if (local_38[uVar8] == 0) {
+      return;
+    }
+    *(char *)((int)param_3 + 0x12) = *(char *)((int)param_3 + 0x12) + '\x01';
+    uVar10 = FUN_100e13c8(param_1,(uint)local_38[uVar8],(uint)*param_2);
+    uVar4 = *(undefined1 *)(param_1 + uVar10 * 0x10 + 1);
+    if (bVar2) {
+      switch(uVar4) {
+      case 0x25:
+        uVar4 = 1;
+        break;
+      case 0x26:
+switchD_100df6ca_caseD_26:
+        uVar4 = 2;
+        break;
+      case 0x27:
+switchD_100df6ca_caseD_27:
+        uVar4 = 3;
+        break;
+      case 0x28:
+        uVar4 = 0xc;
+        break;
+      case 0x29:
+switchD_100df6ca_caseD_29:
+        uVar4 = 4;
+        break;
+      case 0x2a:
+switchD_100df6ca_caseD_2a:
+        uVar4 = 5;
+        break;
+      case 0x2b:
+        uVar4 = 6;
+        break;
+      case 0x2c:
+        uVar4 = 7;
+        break;
+      case 0x2d:
+switchD_100df6ca_caseD_2d:
+        uVar4 = 8;
+        break;
+      case 0x2e:
+switchD_100df6ca_caseD_2e:
+        uVar4 = 9;
+        break;
+      case 0x2f:
+switchD_100df6ca_caseD_2f:
+        uVar4 = 10;
+        break;
+      case 0x30:
+switchD_100df6ca_caseD_30:
+        uVar4 = 0xb;
+        break;
+      _default:
+        goto switchD_100df6ca_default;
+      }
+      *(undefined1 *)((int)param_3 + uVar8 + 5) = uVar4;
+    }
+    else {
+      switch(uVar4) {
+      case 0x25:
+        goto switchD_100df6ca_caseD_2e;
+      case 0x26:
+        goto switchD_100df6ca_caseD_2f;
+      case 0x27:
+        goto switchD_100df6ca_caseD_30;
+      case 0x28:
+        goto switchD_100df6ca_caseD_2d;
+      case 0x29:
+        goto switchD_100df6ca_caseD_26;
+      case 0x2a:
+        goto switchD_100df6ca_caseD_27;
+      case 0x2b:
+        goto switchD_100df6ca_caseD_29;
+      case 0x2c:
+        goto switchD_100df6ca_caseD_2a;
+      }
+    }
+switchD_100df6ca_default:
+    uVar8 = uVar8 + 1 & 0xff;
+  } while( true );
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x10119f5e (size 0x1a)
+ * Module:    drivers/videopipe
+ * Name:      FUN_10119f5e (auto)
+ * Signature: int __stdcall FUN_10119f5e(int param_1, int param_2)
+ * Callees:   0   Callers: 22
+ * Source:    z50-ghidra/export3l/c/1011/10119f5e_FUN_10119f5e.c
+ */
+
+
+int FUN_10119f5e(int param_1,int param_2)
+
+{
+  return (int)(char)(&UNK_1062a388)[param_2 + (param_1 + -0x25) * 4];
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x10119efe (size 0x60)
+ * Module:    drivers/videopipe
+ * Name:      FUN_10119efe (auto)
+ * Signature: undefined8 __stdcall FUN_10119efe(int param_1, uint * param_2, uint * param_3, int param_4, uint * param_5, int param_6)
+ * Callees:   4   Callers: 9
+ * Source:    z50-ghidra/export3l/c/1011/10119efe_FUN_10119efe.c
+ */
+
+
+undefined8
+FUN_10119efe(int param_1,uint *param_2,uint *param_3,int param_4,uint *param_5,int param_6)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  uint *puVar4;
+  int local_2c [2];
+  
+  iVar3 = 0;
+  local_2c[0] = 0;
+  local_2c[1] = 0;
+  puVar4 = param_2;
+  do {
+    iVar1 = FUN_1011a70a(param_1,param_3,local_2c);
+    if (iVar1 != 0) {
+      uVar2 = FUN_10119c94(*param_3,(int *)param_2,param_4,param_6,param_5);
+      puVar4 = param_5;
+      goto LAB_101198b6;
+    }
+    nk_evf_clr((uint *)0xc1d86e04,1);
+    iVar1 = nk_evf_twait_or((uint *)0xc1d86e04,1,(uint *)(local_2c + 1),10);
+    if (iVar1 == 0) {
+      iVar3 = iVar3 + 10;
+    }
+  } while ((iVar3 < param_6) || (param_6 < 0));
+  uVar2 = 1;
+LAB_101198b6:
+  return CONCAT44(puVar4,uVar2);
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x10119fb0 (size 0x18)
+ * Module:    drivers/videopipe
+ * Name:      FUN_10119fb0 (auto)
+ * Signature: undefined __stdcall FUN_10119fb0(int param_1, uint param_2)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/10119fb0_FUN_10119fb0.c
+ */
+
+
+undefined4 FUN_10119fb0(int param_1,uint param_2)
+
+{
+  FUN_101906f8(*(int *)(param_1 * 4 + -0x3e2791f0),param_2,
+               *(undefined4 *)(param_1 * 0x30 + -0x3e2788b4));
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x10119f98 (size 0x18)
+ * Module:    drivers/videopipe
+ * Name:      FUN_10119f98 (auto)
+ * Signature: undefined __stdcall FUN_10119f98(int param_1, int param_2)
+ * Callees:   1   Callers: 9
+ * Source:    z50-ghidra/export3l/c/1011/10119f98_FUN_10119f98.c
+ */
+
+
+undefined4 FUN_10119f98(int param_1,int param_2)
+
+{
+  FUN_10190114(*(int *)(param_1 * 4 + -0x3e2791f0),param_2,
+               *(undefined4 *)(param_1 * 0x30 + -0x3e2788b4));
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x10119f6a (size 0x2e)
+ * Module:    drivers/videopipe
+ * Name:      FUN_10119f6a (auto)
+ * Signature: undefined __stdcall FUN_10119f6a(int param_1, void * param_2)
+ * Callees:   3   Callers: 9
+ * Source:    z50-ghidra/export3l/c/1011/10119f6a_FUN_10119f6a.c
+ */
+
+
+undefined4 FUN_10119f6a(int param_1,void *param_2)
+
+{
+  FUN_10172f44((int *)0xc1d86dec);
+  DAT_c180af10 = 1;
+  memcpy((void *)(param_1 * 0x30 + -0x3e2788e0),param_2,0x30);
+  FUN_10172f3e((int *)0xc1d86dec);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x10119fc8 (size 0x48)
+ * Module:    drivers/videopipe
+ * Name:      FUN_10119fc8 (auto)
+ * Signature: undefined __stdcall FUN_10119fc8(int param_1, uint param_2)
+ * Callees:   1   Callers: 0
+ * Source:    z50-ghidra/export3l/c/1011/10119fc8_FUN_10119fc8.c
+ */
+
+
+undefined4 FUN_10119fc8(int param_1,uint param_2)
+
+{
+  uint local_10 [3];
+  
+  local_10[0] = 0;
+  local_10[1] = 0;
+  local_10[2] = 0;
+  if (param_1 << 0x1e < 0) {
+    local_10[0] = (param_2 & 1) << 2;
+  }
+  if (param_1 << 0x1d < 0) {
+    local_10[2] = param_2 & 1;
+  }
+  if (param_1 << 0x1c < 0) {
+    local_10[2] = local_10[2] | (param_2 & 1) << 1;
+  }
+  if (param_1 << 0x11 < 0) {
+    local_10[2] = local_10[2] | (param_2 & 1) << 0xc;
+  }
+  FUN_1018ccac(DAT_c180aef4,local_10,param_2);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a130 (size 0x18)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a130 (auto)
+ * Signature: undefined __stdcall FUN_1011a130(uint param_1, int param_2, int param_3)
+ * Callees:   0   Callers: 0
+ * Source:    z50-ghidra/export3l/c/1011/1011a130_FUN_1011a130.c
+ */
+
+
+undefined4 FUN_1011a130(uint param_1,int param_2,int param_3)
+
+{
+  uint uVar1;
+  
+  if (param_2 == 1) {
+    uVar1 = *(uint *)(&DAT_c180af14 + (uint)*(byte *)(param_3 + 0x13) * 4) | param_1;
+  }
+  else {
+    uVar1 = *(uint *)(&DAT_c180af14 + (uint)*(byte *)(param_3 + 0x13) * 4) & ~param_1;
+  }
+  *(uint *)(&DAT_c180af14 + (uint)*(byte *)(param_3 + 0x13) * 4) = uVar1;
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a148 (size 0x16)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a148 (auto)
+ * Signature: undefined __stdcall FUN_1011a148(int param_1)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a148_FUN_1011a148.c
+ */
+
+
+undefined4 FUN_1011a148(int param_1)
+
+{
+  byte bVar1;
+  
+  bVar1 = 0;
+  do {
+    bVar1 = bVar1 + 1;
+  } while (bVar1 < 0xd);
+  FUN_1018caf6(DAT_c180aef4,param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a010 (size 0x78)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a010 (auto)
+ * Signature: undefined __stdcall FUN_1011a010(uint param_1, uint param_2)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a010_FUN_1011a010.c
+ */
+
+
+undefined4 FUN_1011a010(uint param_1,uint param_2)
+
+{
+  uint local_10;
+  uint local_c;
+  undefined4 local_8;
+  
+  local_10 = 0;
+  local_c = 0;
+  local_8 = 0;
+  if ((param_1 & 1) != 0) {
+    local_c = param_2 & 1;
+  }
+  if ((int)(param_1 << 0x1e) < 0) {
+    local_c = local_c | (param_2 & 1) << 1;
+  }
+  if ((int)(param_1 << 0x1d) < 0) {
+    local_c = local_c | (param_2 & 1) << 2;
+  }
+  if ((int)(param_1 << 0x1c) < 0) {
+    local_c = local_c | (param_2 & 1) << 3;
+  }
+  if ((int)(param_1 << 0x1b) < 0) {
+    local_c = local_c | (param_2 & 1) << 4;
+  }
+  if ((int)(param_1 << 0x1a) < 0) {
+    local_c = local_c | (param_2 & 1) << 5;
+  }
+  if ((int)(param_1 << 0x19) < 0) {
+    local_c = local_c | (param_2 & 1) << 6;
+  }
+  if ((int)(param_1 << 0x18) < 0) {
+    local_c = local_c | (param_2 & 1) << 7;
+  }
+  FUN_1018ccac(DAT_c180aef4,&local_10,param_2);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a1f4 (size 0xc)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a1f4 (auto)
+ * Signature: undefined __stdcall FUN_1011a1f4(int param_1)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a1f4_FUN_1011a1f4.c
+ */
+
+
+undefined4 FUN_1011a1f4(int param_1)
+
+{
+  FUN_1018d086(DAT_c180aef4,param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a15e (size 0x52)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a15e (auto)
+ * Signature: undefined8 __stdcall FUN_1011a15e(char * param_1)
+ * Callees:   3   Callers: 4
+ * Source:    z50-ghidra/export3l/c/1011/1011a15e_FUN_1011a15e.c
+ */
+
+
+undefined8 FUN_1011a15e(char *param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint local_20;
+  undefined4 local_1c [3];
+  
+  uVar1 = 0;
+  local_1c[0] = 0;
+  local_1c[1] = 0;
+  local_1c[2] = 0;
+  if (*param_1 != '\x03') {
+    do {
+      uVar2 = uVar1 + 1 & 0xff;
+      local_1c[uVar1] = *(undefined4 *)(param_1 + uVar1 * 0xc + 0xc);
+      uVar1 = uVar2;
+    } while (uVar2 < 3);
+  }
+  local_20 = (uint)(byte)param_1[4];
+  FUN_1018cbfa(DAT_c180aef4,(byte *)&local_20);
+  FUN_1018cbbe(DAT_c180aef4,(byte *)(param_1 + 4));
+  FUN_1018cc56();
+  return CONCAT44(local_1c[0],local_20);
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a218 (size 0xc)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a218 (auto)
+ * Signature: undefined __stdcall FUN_1011a218(byte * param_1)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a218_FUN_1011a218.c
+ */
+
+
+undefined4 FUN_1011a218(byte *param_1)
+
+{
+  FUN_1018cffc(DAT_c180aef4,param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a224 (size 0xc)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a224 (auto)
+ * Signature: undefined __stdcall FUN_1011a224(byte * param_1)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a224_FUN_1011a224.c
+ */
+
+
+undefined4 FUN_1011a224(byte *param_1)
+
+{
+  FUN_1018cfa6(DAT_c180aef4,param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a1b0 (size 0x44)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a1b0 (auto)
+ * Signature: undefined __stdcall FUN_1011a1b0(int param_1, int param_2)
+ * Callees:   3   Callers: 0
+ * Source:    z50-ghidra/export3l/c/1011/1011a1b0_FUN_1011a1b0.c
+ */
+
+
+undefined4 FUN_1011a1b0(int param_1,int param_2)
+
+{
+  uint uVar1;
+  
+  uVar1 = 0;
+  FUN_10172f44((int *)0xc1d86de0);
+  do {
+    if (*(int *)(uVar1 * 0xc + -0x3e2786c0) == param_1) break;
+    uVar1 = uVar1 + 1 & 0xff;
+  } while (uVar1 < 0x10);
+  FUN_1018d198(DAT_c180aef4,(uint)(byte)(&DAT_c1d87944)[uVar1 * 0xc],param_2);
+  FUN_10172f3e((int *)0xc1d86de0);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a20c (size 0x20)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a20c (auto)
+ * Signature: undefined4 __stdcall FUN_1011a20c(byte * param_1)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a20c_FUN_1011a20c.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_1011a20c(byte *param_1)
+
+{
+  _DAT_20100108 = (uint)param_1[1] << 0xc | (uint)*param_1 << 8;
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a23c (size 0xe)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a23c (auto)
+ * Signature: undefined __stdcall FUN_1011a23c(int param_1, byte * param_2)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a23c_FUN_1011a23c.c
+ */
+
+
+undefined4 FUN_1011a23c(int param_1,byte *param_2)
+
+{
+  FUN_1018cf3a(DAT_c180aef4,param_1,param_2);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a088 (size 0xa2)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a088 (auto)
+ * Signature: undefined __stdcall FUN_1011a088(uint param_1, int param_2, int param_3)
+ * Callees:   3   Callers: 2
+ * Source:    z50-ghidra/export3l/c/1011/1011a088_FUN_1011a088.c
+ */
+
+
+undefined4 FUN_1011a088(uint param_1,int param_2,int param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  
+  uVar2 = 0;
+  uVar1 = 0;
+  FUN_10172f44((int *)0xc1d86de0);
+  do {
+    if ((*(uint *)(uVar2 * 0xc + -0x3e2786c0) & param_1) != 0) {
+      switch((&DAT_c1d87944)[uVar2 * 0xc]) {
+      case 0x31:
+        uVar1 = 1;
+        break;
+      case 0x32:
+        uVar1 = 2;
+        break;
+      case 0x33:
+        uVar1 = 4;
+        break;
+      case 0x34:
+        uVar1 = 8;
+        break;
+      case 0x35:
+        uVar1 = 0x10;
+        break;
+      case 0x36:
+        uVar1 = 0x20;
+        break;
+      case 0x37:
+        uVar1 = 0x40;
+        break;
+      case 0x38:
+        uVar1 = 0x80;
+      }
+    }
+    uVar2 = uVar2 + 1 & 0xff;
+  } while (uVar2 < 0x10);
+  FUN_10172f3e((int *)0xc1d86de0);
+  FUN_1011a010(uVar1,(uint)(param_2 == 1));
+  if (param_3 != 1) {
+    return;
+  }
+  if (param_2 == 1) {
+    DAT_c180af5c = DAT_c180af5c | uVar1;
+  }
+  else {
+    DAT_c180af5c = DAT_c180af5c & ~uVar1;
+  }
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a230 (size 0x20)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a230 (auto)
+ * Signature: undefined4 __stdcall FUN_1011a230(byte * param_1)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a230_FUN_1011a230.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_1011a230(byte *param_1)
+
+{
+  _DAT_201000f4 = (uint)param_1[1] << 0xc | (uint)*param_1 << 8;
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a200 (size 0x2c)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a200 (auto)
+ * Signature: undefined4 __stdcall FUN_1011a200(byte * param_1)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a200_FUN_1011a200.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_1011a200(byte *param_1)
+
+{
+  _DAT_2010010c =
+       (uint)param_1[3] << 0x1c | (uint)param_1[1] << 0x18 | (uint)param_1[2] << 0xc |
+       (uint)*param_1 << 8;
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a4ae (size 0x12)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a4ae (auto)
+ * Signature: undefined4 __stdcall FUN_1011a4ae(undefined4 * param_1)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a4ae_FUN_1011a4ae.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_1011a4ae(undefined4 *param_1)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  
+  uVar3 = _DAT_c1d87a0c;
+  uVar2 = _DAT_c1d87a08;
+  uVar1 = _DAT_c1d87a04;
+  *param_1 = _DAT_c1d87a00;
+  param_1[1] = uVar1;
+  param_1[2] = uVar2;
+  param_1[3] = uVar3;
+  return 1;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a2a4 (size 0x2c)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a2a4 (auto)
+ * Signature: undefined4 __stdcall FUN_1011a2a4(int param_1, int * param_2)
+ * Callees:   0   Callers: 4
+ * Source:    z50-ghidra/export3l/c/1011/1011a2a4_FUN_1011a2a4.c
+ */
+
+
+undefined4 FUN_1011a2a4(int param_1,int *param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  do {
+    if (*(int *)(iVar1 * 0x30 + -0x3e2788b8) == param_1) {
+      *param_2 = iVar1;
+      return 1;
+    }
+    iVar1 = iVar1 + 1;
+  } while (iVar1 < 10);
+  *param_2 = -1;
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a482 (size 0x2c)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a482 (auto)
+ * Signature: undefined __stdcall FUN_1011a482(int param_1)
+ * Callees:   2   Callers: 0
+ * Source:    z50-ghidra/export3l/c/1011/1011a482_FUN_1011a482.c
+ */
+
+
+undefined4 FUN_1011a482(int param_1)
+
+{
+  int local_8;
+  
+  local_8 = -1;
+  FUN_1011a2a4(param_1,&local_8);
+  FUN_101906f8(*(int *)(local_8 * 4 + -0x3e2791f0),2,*(undefined4 *)(local_8 * 0x30 + -0x3e2788b4));
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a4c0 (size 0x30)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a4c0 (auto)
+ * Signature: undefined __stdcall FUN_1011a4c0(ushort param_1)
+ * Callees:   3   Callers: 2
+ * Source:    z50-ghidra/export3l/c/1011/1011a4c0_FUN_1011a4c0.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_1011a4c0(ushort param_1)
+
+{
+  FUN_10172f44((int *)0xc1d86dec);
+  _DAT_c1d87900 = _DAT_c1d87900 & ~param_1;
+  FUN_1011931c((uint)(_DAT_c1d87900 == 0));
+  FUN_10172f3e((int *)0xc1d86dec);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a24a (size 0x5a)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a24a (auto)
+ * Signature: undefined __stdcall FUN_1011a24a(void)
+ * Callees:   8   Callers: 2
+ * Source:    z50-ghidra/export3l/c/1011/1011a24a_FUN_1011a24a.c
+ */
+
+
+undefined4 FUN_1011a24a(void)
+
+{
+  byte local_48 [68];
+  
+  local_48[0] = 0;
+  local_48[1] = 0;
+  local_48[2] = 0;
+  local_48[3] = 0;
+  local_48[4] = 0;
+  local_48[5] = 0;
+  local_48[6] = 0;
+  local_48[7] = 0;
+  local_48[8] = 0;
+  local_48[9] = 0;
+  local_48[10] = 0;
+  local_48[0xb] = 0;
+  local_48[0xc] = 0;
+  local_48[0xd] = 0;
+  local_48[0xe] = 0;
+  local_48[0xf] = 0;
+  local_48[0x10] = 0;
+  local_48[0x11] = 0;
+  local_48[0x12] = 0;
+  local_48[0x13] = 0;
+  local_48[0x14] = 0;
+  local_48[0x15] = 0;
+  local_48[0x16] = 0;
+  local_48[0x17] = 0;
+  local_48[0x18] = 0;
+  local_48[0x19] = 0;
+  local_48[0x1a] = 0;
+  local_48[0x1b] = 0;
+  local_48[0x1c] = 0;
+  local_48[0x1d] = 0;
+  local_48[0x1e] = 0;
+  local_48[0x1f] = 0;
+  local_48[0x20] = 0;
+  local_48[0x21] = 0;
+  local_48[0x22] = 0;
+  local_48[0x23] = 0;
+  local_48[0x24] = 0;
+  local_48[0x25] = 0;
+  local_48[0x26] = 0;
+  local_48[0x27] = 0;
+  bzero(local_48 + 0x28,0x18);
+  FUN_1011a23c(0,local_48);
+  FUN_1011a23c(1,local_48);
+  FUN_1011a230(local_48 + 4);
+  FUN_1011a224(local_48 + 8);
+  FUN_1011a218(local_48 + 0x14);
+  FUN_1011a20c(local_48 + 0x20);
+  FUN_1011a200(local_48 + 0x24);
+  FUN_1011a1f4((int)(local_48 + 0x28));
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a53c (size 0x30)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a53c (auto)
+ * Signature: undefined1 __stdcall FUN_1011a53c(uint param_1)
+ * Callees:   3   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a53c_FUN_1011a53c.c
+ */
+
+
+undefined1 FUN_1011a53c(uint param_1)
+
+{
+  bool bVar1;
+  int iVar2;
+  undefined1 uVar3;
+  
+  bVar1 = FUN_1011a500(0x1000);
+  if (bVar1) {
+    iVar2 = FUN_1018cd12(DAT_c180aef4,param_1);
+    uVar3 = iVar2 == 1;
+    FUN_1011a4c0(0x1000);
+  }
+  else {
+    uVar3 = 2;
+  }
+  return uVar3;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a500 (size 0x3c)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a500 (auto)
+ * Signature: bool __stdcall FUN_1011a500(ushort param_1)
+ * Callees:   3   Callers: 2
+ * Source:    z50-ghidra/export3l/c/1011/1011a500_FUN_1011a500.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+bool FUN_1011a500(ushort param_1)
+
+{
+  bool bVar1;
+  
+  FUN_10172f44((int *)0xc1d86dec);
+  bVar1 = (_DAT_c1d87900 & param_1) == 0;
+  if (bVar1) {
+    FUN_1011a6de((uint)(_DAT_c1d87900 == 0));
+    _DAT_c1d87900 = _DAT_c1d87900 | param_1;
+  }
+  FUN_10172f3e((int *)0xc1d86dec);
+  return bVar1;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a630 (size 0x1e)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a630 (auto)
+ * Signature: bool __stdcall FUN_1011a630(void)
+ * Callees:   2   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a630_FUN_1011a630.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+bool FUN_1011a630(void)
+
+{
+  bool bVar1;
+  
+  FUN_10172f44((int *)0xc1d86dec);
+  bVar1 = _DAT_c1d87900 == 0;
+  FUN_10172f3e((int *)0xc1d86dec);
+  return bVar1;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a5ea (size 0x46)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a5ea (auto)
+ * Signature: undefined __stdcall FUN_1011a5ea(int param_1)
+ * Callees:   3   Callers: 0
+ * Source:    z50-ghidra/export3l/c/1011/1011a5ea_FUN_1011a5ea.c
+ */
+
+
+undefined4 FUN_1011a5ea(int param_1)
+
+{
+  uint local_10;
+  
+  local_10 = 0;
+  nk_evf_clr((uint *)0xc1d86e04,8);
+  nk_evf_wait_or((uint *)0xc1d86e04,8,&local_10);
+  FUN_1018cd8a(DAT_c180aef4,param_1);
+  DAT_c180af0c = 1;
+  nk_evf_clr((uint *)0xc1d86e04,0x10);
+  nk_evf_wait_or((uint *)0xc1d86e04,0x10,&local_10);
+  DAT_c180af0c = 0;
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a65a (size 0x28)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a65a (auto)
+ * Signature: undefined4 __stdcall FUN_1011a65a(int param_1, int param_2)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a65a_FUN_1011a65a.c
+ */
+
+
+undefined4 FUN_1011a65a(int param_1,int param_2)
+
+{
+  uint *puVar1;
+  
+  if (param_1 == 0) {
+    puVar1 = (uint *)&DAT_20102004;
+  }
+  else {
+    puVar1 = (uint *)&DAT_20102104;
+  }
+  *puVar1 = *puVar1 & 0xffffffcf | param_2 << 4;
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a64e (size 0x26)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a64e (auto)
+ * Signature: undefined4 __stdcall FUN_1011a64e(int param_1, uint param_2)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a64e_FUN_1011a64e.c
+ */
+
+
+undefined4 FUN_1011a64e(int param_1,uint param_2)
+
+{
+  uint *puVar1;
+  
+  if (param_1 == 0) {
+    puVar1 = (uint *)&DAT_20102004;
+  }
+  else {
+    puVar1 = (uint *)&DAT_20102104;
+  }
+  *puVar1 = *puVar1 & 0xfffffffe | param_2;
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a56c (size 0x7e)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a56c (auto)
+ * Signature: bool __stdcall FUN_1011a56c(int param_1)
+ * Callees:   4   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a56c_FUN_1011a56c.c
+ */
+
+
+bool FUN_1011a56c(int param_1)
+
+{
+  int iVar1;
+  bool bVar2;
+  int iVar3;
+  byte extraout_r3;
+  undefined4 extraout_r3_00;
+  undefined4 uVar4;
+  uint uVar5;
+  uint *puVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  
+  uVar5 = 0;
+  bVar2 = FUN_1011a500(0x800);
+  if (bVar2) {
+    FUN_1018cd8a(DAT_c180aef4,param_1);
+    FUN_1011a4c0(0x800);
+    uVar4 = extraout_r3_00;
+    do {
+      *(undefined1 *)(param_1 + uVar5 + 0x80) = *(undefined1 *)(uVar5 + 0xc1d87a90);
+      puVar6 = (uint *)(param_1 + uVar5 * 6);
+      memcpy_arm(puVar6,(uint *)(uVar5 * 6 + -0x3e2785f0),6,(byte)uVar4);
+      memcpy_arm(puVar6 + 6,(uint *)(uVar5 * 6 + -0x3e2785d8),6,extraout_r3);
+      iVar1 = uVar5 * 0x10;
+      iVar3 = param_1 + uVar5 * 0x10;
+      uVar4 = *(undefined4 *)(iVar1 + -0x3e2785bc);
+      uVar7 = *(undefined4 *)(iVar1 + -0x3e2785b8);
+      uVar8 = *(undefined4 *)(iVar1 + -0x3e2785b4);
+      *(undefined4 *)(iVar3 + 0x30) = *(undefined4 *)(iVar1 + -0x3e2785c0);
+      *(undefined4 *)(iVar3 + 0x34) = uVar4;
+      *(undefined4 *)(iVar3 + 0x38) = uVar7;
+      *(undefined4 *)(iVar3 + 0x3c) = uVar8;
+      uVar5 = uVar5 + 1 & 0xff;
+    } while (uVar5 < 4);
+  }
+  return bVar2;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a696 (size 0x16)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a696 (auto)
+ * Signature: undefined __stdcall FUN_1011a696(int param_1, byte * param_2)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a696_FUN_1011a696.c
+ */
+
+
+undefined4 FUN_1011a696(int param_1,byte *param_2)
+
+{
+  *(byte *)(*(int *)(param_1 * 4 + -0x3e2791f0) + 0x44) = param_2[0x13];
+  FUN_1018c876(DAT_c180aef4,param_2);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a6b6 (size 0xa)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a6b6 (auto)
+ * Signature: undefined __stdcall FUN_1011a6b6(byte * param_1)
+ * Callees:   1   Callers: 2
+ * Source:    z50-ghidra/export3l/c/1011/1011a6b6_FUN_1011a6b6.c
+ */
+
+
+undefined4 FUN_1011a6b6(byte *param_1)
+
+{
+  FUN_1018cade(DAT_c180aef4,param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a6ac (size 0xa)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a6ac (auto)
+ * Signature: undefined __stdcall FUN_1011a6ac(byte * param_1)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a6ac_FUN_1011a6ac.c
+ */
+
+
+undefined4 FUN_1011a6ac(byte *param_1)
+
+{
+  FUN_1018ca98(DAT_c180aef4,param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a672 (size 0x24)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a672 (auto)
+ * Signature: undefined __stdcall FUN_1011a672(int param_1, byte * param_2)
+ * Callees:   1   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a672_FUN_1011a672.c
+ */
+
+
+undefined4 FUN_1011a672(int param_1,byte *param_2)
+
+{
+  *(byte *)(*(int *)(param_1 * 4 + -0x3e2791f0) + 0x46) = param_2[2];
+  *(byte *)(*(int *)(param_1 * 4 + -0x3e2791f0) + 0x45) = param_2[1];
+  FUN_1018c9a0(DAT_c180aef4,param_2);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a6c8 (size 0xc)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a6c8 (auto)
+ * Signature: undefined4 __stdcall FUN_1011a6c8(int param_1)
+ * Callees:   0   Callers: 2
+ * Source:    z50-ghidra/export3l/c/1011/1011a6c8_FUN_1011a6c8.c
+ */
+
+
+undefined4 FUN_1011a6c8(int param_1)
+
+{
+  return *(undefined4 *)(*(int *)(param_1 * 4 + -0x3e2791f0) + 0x54);
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a6c0 (size 0x8)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a6c0 (auto)
+ * Signature: undefined __stdcall FUN_1011a6c0(void)
+ * Callees:   1   Callers: 2
+ * Source:    z50-ghidra/export3l/c/1011/1011a6c0_FUN_1011a6c0.c
+ */
+
+
+undefined4 FUN_1011a6c0(void)
+
+{
+  FUN_1018ca8c();
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a6d4 (size 0xa)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a6d4 (auto)
+ * Signature: undefined __stdcall FUN_1011a6d4(undefined4 param_1)
+ * Callees:   0   Callers: 0
+ * Source:    z50-ghidra/export3l/c/1011/1011a6d4_FUN_1011a6d4.c
+ */
+
+
+undefined4 FUN_1011a6d4(int param_1)
+
+{
+  FUN_1018d1de(param_1);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a790 (size 0x2)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a790 (auto)
+ * Signature: undefined __stdcall FUN_1011a790(void)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a790_FUN_1011a790.c
+ */
+
+
+undefined4 FUN_1011a790(void)
+
+{
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a666 (size 0x48)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a666 (auto)
+ * Signature: undefined4 __stdcall FUN_1011a666(int param_1, int param_2)
+ * Callees:   0   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a666_FUN_1011a666.c
+ */
+
+
+undefined4 FUN_1011a666(int param_1,int param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  
+  uVar2 = 0;
+  if (param_1 == 0) {
+    puVar3 = (undefined4 *)&DAT_20102200;
+  }
+  else {
+    puVar3 = (undefined4 *)&DAT_20102300;
+  }
+  do {
+    uVar1 = 0;
+    do {
+      if (*(int *)(param_2 + uVar1 * 4 + 0x100) != 0) {
+        *puVar3 = *(undefined4 *)(param_2 + uVar2 * 0x40 + uVar1 * 4);
+      }
+      puVar3 = puVar3 + 1;
+      uVar1 = uVar1 + 1 & 0xff;
+    } while (uVar1 < 0x10);
+    uVar2 = uVar2 + 1 & 0xff;
+  } while (uVar2 < 4);
+  return 0;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a7a4 (size 0x6)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a7a4 (auto)
+ * Signature: undefined __stdcall FUN_1011a7a4(undefined * param_1)
+ * Callees:   0   Callers: 0
+ * Source:    z50-ghidra/export3l/c/1011/1011a7a4_FUN_1011a7a4.c
+ */
+
+
+undefined4 FUN_1011a7a4(undefined *param_1)
+
+{
+  sensor_ctx.driver_blob = param_1;
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a6de (size 0x2a)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a6de (auto)
+ * Signature: undefined __stdcall FUN_1011a6de(int param_1)
+ * Callees:   1   Callers: 3
+ * Source:    z50-ghidra/export3l/c/1011/1011a6de_FUN_1011a6de.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_1011a6de(int param_1)
+
+{
+  if (param_1 == 0) {
+    return;
+  }
+  FUN_1018c7a8();
+  _DAT_20100004 = _DAT_20100004 & 0xfffffffc | 1;
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a6f8 (size 0x12)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a6f8 (auto)
+ * Signature: undefined __stdcall FUN_1011a6f8(int param_1)
+ * Callees:   2   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a6f8_FUN_1011a6f8.c
+ */
+
+
+undefined4 FUN_1011a6f8(int param_1)
+
+{
+  if (param_1 == 1) {
+    FUN_10172f44((int *)0xc1d86df8);
+    return;
+  }
+  FUN_10172f3e((int *)0xc1d86df8);
+  return;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x10119c94 (size 0x26a)
+ * Module:    drivers/videopipe
+ * Name:      FUN_10119c94 (auto)
+ * Signature: undefined4 __stdcall FUN_10119c94(uint param_1, int * param_2, int param_3, int param_4, uint * param_5)
+ * Callees:   11   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/10119c94_FUN_10119c94.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_10119c94(uint param_1,int *param_2,int param_3,int param_4,uint *param_5)
+
+{
+  byte bVar1;
+  char cVar2;
+  ushort uVar3;
+  undefined4 *puVar4;
+  uint uVar5;
+  int iVar6;
+  byte extraout_r3;
+  byte extraout_r3_00;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  int local_88;
+  uint local_74;
+  uint local_70 [15];
+  uint uStack_34;
+  int *piStack_30;
+  int local_2c;
+  int local_28;
+  
+  uStack_34 = param_1;
+  piStack_30 = param_2;
+  local_2c = param_3;
+  local_28 = param_4;
+  bzero(local_70 + 4,0x28);
+  uVar7 = 0;
+  local_70[0] = 0;
+  local_70[1] = 0;
+  local_70[2] = 0;
+  local_70[3] = 0;
+  local_74 = 0;
+  local_88 = 0;
+  FUN_10172f44((int *)0xc1d86dec);
+  memcpy_arm(local_70 + 4,(uint *)0xc1d87904,0x26,extraout_r3);
+  puVar4 = (undefined4 *)(param_1 * 0xe4 + -0x3e2791c8);
+  param_2[2] = (int)puVar4;
+  FUN_10172f6c(puVar4,0xe4);
+LAB_10119eec:
+  if (*(byte *)(param_2 + 1) <= uVar7) {
+    FUN_10172f3e((int *)0xc1d86dec);
+    return 0;
+  }
+  FUN_10119b0e(param_2,uVar7);
+  FUN_1011994c(param_2,uVar7);
+  iVar6 = *param_2;
+  uVar8 = (uint)*(byte *)(iVar6 + uVar7 * 0x10);
+  if (uVar8 != 1) {
+    uVar9 = 0;
+    bVar1 = (&DAT_c1d8792a)[uVar8];
+    if (uVar8 == 0) {
+      uVar9 = 1;
+      for (uVar5 = 0; uVar5 < *(byte *)(param_2 + 1); uVar5 = uVar5 + 1 & 0xff) {
+        cVar2 = *(char *)(iVar6 + uVar5 * 0x10);
+        if (((cVar2 == '\x05') || (cVar2 == '\x06')) &&
+           (*(char *)(iVar6 + uVar5 * 0x10 + 3) == *(char *)(iVar6 + uVar7 * 0x10 + 2))) {
+          uVar9 = 8;
+          break;
+        }
+      }
+    }
+    else if (((uVar8 == 10) || (uVar8 == 0xb)) && (*(char *)(iVar6 + uVar7 * 0x10 + 8) != '\0')) {
+      uVar9 = 4;
+    }
+    do {
+      if (bVar1 <= uVar9) goto code_r0x10119dac;
+      if ((((uint)*(ushort *)(uVar8 * 2 + -0x3e2786fc) & 1 << uVar9 & 0xffffU) == 0) &&
+         ((FUN_1018d0f0(DAT_c180aef4,uVar8,uVar9,local_70), uVar8 != 0 ||
+          (iVar6 = FUN_1018c996(DAT_c180aef4,local_70[0] & 0xff), iVar6 == 0)))) {
+        uVar3 = (ushort)(1 << uVar9);
+        *(ushort *)(uVar8 * 2 + -0x3e2786fc) = *(ushort *)(uVar8 * 2 + -0x3e2786fc) | uVar3;
+        *(ushort *)(local_2c + uVar8 * 2) = *(ushort *)(local_2c + uVar8 * 2) | uVar3;
+        *(undefined1 *)(*param_2 + uVar7 * 0x10 + 1) = (undefined1)local_70[0];
+        *param_5 = *param_5 | local_70[2];
+        param_5[1] = param_5[1] | local_70[3];
+        if (uVar8 == 0xb) {
+          uVar8 = 0;
+          while ((uVar8 < *(byte *)(param_2 + 1) &&
+                 (*(char *)(*param_2 + uVar8 * 0x10 + 2) != *(char *)(*param_2 + uVar7 * 0x10 + 7)))
+                ) {
+            uVar8 = uVar8 + 1 & 0xff;
+          }
+          _DAT_c1d87906 = _DAT_c1d87906 | uVar3;
+          *(ushort *)(local_2c + 2) = *(ushort *)(local_2c + 2) | uVar3;
+          FUN_1018d0f0(DAT_c180aef4,1,uVar9,local_70);
+          *(undefined1 *)(*param_2 + uVar8 * 0x10 + 1) = (undefined1)local_70[0];
+          *param_5 = *param_5 | local_70[2];
+          param_5[1] = param_5[1] | local_70[3];
+        }
+        break;
+      }
+      uVar9 = uVar9 + 1 & 0xff;
+    } while( true );
+  }
+  goto LAB_10119ee8;
+code_r0x10119dac:
+  FUN_10172f3e((int *)0xc1d86dec);
+  nk_evf_clr((uint *)0xc1d86e04,1);
+  iVar6 = nk_evf_twait_or((uint *)0xc1d86e04,1,&local_74,10);
+  if (iVar6 == 0) {
+    local_88 = local_88 + 10;
+  }
+  if ((local_28 <= local_88) && (-1 < local_28)) {
+    FUN_10172f44((int *)0xc1d86dec);
+    memcpy_arm((uint *)0xc1d87904,local_70 + 4,0x26,extraout_r3_00);
+    FUN_10172f3e((int *)0xc1d86dec);
+    FUN_10172f6c((undefined4 *)param_2[2],0xe4);
+    FUN_10172f44((int *)0xc1d86dec);
+    _DAT_c1d87900 = _DAT_c1d87900 & ~(ushort)(1 << (param_1 & 0xff));
+    FUN_10172f3e((int *)0xc1d86dec);
+    return 2;
+  }
+  FUN_10172f44((int *)0xc1d86dec);
+  uVar7 = uVar7 - 1 & 0xff;
+LAB_10119ee8:
+  uVar7 = uVar7 + 1 & 0xff;
+  goto LAB_10119eec;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a70a (size 0x74)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a70a (auto)
+ * Signature: undefined4 __stdcall FUN_1011a70a(int param_1, uint * param_2, int * param_3)
+ * Callees:   3   Callers: 1
+ * Source:    z50-ghidra/export3l/c/1011/1011a70a_FUN_1011a70a.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_1011a70a(int param_1,uint *param_2,int *param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  
+  *param_2 = 0xffffffff;
+  uVar2 = 0;
+  *param_3 = 1;
+  if (param_1 == 0) {
+    iVar3 = 8;
+  }
+  else {
+    uVar2 = 8;
+    iVar3 = 10;
+  }
+  FUN_10172f44((int *)0xc1d86dec);
+  if (_DAT_c1d87900 != 0) {
+    *param_3 = 0;
+  }
+  while( true ) {
+    if (iVar3 <= (int)uVar2) {
+      FUN_10172f3e((int *)0xc1d86dec);
+      return 0;
+    }
+    uVar1 = 1 << (uVar2 & 0xff);
+    if (((uint)_DAT_c1d87900 & uVar1 & 0xffff) == 0) break;
+    uVar2 = uVar2 + 1;
+  }
+  _DAT_c1d87900 = _DAT_c1d87900 | (ushort)uVar1;
+  FUN_1011a6de(*param_3);
+  FUN_10172f3e((int *)0xc1d86dec);
+  *param_2 = uVar2;
+  return 1;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a7aa (size 0x9e)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a7aa (auto)
+ * Signature: int __stdcall FUN_1011a7aa(int param_1, char * param_2)
+ * Callees:   1   Callers: 3
+ * Source:    z50-ghidra/export3l/c/1011/1011a7aa_FUN_1011a7aa.c
+ */
+
+
+int FUN_1011a7aa(int param_1,char *param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = 0xffff;
+  if (param_1 == 0) {
+    switch(*param_2) {
+    case '\0':
+    case '\x02':
+      iVar1 = FUN_101209ea(param_2);
+      if (iVar1 == 0) {
+        iVar1 = 0;
+      }
+      else {
+        iVar1 = 2;
+      }
+      break;
+    case '\x01':
+      iVar1 = FUN_101209ea(param_2);
+      if (iVar1 != 0) {
+        return 3;
+      }
+      goto LAB_1011a82c;
+    case '\x03':
+      iVar1 = 4;
+      break;
+    case '\x04':
+      iVar1 = 5;
+      break;
+    case '\x05':
+      iVar1 = 6;
+      break;
+    case '\x06':
+      iVar1 = 7;
+      break;
+    case '\a':
+      iVar1 = 8;
+      break;
+    case '\b':
+      iVar1 = 9;
+      break;
+    case '\t':
+      iVar1 = 10;
+      break;
+    case '\n':
+      iVar1 = 0xb;
+      break;
+    case '\v':
+      iVar1 = 0xc;
+    }
+  }
+  else {
+    if (param_1 != 2) {
+      if (param_1 == 3) {
+        return 0xffff;
+      }
+      if (param_1 != 4) {
+        return 0xffff;
+      }
+      switch(*param_2) {
+      _default:
+        return 0xffff;
+      case '\x06':
+        return (byte)param_2[0x2a] + 1;
+      case '\a':
+        return (byte)param_2[0x2a] + 4;
+      case '\b':
+        return (byte)param_2[0x2a] + 7;
+      }
+    }
+    iVar1 = FUN_101209ea(param_2);
+    if (iVar1 != 0) {
+      if ((byte)param_2[0x80] < 0xaf) {
+        return (byte)param_2[0x80] + 1;
+      }
+      return 0xffff;
+    }
+LAB_1011a82c:
+    iVar1 = 1;
+  }
+  return iVar1;
+}
+
+
+/*
+ * Reconstruction project — Nikon Z50 C2.60 (decoded EG, base 0x10020000, sha256 57e834fa...)
+ * Auto-imported from Ghidra decompilation; NOT Nikon source.
+ * Address:   0x1011a2d0 (size 0x1b2)
+ * Module:    drivers/videopipe
+ * Name:      FUN_1011a2d0 (auto)
+ * Signature: undefined __stdcall FUN_1011a2d0(int param_1)
+ * Callees:   22   Callers: 0
+ * Source:    z50-ghidra/export3l/c/1011/1011a2d0_FUN_1011a2d0.c
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_1011a2d0(int param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  undefined1 uVar7;
+  undefined4 uVar8;
+  uint uVar9;
+  byte local_190 [160];
+  byte local_f0 [120];
+  uint local_78 [4];
+  uint local_68 [4];
+  undefined1 auStack_58 [52];
+  
+  local_78[0] = 0;
+  local_78[1] = 0;
+  local_78[2] = 0;
+  local_68[1] = 0;
+  local_68[2] = 0;
+  local_68[3] = 0;
+  bzero(auStack_58,0x28);
+  local_68[0] = 0xffffffff;
+  uVar9 = 0;
+  FUN_101bc5be();
+  FUN_1011a6f8(1);
+  FUN_1018cc62(DAT_c180aef4,local_68 + 1);
+  local_78[1] = 0x1ff01ff;
+  FUN_1018ccac(DAT_c180aef4,local_78,0);
+  FUN_1011a2a4(param_1,(int *)local_68);
+  FUN_1019072e(*(int *)(local_68[0] * 4 + -0x3e2791f0),2);
+  do {
+    if ((local_68[0] != uVar9) && (((uint)_DAT_c1d87900 & 1 << (uVar9 & 0xff) & 0xffffU) != 0)) {
+      if ((int)uVar9 < 8) {
+        if (*(char *)(uVar9 * 0x30 + -0x3e2788e0) == '\0') {
+          uVar7 = 1;
+        }
+        else {
+          uVar7 = 3;
+        }
+        FUN_10190134(*(int *)(uVar9 * 4 + -0x3e2791f0),uVar7);
+      }
+      else {
+        FUN_1019072e(*(int *)(uVar9 * 4 + -0x3e2791f0),3);
+      }
+    }
+    uVar9 = uVar9 + 1;
+  } while ((int)uVar9 < 10);
+  FUN_1018cc7a();
+  FUN_1018cb66(DAT_c180aef4,(int)auStack_58);
+  uVar9 = 0;
+  do {
+    local_f0[uVar9 * 0xc] = (byte)uVar9;
+    local_190[uVar9 * 0x10] = (byte)uVar9;
+    FUN_1018cbda(DAT_c180aef4,local_f0 + uVar9 * 0xc);
+    FUN_1018cc30(DAT_c180aef4,local_190 + uVar9 * 0x10);
+    uVar9 = uVar9 + 1 & 0xff;
+  } while (uVar9 < 10);
+  do {
+    uVar9 = FUN_101be04a(5);
+    uVar1 = FUN_101be04a(6);
+    uVar2 = FUN_101be04a(7);
+    uVar3 = FUN_101be04a(0x85);
+    uVar4 = FUN_101be04a(0x86);
+    uVar5 = FUN_101be04a(0x87);
+  } while ((int)((uVar5 | uVar9 | uVar1 | uVar2 | uVar3 | uVar4) << 0x1d) < 0);
+  FUN_1018d3c2(1);
+  FUN_1018d3c2(0);
+  FUN_1018cc9a(DAT_c180aef4,local_68 + 1);
+  FUN_1011a24a();
+  uVar9 = 0;
+  do {
+    FUN_1018cbbe(DAT_c180aef4,local_f0 + uVar9 * 0xc);
+    FUN_1018cbfa(DAT_c180aef4,local_190 + uVar9 * 0x10);
+    uVar9 = uVar9 + 1 & 0xff;
+  } while (uVar9 < 10);
+  FUN_1018caf6(DAT_c180aef4,(int)auStack_58);
+  uVar9 = 0;
+  do {
+    if (((uint)_DAT_c1d87900 & 1 << (uVar9 & 0xff) & 0xffffU) != 0) {
+      uVar8 = *(undefined4 *)(uVar9 * 0x30 + -0x3e2788b4);
+      iVar6 = *(int *)(uVar9 * 4 + -0x3e2791f0);
+      if ((int)uVar9 < 8) {
+        FUN_10190114(iVar6,3,uVar8);
+      }
+      else {
+        FUN_101906f8(iVar6,3,uVar8);
+      }
+    }
+    uVar9 = uVar9 + 1;
+  } while ((int)uVar9 < 10);
+  FUN_1011a6f8(0);
+  FUN_101bc5d4();
+  return;
+}
+

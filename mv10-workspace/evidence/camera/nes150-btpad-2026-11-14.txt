@@ -1,0 +1,35 @@
+BTPAD S150
+arm926 reset=00000000
+pending=0000FFFF
+mode0=00000011
+start classic ...
+start=00000011
+arm926 reset=00000000
+install HIDH926 (ARM926 running) ...
+install 3
+status command, try 1 ...
+cmd 3 ret=2 answer=1009:00000000
+hidh status=00000000
+hidh commands=00000001
+stack log lines=00000000
+inquiry ret=2
+ev 4006 p1=C137E730 p2=00000000
+connect E417D8637955 ...
+cmd 1 ret=2 answer=1009:00000002
+open=00000002
+ev 4007 p1=00000019 p2=00000001
+ev 4009 p1=00000002 p2=53000103
+connect timeout, hid state=00000002
+connect E417D8637955 ...
+cmd 1 ret=2 answer=1009:00000000
+open=00000000
+ev 4009 p1=00000002 p2=53000103
+ev 4009 p1=00050002 p2=53000305
+ev 4009 p1=00050000 p2=53000305
+ev 400E p1=C13B8E90 p2=00000008  LINK DOWN
+connect timeout, hid state=00050000
+cmd 2 ret=2 answer=1009:00000000
+close=00000000
+stopped=00000001
+arm926 reset=00000000
+reports=00000000

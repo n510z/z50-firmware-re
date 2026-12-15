@@ -1,0 +1,141 @@
+[
+  {
+    "file": "Z_50_0260.bin",
+    "bytes": 31972272,
+    "sha256": "69745c9e8f3156e936918e62a4a1fad18e7078e9ea3b95d8b8e08144b1542e49",
+    "scheme": "legacy",
+    "validation": "directory + all module CRCs + package CRC OK",
+    "modules": [
+      {
+        "name": "ex1630_021000.bi",
+        "body_offset": "0x90",
+        "bytes": 524288,
+        "sha256": "245f6a293c3bc305ad7aabe317f9655e2f4dbdbb5f087b8ccb69418251d67d92",
+        "string_hits": 0
+      },
+      {
+        "name": "_tpt01_0091.bin",
+        "body_offset": "0x80092",
+        "bytes": 43698,
+        "sha256": "4fdb22681cab0e78c24730862c2f451b07bbc97d2faed6996532524e872aee8e",
+        "string_hits": 0
+      },
+      {
+        "name": "eg1630_026000.bi",
+        "body_offset": "0x8ab46",
+        "bytes": 31404088,
+        "sha256": "62c9d9ecd5db187456af72249aeef80b4f5e79e936c836f000d720a8c539efc2",
+        "string_hits": 29
+      }
+    ]
+  },
+  {
+    "file": "Z50_2_0111.bin",
+    "bytes": 107828357,
+    "sha256": "f1e92e1ae982a589000f1bc2bcd9e3e57613886b5b72398024ebc569bb8d7439",
+    "scheme": "new-label-at-0x260",
+    "validation": "not decoded; no module analysis possible"
+  },
+  {
+    "file": "Z_8_0312.bin",
+    "bytes": 99051117,
+    "sha256": "d662dd9dd5da937cb418162c238065e918dcefafd47b47537c3f934d39e83037",
+    "scheme": "legacy",
+    "validation": "directory + all module CRCs + package CRC OK",
+    "modules": [
+      {
+        "name": "ex2070_030000.bi",
+        "body_offset": "0xd0",
+        "bytes": 524288,
+        "sha256": "8ce129fa3689d1d619f25ba1c44a3a9f1964c76fe77b95adeb4ea912463c8c63",
+        "string_hits": 0
+      },
+      {
+        "name": "_tpj01_0210.bin",
+        "body_offset": "0x800d2",
+        "bytes": 57344,
+        "sha256": "809515c1a28b339b284c751663190135dcb6df778345f581a5f7c9c6ea8c054e",
+        "string_hits": 0
+      },
+      {
+        "name": "eg2070_031200.bi",
+        "body_offset": "0x8e0d4",
+        "bytes": 81807709,
+        "sha256": "ec6f069e38f7bc4635fc7e6e9ae6304b3901953fadfdb9f33f011e4485b5b867",
+        "string_hits": 75
+      },
+      {
+        "name": "vr2070_010100.bi",
+        "body_offset": "0x4e92a33",
+        "bytes": 838662,
+        "sha256": "bbeeb4df40731d8176d664973156f7147cf27e5b5657e86ece988399546972b8",
+        "string_hits": 0
+      },
+      {
+        "name": "li2070_031200.bi",
+        "body_offset": "0x4f5f63b",
+        "bytes": 15822848,
+        "sha256": "6fde4f443e0c56f5153013d531f6f1ec7f7536732cc50b9067809a5b99ead8cf",
+        "string_hits": 7
+      }
+    ]
+  },
+  {
+    "file": "Z_9_0533.bin",
+    "bytes": 101846611,
+    "sha256": "0ae5254917442c8f0375e7d97ffad99a01c9efc349c2398a5d08026a1e55d139",
+    "scheme": "legacy",
+    "validation": "directory + all module CRCs + package CRC OK",
+    "modules": [
+      {
+        "name": "ex1990_051000.bi",
+        "body_offset": "0xf0",
+        "bytes": 524288,
+        "sha256": "7260220afe6b4ca4d578e0df48000bcc4cb2e1171d26773273f3408e3a1f70ba",
+        "string_hits": 0
+      },
+      {
+        "name": "_tpj01_0210.bin",
+        "body_offset": "0x800f2",
+        "bytes": 57344,
+        "sha256": "809515c1a28b339b284c751663190135dcb6df778345f581a5f7c9c6ea8c054e",
+        "string_hits": 0
+      },
+      {
+        "name": "eg1990_053300.bi",
+        "body_offset": "0x8e0f4",
+        "bytes": 81823629,
+        "sha256": "21ee53fe528b05099719723396134c8adf76a4491c33de61cc89c0ce4a872010",
+        "string_hits": 80
+      },
+      {
+        "name": "vr1990_010200.bi",
+        "body_offset": "0x4e96883",
+        "bytes": 838662,
+        "sha256": "5523dbb73f819d63eb478b09e3b4577bc4e52f5533ed76a32ab9f39251b3e435",
+        "string_hits": 0
+      },
+      {
+        "name": "_gst00_0017.bin",
+        "body_offset": "0x4f6348b",
+        "bytes": 661908,
+        "sha256": "9916590b85d71ace424d99cb1e3e4b59ebee0882f9a9a8e3a46b03786f6aa5f1",
+        "string_hits": 0
+      },
+      {
+        "name": "li1990_053300.bi",
+        "body_offset": "0x5004e21",
+        "bytes": 17940480,
+        "sha256": "6e1ea0d51ac0076ceb110a7cf99cf07ff41143a59922015e725716b9d1924a5b",
+        "string_hits": 8
+      }
+    ]
+  },
+  {
+    "file": "Z_f_0301.bin",
+    "bytes": 107820261,
+    "sha256": "bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6",
+    "scheme": "new-label-at-0x260",
+    "validation": "not decoded; no module analysis possible"
+  }
+]

@@ -1,0 +1,74 @@
+# EG: registrations of Bluetooth event handlers, 0x102fa2ca(code, handler); handler(code, p1, p2)
+102e495c code=0x5001 CAM_LE_ADVERT_STARTED handler=0x102e4935
+102e4966 code=0x5002 CAM_LE_ADVERT_STOPPED handler=0x102e4935
+102e4970 code=0x5100 CAM_GATT_CONNECT handler=0x102e484f
+102e497a code=0x5101 CAM_GATT_DISCONNECT handler=0x102e484f
+102e4984 code=0x5107 CAM_GATTS_CHARACTER_READ_REQ handler=0x102e484f
+102e498e code=0x5108 CAM_GATTS_CHARACTER_WRITE_REQ handler=0x102e484f
+102e4998 code=0x5109 CAM_GATTS_NOTIFY_REQ handler=0x102e484f
+102e49a2 code=0x510b CAM_GATTS_INDICATE_REQ handler=0x102e484f
+102e49ac code=0x510c CAM_GATTS_INDICATE_COMPLETE handler=0x102e484f
+102e593c code=0x6110  handler=0x102e589d
+102e5946 code=0x6111  handler=0x102e589d
+102e6b66 code=0x4000 CAM_ACCESS_COMPLETE handler=0x102e6a8b
+102e6b70 code=0x4002 CAM_CONFIRM_REQ handler=0x102e6a8b
+102e6b7a code=0x4005 CAM_PAIRING_COMPLETE handler=0x102e6a8b
+102e6b84 code=0x400a CAM_QUERY_COMPLETE handler=0x102e6a8b
+102e6b8e code=0x400c CAM_POWER_CHANGE handler=0x102e6a8b
+102e6b98 code=0x400b CAM_DDB_UPDATE handler=0x102e6a8b
+102e6ba2 code=0x4100 CAM_SPP_CONNECT handler=0x102e6a23
+102e6bac code=0x4101 CAM_SPP_REQ handler=0x102e6a23
+102e6bb6 code=0x4102 CAM_SPP_DISCONNECT handler=0x102e6a23
+102e6bc0 code=0x4103 CAM_SPP_READ handler=0x102e6a23
+102e6bca code=0x4104 CAM_SPP_WRITE handler=0x102e6a23
+102e6bd4 code=0x6110  handler=0x102e589d
+102e6bde code=0x6111  handler=0x102e589d
+102e6be8 code=0x6112  handler=0x102e589d
+102e6bf2 code=0x6115  handler=0x102e589d
+102e6bfc code=0x6113  handler=0x102e589d
+102e6c06 code=0x6114  handler=0x102e589d
+102e6f7c code=None  handler=0x102e5923
+102e6f86 code=None  handler=0x102e5923
+102e6fb8 code=None  handler=0x102e589d
+102e6fc0 code=None  handler=0x102e589d
+102ea2a8 code=0x900e  handler=0x102ea079
+102ea2b2 code=0x9000  handler=0x102ea079
+102ea2bc code=0x9001  handler=0x102ea079
+102ea2c6 code=0x9003  handler=0x102ea079
+102ea2d0 code=0x9004  handler=0x102ea29f
+102ea2da code=0x9005  handler=0x102ea079
+102ea2e4 code=0x9006  handler=0x102ea29d
+102ea2ee code=0x9009  handler=0x102ea079
+102ea2f8 code=0x900a  handler=0x102ea277
+102ea302 code=0x900b  handler=0x102ea25d
+102ea30c code=0x900c  handler=0x102ea243
+102ea316 code=0x900d  handler=0x102ea229
+102ea320 code=0xa006  handler=0x102ea227
+102ea32a code=0xa008  handler=0x102ea1fb
+102ea334 code=0xa009  handler=0x102ea1cf
+102ea33e code=0xa00a  handler=0x102ea195
+102ea348 code=0xa00b  handler=0x102ea169
+102ea352 code=0xa00c  handler=0x102ea13d
+102ea35c code=0xa00d  handler=0x102ea0a7
+102ea366 code=0xa00e  handler=0x102ea07b
+102eaa1e code=0x9000  handler=0x102ea9ef
+102eaa7c code=0x9001  handler=0x102eaa01
+102eaa9a code=0x9000  handler=0x102ea079
+102eaaa4 code=0x9001  handler=0x102ea079
+102eaaae code=0x9003  handler=0x102ea079
+102eaab8 code=0x9005  handler=0x102ea079
+102eaac6 code=0x9009  handler=0x102ea079
+102eac3e code=0x9000  handler=0x102eab59
+102eac48 code=0x9001  handler=0x102eab2b
+102eac5a code=None  handler=0x102ea079
+102eac62 code=None  handler=0x102eaaff
+102eac6c code=0x9005  handler=0x102eaae7
+102eac88 code=None  handler=0x102eab15
+102eb258 code=0x9001  handler=0x102eaa01
+102eb2b8 code=0x900e  handler=0x102eb225
+102eb69e code=0x9000  handler=0x102ea079
+102eb6d6 code=0x900e  handler=0x102ea079
+102eb6e2 code=0x900e  handler=0x102ea079
+102eb6ec code=0x9000  handler=0x102ea079
+102eb6fa code=0x9001  handler=0x102ea079
+102eb704 code=0x900e  handler=0x102eaa37

@@ -1,0 +1,36 @@
+path	bytes	date	first comment	non-stdlib imports	flags
+query_local.py	418	2026-11-12			
+stage10_live_ram.py	2865	2026-11-13	Bounded live Z50 RAM acquisition; no MMIO, writes, mode changes or capture commands.	z50_debug, z50_ptp	
+stage11_record_probe.py	4923	2026-11-13	Z50 RAM snapshots around an explicitly requested five-second recording.	z50_debug, z50_probe, z50_ptp	
+stage2_a64_refs.py	1360	2026-11-12	AArch64 ADR/ADRP+ADD candidates; does not assume execution or a load map.	numpy	
+stage2_a64_scatter.py	1605	2026-11-12	Infer candidate PC-to-rodata deltas; candidates require disassembly validation.	numpy	
+stage2_match.py	1037	2026-11-12		capstone	
+stage2_mux_templates.py	1034	2026-11-12			
+stage2_profile_readers.py	1048	2026-11-12		numpy	
+stage2_scan.py	1758	2026-11-12	Static evidence inventory. Offsets are file offsets, not inferred addresses.	analyze_donors	
+stage2_xrefs.py	1132	2026-11-12		capstone	
+stage3_register_trace.py	3353	2026-11-12	Read-only static evidence: Z50 encoder registers and matching Z6 code.	capstone	
+stage4_evidence.py	1358	2026-11-12		capstone	
+stage4_hdmi_package.py	1409	2026-11-12		numpy	
+stage4_inspect.py	845	2026-11-12			
+stage4_maps.py	2094	2026-11-12	Z8 3.11 external map is a hypothesis until verified against this version.	capstone, numpy	
+stage4_movrefs.py	1710	2026-11-12	Candidate AArch64 MOVZ/MOVK address references, validate with disassembly.	capstone, numpy	
+stage4_wave5_calls.py	1248	2026-11-12		capstone, numpy	
+stage4_wave5_reference.py	601	2026-11-12			
+stage4_windows.py	634	2026-11-12			
+stage5_evidence.py	1523	2026-11-12	Reproduce bounded instruction evidence; no firmware modification.	capstone	
+stage5_trace.py	2106	2026-11-12	Unsigned-offset STR Wt,[Xn,#0xb0]. Candidates only, object identity not inferred.	capstone, numpy	
+stage6_directory_compare.py	968	2026-11-12			
+stage6_evidence.py	1932	2026-11-13		capstone	
+stage6_hdmi_match.py	1264	2026-11-13		capstone	
+stage6_hdmi_refs.py	783	2026-11-12			
+stage6_package_test.py	1044	2026-11-12	Reject/validate concrete legacy-key hypotheses without writing decoded files.	numpy	
+stage6_ram.py	913	2026-11-12		capstone	
+stage6_scan.py	673	2026-11-12		capstone	
+stage6_xor_alignment.py	856	2026-11-13	Remove each row's first-byte XOR to cancel a possible sector-level scalar.	numpy	
+stage7_dma_evidence.py	3041	2026-11-13	Read-only Z50 DMA evidence; no firmware edits. Run with bundled Python.	capstone	
+stage8_detail.py	1933	2026-11-13	All coprocessor reads in bootstrap, instruction candidates only.	capstone, numpy	
+stage8_encoder_reads.py	1327	2026-11-13	Collect actual Thumb BL/B.W sites to Z50 encoder MMIO reader.	capstone, numpy	
+stage8_ex_controller.py	1173	2026-11-13		capstone	
+stage8_identity.py	2018	2026-11-13	Aligned MIDR-like words; occurrence alone is NOT hardware identification.	capstone, numpy	
+stage9_channel.py	2091	2026-11-13	Read-only extraction of Z50 pipeline allocation evidence; not a hardware test.	capstone	

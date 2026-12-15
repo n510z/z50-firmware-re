@@ -1,0 +1,8 @@
+# Live-view wait chain (OPEN-GATE step 18), stock Z50 C2.60.
+0x101fcd41 capture_service_reply_dispatch
+0x1013ae61 capture_service_request_forward
+0x1013ae8d capture_service_request
+0x10201329 mode_stage_wait_reply
+0x1020134d mode_stage_send_request
+0x10204d0f mode_stage_reply_bits
+0x101fa655 mode_stage_executor

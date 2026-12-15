@@ -1,0 +1,5 @@
+# All entries are Thumb. S13 selected EG. Readers of post-ISP geometry table 0x113691e0..
+0x10122b77 post_isp_geom_a
+0x10125249 post_isp_geom_b
+0x10126075 post_isp_geom_c
+0x10127a89 post_isp_geom_d

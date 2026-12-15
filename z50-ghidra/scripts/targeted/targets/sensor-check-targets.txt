@@ -1,0 +1,4 @@
+# Thumb. S13. Checks after sensor-mode record copy
+0x1011b55b sensor_check_a
+0x1011b69b sensor_check_b
+0x10120aab sensor_check_c

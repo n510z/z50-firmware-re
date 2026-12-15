@@ -1,0 +1,76 @@
+# EG wrapper per ARM926 command index (channel 2), wrapper function and its callers (atlas)
+cmd   0 INIT                 wrapper 1030bf3a callers: 102fa35a(in 102fa344)
+cmd   1 DEINIT               wrapper 1030bf68 callers: 102fa372(in 102fa368)
+cmd   2 GETLOCALADDR         wrapper 1030bf7c callers: 102fa392(in 102fa368)
+cmd   3                      wrapper 1030bf98 callers: 102fa3b2(in 102fa368)
+cmd   4                      wrapper 1030bfac callers: 102fa3d2(in 102fa3c0)
+cmd   5                      wrapper 1030bfce callers: 102fa3f2(in 102fa3c0)
+cmd   6 SETACCESSMODE        wrapper 1030bfea callers: 102fa412(in 102fa400)
+cmd   7                      wrapper 1030bffe callers: 102fa432(in 102fa420)
+cmd   8 SETSECURITY          wrapper 1030c012 callers: 102fa454(in 102fa440)
+cmd   9                      wrapper 1030c026 callers: 102fa474(in 102fa440)
+cmd  10 SETPIN               wrapper 1030c03a callers: 102fa496(in 102fa440)
+cmd  11 SSPCONFIRM           wrapper 1030c062 callers: 102fa4b8(in 102fa4a4)
+cmd  12 SSPPASSKEY           wrapper 1030c076 callers: 102fa4da(in 102fa4a4)
+cmd  13                      wrapper 1030c098 callers: 102fa4fc(in 102fa4e8)
+cmd  14 INQUIRY              wrapper 1030c0b8 callers: 102fa51e(in 102fa4e8)
+cmd  15 CANCELINQUIRY        wrapper 1030c0cc callers: 102fa536(in 102fa4e8)
+cmd  16 GETREMOTENAME        wrapper 1030c0e0 callers: 102fa556(in 102fa4e8)
+cmd  17 CANCELGETREMOTENAME  wrapper 1030c0fc callers: 102fa56e(in 102fa4e8)
+cmd  18                      wrapper 1030c110 callers: 102fa58e(in 102fa4e8)
+cmd  19 QUERYSDP             wrapper 1030c12c callers: 102fa5ae(in 102fa59c)
+cmd  20                      wrapper 1030c148 callers: 102fa5c6(in 102fa59c)
+cmd  21                      wrapper 1030c15c callers: 102fa5de(in 102fa59c)
+cmd  22                      wrapper 1030c15c callers: 102fa5de(in 102fa59c)
+cmd  23                      wrapper 1030c1a2 callers: 102fa608(in 102fa5ec)
+cmd  24                      wrapper 1030c1ca callers: 102fa648(in 102fa5ec)
+cmd  25                      wrapper 1030c1fa callers: 102fa66e(in 102fa656)
+cmd  26                      wrapper 1030c21c callers: 102fa68e(in 102fa67c)
+cmd  27                      wrapper 1030c23a callers: 102fa6b0(in 102fa67c)
+cmd  28                      wrapper 1030c260 callers: 102fa6d0(in 102fa6be)
+cmd  29                      wrapper 1030c27c callers: 102fa6f2(in 102fa6be)
+cmd  30                      wrapper 1030c290 callers: 102fa70a(in 102fa6be)
+cmd  31                      wrapper 1030c290 callers: 102fa70a(in 102fa6be)
+cmd  32                      wrapper 1030c290 callers: 102fa70a(in 102fa6be)
+total 114
+# second layer around Inquiry/GetRemoteName
+  102fa500 mov r4, r0
+  102fa502 bl #0x102fb056
+  102fa506 mov r0, r4
+  102fa508 pop {r4, r5, r6, pc}
+  102fa50a push {r4, r5, r6, lr}
+  102fa50c mov r4, r1
+  102fa50e mov r5, r0
+  102fa510 movw r1, #0x100e
+  102fa514 mov r0, r2
+  102fa516 bl #0x102fb05e
+  102fa51a mov r1, r4
+  102fa51c mov r0, r5
+  102fa51e bl #0x1030c0b8
+  102fa522 mov r4, r0
+  102fa524 bl #0x102fb056
+  102fa528 mov r0, r4
+  102fa52a pop {r4, r5, r6, pc}
+  102fa52c movw r1, #0x100f
+  102fa530 push {r4, lr}
+  102fa532 bl #0x102fb05e
+  102fa536 bl #0x1030c0cc
+  102fa53a mov r4, r0
+  102fa53c bl #0x102fb056
+  102fa540 mov r0, r4
+  102fa542 pop {r4, pc}
+  102fa544 mov r2, r1
+  102fa546 movw r1, #0x1010
+  102fa54a push {r4, lr}
+  102fa54c mov r4, r0
+  102fa54e mov r0, r2
+  102fa550 bl #0x102fb05e
+  102fa554 mov r0, r4
+  102fa556 bl #0x1030c0e0
+  102fa55a mov r4, r0
+  102fa55c bl #0x102fb056
+Inquiry L2 []
+GetRemoteName L2 []
+CancelInquiry L2 []
+SspConfirm L2 [('0x102e5666', '0x102e5518', '0x102fa4a4')]
+Init L2 [('0x102ec790', '0x102ec786', '0x102fa344')]

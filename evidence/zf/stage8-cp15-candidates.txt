@@ -1,0 +1,1784 @@
+
+eg1630_026000.bi.payload arm file offset b0
+000000a0 ldrbmi   r6, [r0, -fp]!
+000000a4 bl       #0x15708
+000000a8 b        #0xa8
+000000ac push     {r4, lr}
+000000b0 mrc      p15, #0, r0, c0, c0, #5
+000000b4 and      r0, r0, #0xf
+000000b8 cmp      r0, #0
+000000bc bne      #0xc8
+000000c0 bl       #0xc0c0
+000000c4 bl       #0xd840
+000000c8 bl       #0x270
+000000cc pop      {r4, lr}
+000000d0 b        #0xa4
+000000d4 ldr      r2, [pc, #0x94]
+000000d8 mov      r0, #0
+000000dc mcr      p15, #0, r2, c14, c0, #0
+
+eg1630_026000.bi.payload arm file offset bd2c
+0000bd1c isb      sy
+0000bd20 ldr      r0, [pc, #0x2a0]
+0000bd24 mcr      p15, #0, r0, c12, c0, #0
+0000bd28 isb      sy
+0000bd2c mrc      p15, #0, r0, c0, c0, #5
+0000bd30 and      r0, r0, #0xf
+0000bd34 cpsid    aif, #0x1b
+0000bd38 ldr      sp, [pc, #0x28c]
+0000bd3c sub      r1, sp, r0, lsl #14
+0000bd40 mov      sp, r1
+0000bd44 cpsid    aif, #0x17
+0000bd48 ldr      sp, [pc, #0x280]
+0000bd4c sub      r1, sp, r0, lsl #14
+0000bd50 mov      sp, r1
+0000bd54 cpsid    aif, #0x11
+0000bd58 ldr      sp, [pc, #0x274]
+
+eg1630_026000.bi.payload arm file offset 149c8
+000149b8 ldrb     r1, [r0, #0x2a]
+000149bc ldr      r0, [pc, #-0x3d0]
+000149c0 b        #0x14b84
+000149c4 push     {r4, lr}
+000149c8 mrc      p15, #0, r0, c0, c0, #5
+000149cc ldr      r1, [pc, #0x46c]
+000149d0 and      r0, r0, #3
+000149d4 ldr      r1, [r1, r0, lsl #2]
+000149d8 ldr      r0, [pc, #-0x3ec]
+000149dc bl       #0x14c5c
+000149e0 cmp      r0, #0
+000149e4 beq      #0x149f0
+000149e8 pop      {r4, lr}
+000149ec b        #0x14d40
+000149f0 pop      {r4, pc}
+000149f4 push     {r4, r5, r6, r7, r8, lr}
+
+eg1630_026000.bi.payload arm file offset 14a28
+00014a18 bl       #0x1b120
+00014a1c mov      r7, r0
+00014a20 ldr      r0, [pc, #0x41c]
+00014a24 bl       #0x16780
+00014a28 mrc      p15, #0, r0, c0, c0, #5
+00014a2c ldr      r1, [pc, #0x40c]
+00014a30 and      r0, r0, #3
+00014a34 ldr      r0, [r1, r0, lsl #2]
+00014a38 cmp      r0, #0
+00014a3c beq      #0x14a68
+00014a40 ldrb     r0, [r0, #0x2b]
+00014a44 cmp      r0, #8
+00014a48 cmpne    r0, #0
+00014a4c bne      #0x14a68
+00014a50 mrc      p15, #0, r0, c0, c0, #5
+00014a54 ldr      r1, [pc, #0x3ec]
+
+eg1630_026000.bi.payload arm file offset 14a50
+00014a40 ldrb     r0, [r0, #0x2b]
+00014a44 cmp      r0, #8
+00014a48 cmpne    r0, #0
+00014a4c bne      #0x14a68
+00014a50 mrc      p15, #0, r0, c0, c0, #5
+00014a54 ldr      r1, [pc, #0x3ec]
+00014a58 and      r0, r0, #3
+00014a5c ldr      r0, [r1, r0, lsl #2]
+00014a60 cmp      r0, #0
+00014a64 blle     #0x14180
+00014a68 ldr      r0, [pc, #-0x47c]
+00014a6c add      r0, r0, r8, lsl #3
+00014a70 ldr      r3, [r0, #-8]!
+00014a74 cmp      r3, r0
+00014a78 beq      #0x14aa0
+00014a7c mov      r1, r4
+
+eg1630_026000.bi.payload arm file offset 1572c
+0001571c bic      r0, r0, #0xf00000
+00015720 orr      r0, r0, #0xc0000000
+00015724 mcr      p15, #0, r0, c1, c0, #2
+00015728 isb      sy
+0001572c mrc      p15, #0, r0, c0, c0, #5
+00015730 ldr      r4, [pc, #0xa0]
+00015734 tst      r0, #3
+00015738 beq      #0x15758
+0001573c ldr      r0, [r4]
+00015740 cmp      r0, #0
+00015744 beq      #0x1573c
+00015748 bl       #0x1aa8c
+0001574c pop      {r4, lr}
+00015750 ldr      r0, [pc, #0x7c]
+00015754 b        #0x16874
+00015758 ldr      r0, [pc, #0x7c]
+
+eg1630_026000.bi.payload arm file offset 158d8
+000158c8 str      r0, [r1]
+000158cc msr      cpsr_c, r3
+000158d0 pop      {r4}
+000158d4 bx       lr
+000158d8 mrc      p15, #0, r0, c0, c0, #5
+000158dc and      r0, r0, #3
+000158e0 lsr      ip, r0, #0x1f
+000158e4 add      ip, r0, ip, lsr #27
+000158e8 bic      ip, ip, #0x1f
+000158ec sub      r0, r0, ip
+000158f0 mov      ip, #1
+000158f4 lsl      r0, ip, r0
+000158f8 orr      r0, r4, r0, lsl r2
+000158fc str      r0, [r1]
+00015900 b        #0x158cc
+00015904 cmp      r0, #0x20
+
+eg1630_026000.bi.payload arm file offset 15a64
+00015a54 ldr      r1, [r1]
+00015a58 add      r2, r1, #0x10
+00015a5c ldr      r3, [r1, #0x10]
+00015a60 bfc      r3, #0, #0xc
+00015a64 mrc      p15, #0, r1, c0, c0, #5
+00015a68 and      r1, r1, #3
+00015a6c orr      r1, r3, r1, lsl #10
+00015a70 orr      r0, r0, r1
+00015a74 str      r0, [r2]
+00015a78 bx       lr
+00015a7c ldr      r2, [pc, #0x24]
+00015a80 lsr      r1, r0, #5
+00015a84 ldr      r2, [r2]
+00015a88 add      r1, r2, r1, lsl #2
+00015a8c ldr      r1, [r1, #0x300]
+00015a90 and      r0, r0, #0x1f
+
+eg1630_026000.bi.payload arm file offset 16784
+00016774 pop      {r4, pc}
+00016778 andne    r2, r5, r4, asr #30
+0001677c addsgt   r5, r7, #248, #4
+00016780 push     {r4, lr}
+00016784 mrc      p15, #0, r1, c0, c0, #5
+00016788 and      r1, r1, #3
+0001678c add      r4, r0, r1, lsl #2
+00016790 ldr      r1, [r4, #4]
+00016794 cmp      r1, #0
+00016798 beq      #0x167ac
+0001679c add      r0, r1, #1
+000167a0 str      r0, [r4, #4]
+000167a4 mov      r0, #0
+000167a8 pop      {r4, pc}
+000167ac bl       #0x322e0
+000167b0 ldr      r1, [r4, #4]
+
+eg1630_026000.bi.payload arm file offset 167c4
+000167b4 add      r1, r1, #1
+000167b8 str      r1, [r4, #4]
+000167bc pop      {r4, pc}
+000167c0 push     {r4, lr}
+000167c4 mrc      p15, #0, r1, c0, c0, #5
+000167c8 and      r1, r1, #3
+000167cc add      r4, r0, r1, lsl #2
+000167d0 ldr      r1, [r4, #4]
+000167d4 cmp      r1, #0
+000167d8 beq      #0x167ec
+000167dc add      r0, r1, #1
+000167e0 str      r0, [r4, #4]
+000167e4 mov      r0, #0
+000167e8 pop      {r4, pc}
+000167ec bl       #0x32304
+000167f0 cmp      r0, #0
+
+eg1630_026000.bi.payload arm file offset 1680c
+000167fc add      r1, r1, #1
+00016800 str      r1, [r4, #4]
+00016804 pop      {r4, pc}
+00016808 push     {r4, lr}
+0001680c mrc      p15, #0, r1, c0, c0, #5
+00016810 and      r1, r1, #3
+00016814 add      r1, r0, r1, lsl #2
+00016818 ldr      r2, [r1, #4]
+0001681c cmp      r2, #1
+00016820 subhi    r0, r2, #1
+00016824 strhi    r0, [r1, #4]
+00016828 bhi      #0x16838
+0001682c sub      r2, r2, #1
+00016830 str      r2, [r1, #4]
+00016834 bl       #0x3232c
+00016838 mov      r0, #0
+
+eg1630_026000.bi.payload arm file offset 168ac
+0001689c bl       #0x321a8
+000168a0 add      r0, pc, #0x2c4
+000168a4 bl       #0x321a8
+000168a8 b        #0x168a8
+000168ac mrc      p15, #0, r0, c0, c0, #5
+000168b0 tst      r0, #3
+000168b4 bne      #0x16ca4
+000168b8 add      r5, pc, #0x2c8
+000168bc bl       #0x3184c
+000168c0 cmp      r0, #0
+000168c4 bge      #0x168dc
+000168c8 mov      r0, r5
+000168cc bl       #0x321a8
+000168d0 add      r0, pc, #0x294
+000168d4 bl       #0x321a8
+000168d8 b        #0x168d8
+
+eg1630_026000.bi.payload arm file offset 16cb0
+00016ca0 b        #0x16ca0
+00016ca4 bl       #0x31888
+00016ca8 cmp      r0, #0
+00016cac blt      #0x16ce8
+00016cb0 mrc      p15, #0, r0, c0, c0, #5
+00016cb4 tst      r0, #3
+00016cb8 bne      #0x16cc8
+00016cbc mov      r0, #0x41
+00016cc0 bl       #0x18804
+00016cc4 bl       #0x30128
+00016cc8 mov      r0, #0x42
+00016ccc bl       #0x18804
+00016cd0 ldr      r0, [pc, #0x3c]
+00016cd4 bl       #0x16780
+00016cd8 cmp      r0, #0
+00016cdc blt      #0x16ce8
+
+eg1630_026000.bi.payload arm file offset 16e04
+00016df4 bl       #0x15824
+00016df8 ldr      r1, [pc, #0x70]
+00016dfc ldr      r0, [pc, #0x68]
+00016e00 str      r0, [r1, r4, lsl #2]
+00016e04 mrc      p15, #0, r0, c0, c0, #5
+00016e08 and      r0, r0, #3
+00016e0c lsl      r1, r5, r0
+00016e10 mov      r0, r4
+00016e14 bl       #0x15878
+00016e18 mov      r1, #0x80
+00016e1c mov      r0, r4
+00016e20 bl       #0x1594c
+00016e24 ldr      r0, [pc, #0x48]
+00016e28 ldr      r0, [r0]
+00016e2c add      r1, r0, #0x10
+00016e30 ldr      r0, [r0, #0x10]
+
+eg1630_026000.bi.payload arm file offset 17070
+00017060 bl       #0x1b120
+00017064 str      r0, [sp]
+00017068 ldr      r0, [pc, #0x234]
+0001706c bl       #0x16780
+00017070 mrc      p15, #0, r0, c0, c0, #5
+00017074 ldr      r5, [pc, #0x22c]
+00017078 and      r0, r0, #3
+0001707c ldr      r0, [r5, r0, lsl #2]
+00017080 cmp      r0, #0
+00017084 beq      #0x170b0
+00017088 ldrb     r0, [r0, #0x2b]
+0001708c cmp      r0, #8
+00017090 cmpne    r0, #0
+00017094 bne      #0x170b0
+00017098 mrc      p15, #0, r0, c0, c0, #5
+0001709c ldr      r1, [pc, #0x208]
+
+eg1630_026000.bi.payload arm file offset 17098
+00017088 ldrb     r0, [r0, #0x2b]
+0001708c cmp      r0, #8
+00017090 cmpne    r0, #0
+00017094 bne      #0x170b0
+00017098 mrc      p15, #0, r0, c0, c0, #5
+0001709c ldr      r1, [pc, #0x208]
+000170a0 and      r0, r0, #3
+000170a4 ldr      r0, [r1, r0, lsl #2]
+000170a8 cmp      r0, #0
+000170ac blle     #0x141b0
+000170b0 ldr      sb, [pc, #-0x270]
+000170b4 mov      sl, #0
+000170b8 ldr      r0, [sb]
+000170bc ldr      r2, [sb, #8]
+000170c0 ldr      r1, [sb, #0xc]
+000170c4 adds     r0, r0, r2
+
+eg1630_026000.bi.payload arm file offset 171e0
+000171d0 bl       #0x2be8c
+000171d4 bl       #0x147bc
+000171d8 dmb      sy
+000171dc mov      r1, #0
+000171e0 mrc      p15, #0, r0, c0, c0, #5
+000171e4 ldr      r3, [pc, #0xc4]
+000171e8 and      ip, r0, #3
+000171ec mov      r0, r1
+000171f0 cmp      r0, ip
+000171f4 ldrne    r2, [r5, r0, lsl #2]
+000171f8 cmpne    r2, #0
+000171fc ldrne    r4, [r3, r0, lsl #2]
+00017200 cmpne    r2, r4
+00017204 beq      #0x17210
+00017208 add      r2, r0, #0x10
+0001720c orr      r1, r1, r7, lsl r2
+
+eg1630_026000.bi.payload arm file offset 17228
+00017218 blt      #0x171f0
+0001721c cmp      r1, #0
+00017220 ldrne    r0, [r8]
+00017224 strne    r1, [r0, #0xf00]
+00017228 mrc      p15, #0, r0, c0, c0, #5
+0001722c ldr      r1, [sp]
+00017230 and      r0, r0, #3
+00017234 tst      r1, #0xc0
+00017238 bne      #0x17278
+0001723c ldr      r1, [r5, r0, lsl #2]
+00017240 ldr      r2, [r3, r0, lsl #2]
+00017244 cmp      r1, r2
+00017248 beq      #0x17278
+0001724c mrc      p15, #0, r1, c0, c0, #5
+00017250 ldr      r2, [pc, #0x54]
+00017254 and      r1, r1, #3
+
+eg1630_026000.bi.payload arm file offset 1724c
+0001723c ldr      r1, [r5, r0, lsl #2]
+00017240 ldr      r2, [r3, r0, lsl #2]
+00017244 cmp      r1, r2
+00017248 beq      #0x17278
+0001724c mrc      p15, #0, r1, c0, c0, #5
+00017250 ldr      r2, [pc, #0x54]
+00017254 and      r1, r1, #3
+00017258 ldr      r1, [r2, r1, lsl #2]
+0001725c cmp      r1, #0
+00017260 bgt      #0x17278
+00017264 ldr      r1, [pc, #0x4c]
+00017268 ldr      r0, [r1, r0, lsl #2]
+0001726c cmp      r0, #0
+00017270 svceq    #8
+00017274 beq      #0x17280
+00017278 ldr      r0, [pc, #0x24]
+
+eg1630_026000.bi.payload arm file offset 174ac
+0001749c bl       #0x1b120
+000174a0 mov      r8, r0
+000174a4 ldr      r0, [pc, #0x7ec]
+000174a8 bl       #0x16780
+000174ac mrc      p15, #0, r0, c0, c0, #5
+000174b0 ldr      r1, [pc, #0x7e4]
+000174b4 and      r0, r0, #3
+000174b8 ldr      r0, [r1, r0, lsl #2]
+000174bc cmp      r0, #0
+000174c0 beq      #0x174ec
+000174c4 ldrb     r0, [r0, #0x2b]
+000174c8 cmp      r0, #8
+000174cc cmpne    r0, #0
+000174d0 bne      #0x174ec
+000174d4 mrc      p15, #0, r0, c0, c0, #5
+000174d8 ldr      r1, [pc, #0x7c0]
+
+eg1630_026000.bi.payload arm file offset 174d4
+000174c4 ldrb     r0, [r0, #0x2b]
+000174c8 cmp      r0, #8
+000174cc cmpne    r0, #0
+000174d0 bne      #0x174ec
+000174d4 mrc      p15, #0, r0, c0, c0, #5
+000174d8 ldr      r1, [pc, #0x7c0]
+000174dc and      r0, r0, #3
+000174e0 ldr      r0, [r1, r0, lsl #2]
+000174e4 cmp      r0, #0
+000174e8 blle     #0x141bc
+000174ec ldr      r2, [pc, #-0x108]
+000174f0 cmp      r5, #0
+000174f4 ldr      r0, [r4, #0xc]
+000174f8 beq      #0x17564
+000174fc cmp      r0, r2
+00017500 ldrne    r7, [pc, #0x79c]
+
+eg1630_026000.bi.payload arm file offset 17620
+00017610 bl       #0x1b120
+00017614 str      r0, [sp]
+00017618 ldr      r0, [pc, #0x678]
+0001761c bl       #0x16780
+00017620 mrc      p15, #0, r0, c0, c0, #5
+00017624 ldr      r7, [pc, #0x670]
+00017628 and      r0, r0, #3
+0001762c ldr      sb, [pc, #0x66c]
+00017630 ldr      r0, [r7, r0, lsl #2]
+00017634 cmp      r0, #0
+00017638 beq      #0x17660
+0001763c ldrb     r0, [r0, #0x2b]
+00017640 cmp      r0, #8
+00017644 cmpne    r0, #0
+00017648 bne      #0x17660
+0001764c mrc      p15, #0, r0, c0, c0, #5
+
+eg1630_026000.bi.payload arm file offset 1764c
+0001763c ldrb     r0, [r0, #0x2b]
+00017640 cmp      r0, #8
+00017644 cmpne    r0, #0
+00017648 bne      #0x17660
+0001764c mrc      p15, #0, r0, c0, c0, #5
+00017650 and      r0, r0, #3
+00017654 ldr      r0, [sb, r0, lsl #2]
+00017658 cmp      r0, #0
+0001765c blle     #0x141bc
+00017660 mrc      p15, #0, r0, c0, c0, #5
+00017664 and      r8, r0, #3
+00017668 ldrb     r0, [r4, #0xa0]
+0001766c tst      r0, #4
+00017670 bne      #0x176ec
+00017674 ldr      r0, [r4, #0x9c]
+00017678 cmp      r0, #0
+
+eg1630_026000.bi.payload arm file offset 17660
+00017650 and      r0, r0, #3
+00017654 ldr      r0, [sb, r0, lsl #2]
+00017658 cmp      r0, #0
+0001765c blle     #0x141bc
+00017660 mrc      p15, #0, r0, c0, c0, #5
+00017664 and      r8, r0, #3
+00017668 ldrb     r0, [r4, #0xa0]
+0001766c tst      r0, #4
+00017670 bne      #0x176ec
+00017674 ldr      r0, [r4, #0x9c]
+00017678 cmp      r0, #0
+0001767c beq      #0x176ec
+00017680 ldr      r0, [r4, #0xa0]
+00017684 lsrs     r1, r0, #0x10
+00017688 beq      #0x176ec
+0001768c ldr      r2, [pc, #-0x2c8]
+
+eg1630_026000.bi.payload arm file offset 176f8
+000176e8 strh     r1, [r0, #0x26]
+000176ec bl       #0x147bc
+000176f0 dmb      sy
+000176f4 mov      r1, #0
+000176f8 mrc      p15, #0, r0, c0, c0, #5
+000176fc ldr      r8, [pc, #0x5a8]
+00017700 and      r3, r0, #3
+00017704 mov      r0, r1
+00017708 mov      sl, #1
+0001770c cmp      r0, r3
+00017710 ldrne    r2, [r7, r0, lsl #2]
+00017714 cmpne    r2, #0
+00017718 ldrne    ip, [r8, r0, lsl #2]
+0001771c cmpne    r2, ip
+00017720 beq      #0x1772c
+00017724 add      r2, r0, #0x10
+
+eg1630_026000.bi.payload arm file offset 17748
+00017738 ldr      fp, [pc, #0x570]
+0001773c cmp      r1, #0
+00017740 ldrne    r0, [fp]
+00017744 strne    r1, [r0, #0xf00]
+00017748 mrc      p15, #0, r0, c0, c0, #5
+0001774c ldr      r1, [sp]
+00017750 and      r0, r0, #3
+00017754 tst      r1, #0xc0
+00017758 bne      #0x17794
+0001775c ldr      r1, [r7, r0, lsl #2]
+00017760 ldr      r2, [r8, r0, lsl #2]
+00017764 cmp      r1, r2
+00017768 beq      #0x17794
+0001776c mrc      p15, #0, r1, c0, c0, #5
+00017770 and      r1, r1, #3
+00017774 ldr      r1, [sb, r1, lsl #2]
+
+eg1630_026000.bi.payload arm file offset 1776c
+0001775c ldr      r1, [r7, r0, lsl #2]
+00017760 ldr      r2, [r8, r0, lsl #2]
+00017764 cmp      r1, r2
+00017768 beq      #0x17794
+0001776c mrc      p15, #0, r1, c0, c0, #5
+00017770 and      r1, r1, #3
+00017774 ldr      r1, [sb, r1, lsl #2]
+00017778 cmp      r1, #0
+0001777c bgt      #0x17794
+00017780 ldr      r1, [pc, #0x52c]
+00017784 ldr      r0, [r1, r0, lsl #2]
+00017788 cmp      r0, #0
+0001778c svceq    #8
+00017790 beq      #0x1779c
+00017794 ldr      r0, [pc, #0x4fc]
+00017798 bl       #0x16808
+
+eg1630_026000.bi.payload arm file offset 177c4
+000177b4 bl       #0x1b120
+000177b8 mov      r5, r0
+000177bc ldr      r0, [pc, #0x4d4]
+000177c0 bl       #0x16780
+000177c4 mrc      p15, #0, r0, c0, c0, #5
+000177c8 and      r0, r0, #3
+000177cc ldr      r0, [r7, r0, lsl #2]
+000177d0 cmp      r0, #0
+000177d4 beq      #0x177fc
+000177d8 ldrb     r0, [r0, #0x2b]
+000177dc cmp      r0, #8
+000177e0 cmpne    r0, #0
+000177e4 bne      #0x177fc
+000177e8 mrc      p15, #0, r0, c0, c0, #5
+000177ec and      r0, r0, #3
+000177f0 ldr      r0, [sb, r0, lsl #2]
+
+eg1630_026000.bi.payload arm file offset 177e8
+000177d8 ldrb     r0, [r0, #0x2b]
+000177dc cmp      r0, #8
+000177e0 cmpne    r0, #0
+000177e4 bne      #0x177fc
+000177e8 mrc      p15, #0, r0, c0, c0, #5
+000177ec and      r0, r0, #3
+000177f0 ldr      r0, [sb, r0, lsl #2]
+000177f4 cmp      r0, #0
+000177f8 blle     #0x141bc
+000177fc mrc      p15, #0, r0, c0, c0, #5
+00017800 and      r4, r0, #3
+00017804 ldr      r0, [r7, r4, lsl #2]
+00017808 ldrh     r1, [r0, #0x26]
+0001780c sub      r1, r1, #1
+00017810 strh     r1, [r0, #0x26]
+00017814 ldr      r0, [r7, r4, lsl #2]
+
+eg1630_026000.bi.payload arm file offset 177fc
+000177ec and      r0, r0, #3
+000177f0 ldr      r0, [sb, r0, lsl #2]
+000177f4 cmp      r0, #0
+000177f8 blle     #0x141bc
+000177fc mrc      p15, #0, r0, c0, c0, #5
+00017800 and      r4, r0, #3
+00017804 ldr      r0, [r7, r4, lsl #2]
+00017808 ldrh     r1, [r0, #0x26]
+0001780c sub      r1, r1, #1
+00017810 strh     r1, [r0, #0x26]
+00017814 ldr      r0, [r7, r4, lsl #2]
+00017818 strh     r6, [r0, #0xa0]
+0001781c ldr      r0, [r7, r4, lsl #2]
+00017820 ldrb     r1, [r0, #0x29]
+00017824 bl       #0x21114
+00017828 mov      r1, r0
+
+eg1630_026000.bi.payload arm file offset 17848
+00017838 blne     #0x148c0
+0001783c bl       #0x147bc
+00017840 dmb      sy
+00017844 mov      r1, #0
+00017848 mrc      p15, #0, r0, c0, c0, #5
+0001784c and      r3, r0, #3
+00017850 mov      r0, r1
+00017854 cmp      r0, r3
+00017858 ldrne    r2, [r7, r0, lsl #2]
+0001785c cmpne    r2, #0
+00017860 ldrne    ip, [r8, r0, lsl #2]
+00017864 cmpne    r2, ip
+00017868 beq      #0x17874
+0001786c add      r2, r0, #0x10
+00017870 orr      r1, r1, sl, lsl r2
+00017874 add      r0, r0, #1
+
+eg1630_026000.bi.payload arm file offset 1788c
+0001787c blt      #0x17854
+00017880 cmp      r1, #0
+00017884 ldrne    r0, [fp]
+00017888 strne    r1, [r0, #0xf00]
+0001788c mrc      p15, #0, r0, c0, c0, #5
+00017890 tst      r5, #0xc0
+00017894 and      r0, r0, #3
+00017898 bne      #0x178d4
+0001789c ldr      r1, [r7, r0, lsl #2]
+000178a0 ldr      r2, [r8, r0, lsl #2]
+000178a4 cmp      r1, r2
+000178a8 beq      #0x178d4
+000178ac mrc      p15, #0, r1, c0, c0, #5
+000178b0 and      r1, r1, #3
+000178b4 ldr      r1, [sb, r1, lsl #2]
+000178b8 cmp      r1, #0
+
+eg1630_026000.bi.payload arm file offset 178ac
+0001789c ldr      r1, [r7, r0, lsl #2]
+000178a0 ldr      r2, [r8, r0, lsl #2]
+000178a4 cmp      r1, r2
+000178a8 beq      #0x178d4
+000178ac mrc      p15, #0, r1, c0, c0, #5
+000178b0 and      r1, r1, #3
+000178b4 ldr      r1, [sb, r1, lsl #2]
+000178b8 cmp      r1, #0
+000178bc bgt      #0x178d4
+000178c0 ldr      r1, [pc, #0x3ec]
+000178c4 ldr      r0, [r1, r0, lsl #2]
+000178c8 cmp      r0, #0
+000178cc svceq    #8
+000178d0 beq      #0x178dc
+000178d4 ldr      r0, [pc, #0x3bc]
+000178d8 bl       #0x16808
+
+eg1630_026000.bi.payload arm file offset 178fc
+000178ec push     {r0, r1, r4, r5, r6, r7, r8, sb, sl, fp, lr}
+000178f0 sub      sp, sp, #4
+000178f4 bl       #0x1b120
+000178f8 mov      r1, r0
+000178fc mrc      p15, #0, r0, c0, c0, #5
+00017900 ldr      sl, [pc, #0x394]
+00017904 and      r0, r0, #3
+00017908 ldr      r4, [sl, r0, lsl #2]
+0001790c mov      r0, r1
+00017910 bl       #0x1b130
+00017914 ldr      r0, [sp, #8]
+00017918 and      r5, r0, #0xff
+0001791c cmp      r5, #1
+00017920 blt      #0x17934
+00017924 ldr      r0, [pc, #-0x560]
+00017928 ldr      r1, [r0]
+
+eg1630_026000.bi.payload arm file offset 17958
+00017948 add      r0, r0, r1, lsl #3
+0001794c sub      r6, r0, #0x28
+00017950 bl       #0x1b120
+00017954 mov      r1, r0
+00017958 mrc      p15, #0, r0, c0, c0, #5
+0001795c ldr      sb, [pc, #0x33c]
+00017960 and      r0, r0, #3
+00017964 ldr      r0, [sb, r0, lsl #2]
+00017968 cmp      r0, #0
+0001796c bgt      #0x179ac
+00017970 mrc      p15, #0, r0, c0, c0, #5
+00017974 and      r0, r0, #3
+00017978 ldr      r0, [sl, r0, lsl #2]
+0001797c cmp      r0, #0
+00017980 movne    r7, #0
+00017984 beq      #0x179ac
+
+eg1630_026000.bi.payload arm file offset 17970
+00017960 and      r0, r0, #3
+00017964 ldr      r0, [sb, r0, lsl #2]
+00017968 cmp      r0, #0
+0001796c bgt      #0x179ac
+00017970 mrc      p15, #0, r0, c0, c0, #5
+00017974 and      r0, r0, #3
+00017978 ldr      r0, [sl, r0, lsl #2]
+0001797c cmp      r0, #0
+00017980 movne    r7, #0
+00017984 beq      #0x179ac
+00017988 mov      r0, r1
+0001798c bl       #0x1b130
+00017990 cmp      r7, #0
+00017994 beq      #0x179b4
+00017998 ldr      r2, [r6, #0xc]
+0001799c ldrd     r0, r1, [sp, #4]
+
+eg1630_026000.bi.payload arm file offset 179e8
+000179d8 bl       #0x1b120
+000179dc str      r0, [sp]
+000179e0 ldr      r0, [pc, #0x2b0]
+000179e4 bl       #0x16780
+000179e8 mrc      p15, #0, r0, c0, c0, #5
+000179ec and      r0, r0, #3
+000179f0 ldr      r0, [sl, r0, lsl #2]
+000179f4 cmp      r0, #0
+000179f8 beq      #0x17a20
+000179fc ldrb     r0, [r0, #0x2b]
+00017a00 cmp      r0, #8
+00017a04 cmpne    r0, #0
+00017a08 bne      #0x17a20
+00017a0c mrc      p15, #0, r0, c0, c0, #5
+00017a10 and      r0, r0, #3
+00017a14 ldr      r0, [sb, r0, lsl #2]
+
+eg1630_026000.bi.payload arm file offset 17a0c
+000179fc ldrb     r0, [r0, #0x2b]
+00017a00 cmp      r0, #8
+00017a04 cmpne    r0, #0
+00017a08 bne      #0x17a20
+00017a0c mrc      p15, #0, r0, c0, c0, #5
+00017a10 and      r0, r0, #3
+00017a14 ldr      r0, [sb, r0, lsl #2]
+00017a18 cmp      r0, #0
+00017a1c blle     #0x141bc
+00017a20 ldr      r0, [r4, #0xa0]
+00017a24 ldr      r8, [r4, #0x9c]
+00017a28 ldr      fp, [r4, #0x70]
+00017a2c lsr      r7, r0, #0x10
+00017a30 strh     r5, [r4, #0xa2]
+00017a34 cmp      r7, #0
+00017a38 mov      r0, #0
+
+eg1630_026000.bi.payload arm file offset 17a8c
+00017a7c bl       #0x1b120
+00017a80 mov      r6, r0
+00017a84 ldr      r0, [pc, #0x20c]
+00017a88 bl       #0x16780
+00017a8c mrc      p15, #0, r0, c0, c0, #5
+00017a90 and      r0, r0, #3
+00017a94 ldr      r0, [sl, r0, lsl #2]
+00017a98 cmp      r0, #0
+00017a9c beq      #0x17ac4
+00017aa0 ldrb     r0, [r0, #0x2b]
+00017aa4 cmp      r0, #8
+00017aa8 cmpne    r0, #0
+00017aac bne      #0x17ac4
+00017ab0 mrc      p15, #0, r0, c0, c0, #5
+00017ab4 and      r0, r0, #3
+00017ab8 ldr      r0, [sb, r0, lsl #2]
+
+eg1630_026000.bi.payload arm file offset 17ab0
+00017aa0 ldrb     r0, [r0, #0x2b]
+00017aa4 cmp      r0, #8
+00017aa8 cmpne    r0, #0
+00017aac bne      #0x17ac4
+00017ab0 mrc      p15, #0, r0, c0, c0, #5
+00017ab4 and      r0, r0, #3
+00017ab8 ldr      r0, [sb, r0, lsl #2]
+00017abc cmp      r0, #0
+00017ac0 blle     #0x141bc
+00017ac4 ldrh     r0, [r4, #0x26]
+00017ac8 sub      r0, r0, #1
+00017acc strh     r0, [r4, #0x26]
+00017ad0 strh     r7, [r4, #0xa2]
+00017ad4 str      fp, [r4, #0x70]
+00017ad8 ldr      r0, [r4, #0x9c]
+00017adc orr      r0, r0, r8
+
+eg1630_026000.bi.payload arm file offset 17b2c
+00017b1c mov      r4, r0
+00017b20 mov      r5, #0
+00017b24 bl       #0x1b120
+00017b28 mov      r1, r0
+00017b2c mrc      p15, #0, r0, c0, c0, #5
+00017b30 ldr      sl, [pc, #0x168]
+00017b34 and      r0, r0, #3
+00017b38 ldr      r8, [pc, #0x15c]
+00017b3c ldr      r0, [sl, r0, lsl #2]
+00017b40 cmp      r0, #0
+00017b44 bgt      #0x17bb4
+00017b48 mrc      p15, #0, r0, c0, c0, #5
+00017b4c and      r0, r0, #3
+00017b50 ldr      r0, [r8, r0, lsl #2]
+00017b54 cmp      r0, #0
+00017b58 movne    r6, #0
+
+eg1630_026000.bi.payload arm file offset 17b48
+00017b38 ldr      r8, [pc, #0x15c]
+00017b3c ldr      r0, [sl, r0, lsl #2]
+00017b40 cmp      r0, #0
+00017b44 bgt      #0x17bb4
+00017b48 mrc      p15, #0, r0, c0, c0, #5
+00017b4c and      r0, r0, #3
+00017b50 ldr      r0, [r8, r0, lsl #2]
+00017b54 cmp      r0, #0
+00017b58 movne    r6, #0
+00017b5c beq      #0x17bb4
+00017b60 mov      r0, r1
+00017b64 bl       #0x1b130
+00017b68 orrs     r0, r6, r4
+00017b6c uxth     r6, r4
+00017b70 beq      #0x17bbc
+00017b74 lsl      r0, r4, #0x10
+
+eg1630_026000.bi.payload arm file offset 17bcc
+00017bbc bl       #0x1b120
+00017bc0 mov      sb, r0
+00017bc4 ldr      r0, [pc, #0xcc]
+00017bc8 bl       #0x16780
+00017bcc mrc      p15, #0, r0, c0, c0, #5
+00017bd0 and      r0, r0, #3
+00017bd4 ldr      r0, [r8, r0, lsl #2]
+00017bd8 cmp      r0, #0
+00017bdc beq      #0x17c04
+00017be0 ldrb     r0, [r0, #0x2b]
+00017be4 cmp      r0, #8
+00017be8 cmpne    r0, #0
+00017bec bne      #0x17c04
+00017bf0 mrc      p15, #0, r0, c0, c0, #5
+00017bf4 and      r0, r0, #3
+00017bf8 ldr      r0, [sl, r0, lsl #2]
+
+eg1630_026000.bi.payload arm file offset 17bf0
+00017be0 ldrb     r0, [r0, #0x2b]
+00017be4 cmp      r0, #8
+00017be8 cmpne    r0, #0
+00017bec bne      #0x17c04
+00017bf0 mrc      p15, #0, r0, c0, c0, #5
+00017bf4 and      r0, r0, #3
+00017bf8 ldr      r0, [sl, r0, lsl #2]
+00017bfc cmp      r0, #0
+00017c00 blle     #0x141bc
+00017c04 cmp      r4, #0
+00017c08 beq      #0x17c54
+00017c0c ldr      r1, [pc, #0xb4]
+00017c10 add      r0, r6, r6, lsl #3
+00017c14 add      r0, r0, r0, lsl #1
+00017c18 ldr      r1, [r1]
+00017c1c add      r0, r1, r0, lsl #3
+
+eg1630_026000.bi.payload arm file offset 17c54
+00017c44 tst      r1, #0xff0000
+00017c48 beq      #0x17c64
+00017c4c mov      r5, r2
+00017c50 b        #0x17c74
+00017c54 mrc      p15, #0, r0, c0, c0, #5
+00017c58 and      r0, r0, #3
+00017c5c ldr      r0, [r8, r0, lsl #2]
+00017c60 b        #0x17c24
+00017c64 ldr      r1, [r0, #0x98]
+00017c68 str      r1, [r7]
+00017c6c ldr      r0, [r0, #0x94]
+00017c70 str      r0, [r7, #4]
+00017c74 ldr      r0, [pc, #0x1c]
+00017c78 bl       #0x16808
+00017c7c mov      r0, sb
+00017c80 bl       #0x1b130
+
+eg1630_026000.bi.payload arm file offset 17d4c
+00017d3c stmdavc  r1!, {r2, r4, r6, r8, sl, fp, lr} ^
+00017d40 ldmdbmi  r3!, {r1, r4, r6, r8, sl, sp, lr} ^
+00017d44 andeq    r0, r0, r4, rrx
+00017d48 push     {r4, lr}
+00017d4c mrc      p15, #0, r0, c0, c0, #5
+00017d50 tst      r0, #3
+00017d54 bne      #0x17d88
+00017d58 ldr      r1, [pc, #0x30]
+00017d5c add      r0, pc, #0x30
+00017d60 mov      r2, #1
+00017d64 bl       #0x15244
+00017d68 cmp      r0, #1
+00017d6c ldrlt    r0, [pc, #0x2c]
+00017d70 blt      #0x17d8c
+00017d74 bl       #0x197d8
+00017d78 mov      r0, #0
+
+eg1630_026000.bi.payload arm file offset 17dc8
+00017db8 strbeq   r1, [r0, #0x24]
+00017dbc bx       lr
+00017dc0 push     {r3, r4, r5, r6, r7, r8, sb, lr}
+00017dc4 mov      r5, r0
+00017dc8 mrc      p15, #0, r0, c0, c0, #5
+00017dcc and      r6, r0, #3
+00017dd0 ldr      r0, [pc, #0xfc]
+00017dd4 bl       #0x16780
+00017dd8 ldr      r7, [pc, #0xf8]
+00017ddc mov      r3, #0
+00017de0 mov      r1, #1
+00017de4 mov      r4, r3
+00017de8 ldr      r0, [r7, r6, lsl #2]
+00017dec strb     r3, [r0, #0x24]
+00017df0 ldr      r2, [r7, r6, lsl #2]
+00017df4 ldr      r0, [r2, #0x9c]
+
+eg1630_026000.bi.payload arm file offset 189c0
+000189b0 dsb      sy
+000189b4 pop      {r4}
+000189b8 bx       lr
+000189bc push     {r4, lr}
+000189c0 mrc      p15, #0, r0, c0, c0, #5
+000189c4 and      r4, r0, #3
+000189c8 mov      r0, r4
+000189cc bl       #0x1884c
+000189d0 cmp      r4, #0
+000189d4 beq      #0x189ec
+000189d8 bl       #0x3017c
+000189dc mov      r0, r4
+000189e0 bl       #0x31a98
+000189e4 mov      r0, #0
+000189e8 pop      {r4, pc}
+000189ec ldr      r0, [pc, #0xa0]
+
+eg1630_026000.bi.payload arm file offset 18acc
+00018abc eorpl    r4, r0, #0x1140
+00018ac0 svcmi    #0x4f4245
+00018ac4 mrclo    p0, #1, r2, c14, c4, #2
+00018ac8 andeq    r0, r0, sl
+00018acc mrc      p15, #0, lr, c0, c0, #5
+00018ad0 and      lr, lr, #3
+00018ad4 ldr      sp, [pc, #0x128]
+00018ad8 add      sp, sp, lr, lsl #12
+00018adc ldr      r4, [pc, #0x124]
+00018ae0 add      r4, r4, lr, lsl #2
+00018ae4 ldr      r8, [r4]
+00018ae8 mov      r0, lr
+00018aec bl       #0x3024c
+00018af0 msr      cpsr_c, #0x13
+00018af4 b        #0x18b48
+00018af8 ldr      ip, [sp]
+
+eg1630_026000.bi.payload arm file offset 18b08
+00018af8 ldr      ip, [sp]
+00018afc bic      ip, ip, #0x80
+00018b00 str      ip, [sp]
+00018b04 stmdb    sp!, {lr}
+00018b08 mrc      p15, #0, lr, c0, c0, #5
+00018b0c and      lr, lr, #3
+00018b10 ldr      ip, [pc, #0xf4]
+00018b14 add      ip, ip, lr, lsl #2
+00018b18 ldr      ip, [ip]
+00018b1c sub      sp, sp, #0x3c
+00018b20 stm      sp, {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, sp, lr} ^
+00018b24 ldr      r4, [pc, #0xdc]
+00018b28 add      r4, r4, lr, lsl #2
+00018b2c ldr      r8, [r4]
+00018b30 str      sp, [r8, #0xbc]
+00018b34 ldr      sp, [pc, #0xc8]
+
+eg1630_026000.bi.payload arm file offset 18b50
+00018b40 bl       #0x3024c
+00018b44 msr      cpsr_c, #0x13
+00018b48 ldr      ip, [pc, #0xc0]
+00018b4c ldr      pc, [ip]
+00018b50 mrc      p15, #0, sb, c0, c0, #5
+00018b54 and      sb, sb, #3
+00018b58 ldr      r5, [pc, #0xb4]
+00018b5c add      r5, r5, sb, lsl #2
+00018b60 msr      cpsr_c, #0x93
+00018b64 ldr      r8, [r5]
+00018b68 cmp      r8, #0
+00018b6c beq      #0x18b80
+00018b70 mov      r0, sb
+00018b74 bl       #0x302a8
+00018b78 cmp      r0, #0
+00018b7c bne      #0x18b88
+
+eg1630_026000.bi.payload arm file offset 18bd0
+00018bc0 ldm      sp, {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, sp, lr} ^
+00018bc4 nop      
+00018bc8 add      sp, sp, #0x3c
+00018bcc stmdb    sp!, {r0}
+00018bd0 mrc      p15, #0, r0, c0, c0, #5
+00018bd4 and      r0, r0, #3
+00018bd8 ldr      lr, [pc, #0x2c]
+00018bdc add      lr, lr, r0, lsl #2
+00018be0 ldm      sp!, {r0}
+00018be4 str      ip, [lr]
+00018be8 movne    ip, #0
+00018bec ldm      sp!, {lr}
+00018bf0 ands     ip, ip, #3
+00018bf4 bne      #0x19640
+00018bf8 ldm      sp!, {ip}
+00018bfc msr      spsr_fsxc, ip
+
+eg1630_026000.bi.payload arm file offset 18d30
+00018d20 mrs      r2, apsr
+00018d24 msr      cpsr_c, #0x93
+00018d28 push     {r2, lr}
+00018d2c stmdb    sp!, {ip}
+00018d30 mrc      p15, #0, lr, c0, c0, #5
+00018d34 and      lr, lr, #3
+00018d38 ldr      ip, [pc, #0x80]
+00018d3c add      ip, ip, lr, lsl #2
+00018d40 ldr      lr, [ip]
+00018d44 add      lr, lr, #1
+00018d48 str      lr, [ip]
+00018d4c ldr      ip, [pc, #0x70]
+00018d50 ldr      pc, [ip]
+00018d54 ldr      ip, [pc, #0x6c]
+00018d58 ldr      ip, [ip, r3]
+00018d5c mov      lr, pc
+
+eg1630_026000.bi.payload arm file offset 18d7c
+00018d6c ldm      sp!, {ip}
+00018d70 pop      {r2, r3}
+00018d74 orr      r2, r2, #0x80
+00018d78 msr      cpsr_c, r2
+00018d7c mrc      p15, #0, lr, c0, c0, #5
+00018d80 and      lr, lr, #3
+00018d84 ldr      ip, [pc, #0x34]
+00018d88 add      ip, ip, lr, lsl #2
+00018d8c ldr      lr, [ip]
+00018d90 sub      lr, lr, #1
+00018d94 str      lr, [ip]
+00018d98 mov      r1, sp
+00018d9c add      r1, r1, #0xc
+00018da0 ldrex    r0, [r1]
+00018da4 strex    r2, r3, [r1]
+00018da8 cmp      r2, #0
+
+eg1630_026000.bi.payload arm file offset 1911c
+0001910c andne    r5, r3, r4, asr #4
+00019110 andne    lr, r4, ip, lsr #23
+00019114 push     {sb, sl, fp}
+00019118 add      fp, sp, #0xc
+0001911c mrc      p15, #0, sb, c0, c0, #5
+00019120 and      sb, sb, #3
+00019124 ldr      ip, [pc, #-0x520]
+00019128 add      ip, ip, sb, lsl #2
+0001912c ldr      sl, [ip]
+00019130 stmdb    sp!, {sl}
+00019134 lsl      lr, sl, #0x10
+00019138 str      lr, [ip]
+0001913c ldr      ip, [pc, #0x180]
+00019140 ldr      pc, [ip]
+00019144 ldr      lr, [fp, #4]
+00019148 cmp      lr, #0
+
+eg1630_026000.bi.payload arm file offset 191d0
+000191c0 ldr      pc, [ip]
+000191c4 sub      sp, fp, #0x10
+000191c8 pop      {r1, sb, sl}
+000191cc msr      cpsr_c, #0x93
+000191d0 mrc      p15, #0, fp, c0, c0, #5
+000191d4 and      fp, fp, #3
+000191d8 ldr      ip, [pc, #-0x5d4]
+000191dc add      ip, ip, fp, lsl #2
+000191e0 str      r1, [ip]
+000191e4 ands     r1, r1, #3
+000191e8 beq      #0x19240
+000191ec ldr      ip, [pc, #-0x434]
+000191f0 add      ip, ip, fp, lsl #2
+000191f4 ldr      ip, [ip]
+000191f8 cmp      ip, #0
+000191fc bne      #0x19240
+
+eg1630_026000.bi.payload arm file offset 19568
+00019558 orr      ip, ip, #0x13
+0001955c msr      cpsr_c, ip
+00019560 push     {sl, fp}
+00019564 add      fp, sp, #8
+00019568 mrc      p15, #0, sl, c0, c0, #5
+0001956c and      sl, sl, #3
+00019570 ldr      ip, [pc, #-0x96c]
+00019574 add      ip, ip, sl, lsl #2
+00019578 ldr      lr, [pc, #-0x2b8]
+0001957c ldr      ip, [ip]
+00019580 ldr      lr, [lr]
+00019584 and      ip, ip, #3
+00019588 cmp      ip, lr
+0001958c bhi      #0x195cc
+00019590 ldr      lr, [fp, #4]
+00019594 asr      sl, lr, #0x10
+
+eg1630_026000.bi.payload arm file offset 195e4
+
+eg1630_026000.bi.payload arm file offset 1967c
+0001966c msr      spsr_fsxc, ip
+00019670 ldm      sp!, {ip, pc} ^
+00019674 push     {r4, lr}
+00019678 bl       #0x1b120
+0001967c mrc      p15, #0, r1, c0, c0, #5
+00019680 ldr      r2, [pc, #0x24]
+00019684 and      r1, r1, #3
+00019688 ldr      r1, [r2, r1, lsl #2]
+0001968c ubfx     r4, r1, #0x10, #2
+00019690 bl       #0x1b130
+00019694 ldr      r0, [pc, #0x14]
+00019698 ldr      r0, [r0]
+0001969c cmp      r4, r0
+000196a0 ldrgt    r0, [pc, #0xc]
+000196a4 movle    r0, #0
+000196a8 pop      {r4, pc}
+
+eg1630_026000.bi.payload arm file offset 1aa90
+0001aa80 andne    r2, r5, r8, lsr #31
+0001aa84 andne    r2, r5, ip, lsr #31
+0001aa88 andne    sl, r3, r0, lsl sb
+0001aa8c push     {r4, lr}
+0001aa90 mrc      p15, #0, r0, c0, c0, #5
+0001aa94 tst      r0, #3
+0001aa98 beq      #0x1aad4
+0001aa9c movw     r0, #0x101
+0001aaa0 bl       #0x18804
+0001aaa4 bl       #0x189bc
+0001aaa8 cmp      r0, #0
+0001aaac blt      #0x1aac4
+0001aab0 movw     r0, #0x102
+0001aab4 bl       #0x18804
+0001aab8 bl       #0x31f30
+0001aabc cmp      r0, #0
+
+eg1630_026000.bi.payload arm file offset 1b2f4
+0001b2e4 bl       #0x1b120
+0001b2e8 mov      sl, r0
+0001b2ec ldr      r0, [pc, #0x71c]
+0001b2f0 bl       #0x16780
+0001b2f4 mrc      p15, #0, r0, c0, c0, #5
+0001b2f8 and      r0, r0, #3
+0001b2fc ldr      r0, [r7, r0, lsl #2]
+0001b300 cmp      r0, #0
+0001b304 beq      #0x1b32c
+0001b308 ldrb     r0, [r0, #0x2b]
+0001b30c cmp      r0, #8
+0001b310 cmpne    r0, #0
+0001b314 bne      #0x1b32c
+0001b318 mrc      p15, #0, r0, c0, c0, #5
+0001b31c and      r0, r0, #3
+0001b320 ldr      r0, [sb, r0, lsl #2]
+
+eg1630_026000.bi.payload arm file offset 1b318
+0001b308 ldrb     r0, [r0, #0x2b]
+0001b30c cmp      r0, #8
+0001b310 cmpne    r0, #0
+0001b314 bne      #0x1b32c
+0001b318 mrc      p15, #0, r0, c0, c0, #5
+0001b31c and      r0, r0, #3
+0001b320 ldr      r0, [sb, r0, lsl #2]
+0001b324 cmp      r0, #0
+0001b328 blle     #0x14208
+0001b32c mrc      p15, #0, r0, c0, c0, #5
+0001b330 and      r4, r0, #3
+0001b334 ldr      r1, [r7, r4, lsl #2]
+0001b338 ldrb     r0, [r1, #0x2c]
+0001b33c ubfx     r5, r0, #2, #1
+0001b340 cmp      r5, #0
+0001b344 bne      #0x1b394
+
+eg1630_026000.bi.payload arm file offset 1b32c
+0001b31c and      r0, r0, #3
+0001b320 ldr      r0, [sb, r0, lsl #2]
+0001b324 cmp      r0, #0
+0001b328 blle     #0x14208
+0001b32c mrc      p15, #0, r0, c0, c0, #5
+0001b330 and      r4, r0, #3
+0001b334 ldr      r1, [r7, r4, lsl #2]
+0001b338 ldrb     r0, [r1, #0x2c]
+0001b33c ubfx     r5, r0, #2, #1
+0001b340 cmp      r5, #0
+0001b344 bne      #0x1b394
+0001b348 ldr      r0, [r6]
+0001b34c cmp      r0, #0
+0001b350 beq      #0x1b404
+0001b354 ldr      r0, [pc, #0x6b8]
+0001b358 bl       #0x1b148
+
+eg1630_026000.bi.payload arm file offset 1b3a0
+0001b390 bl       #0x18424
+0001b394 bl       #0x147bc
+0001b398 dmb      sy
+0001b39c mov      r1, #0
+0001b3a0 mrc      p15, #0, r0, c0, c0, #5
+0001b3a4 and      ip, r0, #3
+0001b3a8 mov      r0, r1
+0001b3ac mov      r4, #1
+0001b3b0 cmp      r0, ip
+0001b3b4 ldrne    r2, [r7, r0, lsl #2]
+0001b3b8 cmpne    r2, #0
+0001b3bc ldrne    r3, [fp, r0, lsl #2]
+0001b3c0 cmpne    r2, r3
+0001b3c4 beq      #0x1b3d0
+0001b3c8 add      r2, r0, #0x10
+0001b3cc orr      r1, r1, r4, lsl r2
+
+eg1630_026000.bi.payload arm file offset 1b3f0
+0001b3e0 beq      #0x1b3f0
+0001b3e4 ldr      r0, [pc, #0x62c]
+0001b3e8 ldr      r0, [r0]
+0001b3ec str      r1, [r0, #0xf00]
+0001b3f0 mrc      p15, #0, r0, c0, c0, #5
+0001b3f4 tst      sl, #0xc0
+0001b3f8 and      r0, r0, #3
+0001b3fc bne      #0x1b464
+0001b400 b        #0x1b42c
+0001b404 str      r6, [r6]
+0001b408 mov      r5, #1
+0001b40c str      r6, [r6, #4]
+0001b410 ldr      r0, [r7, r4, lsl #2]
+0001b414 ldr      r1, [r0, #0x2c]
+0001b418 bfi      r1, r5, #2, #1
+0001b41c str      r1, [r0, #0x2c]
+
+eg1630_026000.bi.payload arm file offset 1b43c
+0001b42c ldr      r1, [r7, r0, lsl #2]
+0001b430 ldr      r2, [fp, r0, lsl #2]
+0001b434 cmp      r1, r2
+0001b438 beq      #0x1b464
+0001b43c mrc      p15, #0, r1, c0, c0, #5
+0001b440 and      r1, r1, #3
+0001b444 ldr      r1, [sb, r1, lsl #2]
+0001b448 cmp      r1, #0
+0001b44c bgt      #0x1b464
+0001b450 ldr      r1, [pc, #0x5c4]
+0001b454 ldr      r0, [r1, r0, lsl #2]
+0001b458 cmp      r0, #0
+0001b45c svceq    #8
+0001b460 beq      #0x1b46c
+0001b464 ldr      r0, [pc, #0x5a4]
+0001b468 bl       #0x16808
+
+eg1630_026000.bi.payload arm file offset 1b498
+0001b488 bl       #0x1b120
+0001b48c mov      r8, r0
+0001b490 ldr      r0, [pc, #0x578]
+0001b494 bl       #0x16780
+0001b498 mrc      p15, #0, r0, c0, c0, #5
+0001b49c ldr      r5, [pc, #0x560]
+0001b4a0 and      r0, r0, #3
+0001b4a4 ldr      r7, [pc, #0x560]
+0001b4a8 ldr      r0, [r5, r0, lsl #2]
+0001b4ac cmp      r0, #0
+0001b4b0 beq      #0x1b4d8
+0001b4b4 ldrb     r0, [r0, #0x2b]
+0001b4b8 cmp      r0, #8
+0001b4bc cmpne    r0, #0
+0001b4c0 bne      #0x1b4d8
+0001b4c4 mrc      p15, #0, r0, c0, c0, #5
+
+eg1630_026000.bi.payload arm file offset 1b4c4
+0001b4b4 ldrb     r0, [r0, #0x2b]
+0001b4b8 cmp      r0, #8
+0001b4bc cmpne    r0, #0
+0001b4c0 bne      #0x1b4d8
+0001b4c4 mrc      p15, #0, r0, c0, c0, #5
+0001b4c8 and      r0, r0, #3
+0001b4cc ldr      r0, [r7, r0, lsl #2]
+0001b4d0 cmp      r0, #0
+0001b4d4 blle     #0x14208
+0001b4d8 mrc      p15, #0, r0, c0, c0, #5
+0001b4dc and      r0, r0, #3
+0001b4e0 ldr      sl, [pc, #0x518]
+0001b4e4 ldr      r0, [r5, r0, lsl #2]
+0001b4e8 ldr      r1, [r0, #0x2c]
+0001b4ec bic      r1, r1, #4
+0001b4f0 str      r1, [r0, #0x2c]
+
+eg1630_026000.bi.payload arm file offset 1b4d8
+0001b4c8 and      r0, r0, #3
+0001b4cc ldr      r0, [r7, r0, lsl #2]
+0001b4d0 cmp      r0, #0
+0001b4d4 blle     #0x14208
+0001b4d8 mrc      p15, #0, r0, c0, c0, #5
+0001b4dc and      r0, r0, #3
+0001b4e0 ldr      sl, [pc, #0x518]
+0001b4e4 ldr      r0, [r5, r0, lsl #2]
+0001b4e8 ldr      r1, [r0, #0x2c]
+0001b4ec bic      r1, r1, #4
+0001b4f0 str      r1, [r0, #0x2c]
+0001b4f4 mov      r0, #0
+0001b4f8 str      r0, [sl]
+0001b4fc ldr      r4, [sb]
+0001b500 cmp      r4, sb
+0001b504 moveq    r4, r0
+
+eg1630_026000.bi.payload arm file offset 1b60c
+0001b5fc bl       #0x146b4
+0001b600 bl       #0x147bc
+0001b604 dmb      sy
+0001b608 mov      r0, #0
+0001b60c mrc      p15, #0, r1, c0, c0, #5
+0001b610 ldr      r3, [pc, #0x3f0]
+0001b614 and      ip, r1, #3
+0001b618 mov      r1, r0
+0001b61c cmp      r1, ip
+0001b620 ldrne    r2, [r5, r1, lsl #2]
+0001b624 cmpne    r2, #0
+0001b628 ldrne    r4, [r3, r1, lsl #2]
+0001b62c cmpne    r2, r4
+0001b630 beq      #0x1b63c
+0001b634 add      r2, r1, #0x10
+0001b638 orr      r0, r0, r6, lsl r2
+
+eg1630_026000.bi.payload arm file offset 1b65c
+0001b64c beq      #0x1b65c
+0001b650 ldr      r1, [pc, #0x3c0]
+0001b654 ldr      r1, [r1]
+0001b658 str      r0, [r1, #0xf00]
+0001b65c mrc      p15, #0, r0, c0, c0, #5
+0001b660 tst      r8, #0xc0
+0001b664 and      r0, r0, #3
+0001b668 bne      #0x1b6a4
+0001b66c ldr      r1, [r5, r0, lsl #2]
+0001b670 ldr      r2, [r3, r0, lsl #2]
+0001b674 cmp      r1, r2
+0001b678 beq      #0x1b6a4
+0001b67c mrc      p15, #0, r1, c0, c0, #5
+0001b680 and      r1, r1, #3
+0001b684 ldr      r1, [r7, r1, lsl #2]
+0001b688 cmp      r1, #0
+
+eg1630_026000.bi.payload arm file offset 1b67c
+0001b66c ldr      r1, [r5, r0, lsl #2]
+0001b670 ldr      r2, [r3, r0, lsl #2]
+0001b674 cmp      r1, r2
+0001b678 beq      #0x1b6a4
+0001b67c mrc      p15, #0, r1, c0, c0, #5
+0001b680 and      r1, r1, #3
+0001b684 ldr      r1, [r7, r1, lsl #2]
+0001b688 cmp      r1, #0
+0001b68c bgt      #0x1b6a4
+0001b690 ldr      r1, [pc, #0x384]
+0001b694 ldr      r0, [r1, r0, lsl #2]
+0001b698 cmp      r0, #0
+0001b69c svceq    #8
+0001b6a0 beq      #0x1b6ac
+0001b6a4 ldr      r0, [pc, #0x364]
+0001b6a8 bl       #0x16808
+
+eg1630_026000.bi.payload arm file offset 1b6e0
+0001b6d0 bl       #0x1b120
+0001b6d4 mov      sb, r0
+0001b6d8 ldr      r0, [pc, #0x330]
+0001b6dc bl       #0x16780
+0001b6e0 mrc      p15, #0, r0, c0, c0, #5
+0001b6e4 and      r0, r0, #3
+0001b6e8 ldr      r0, [r7, r0, lsl #2]
+0001b6ec cmp      r0, #0
+0001b6f0 beq      #0x1b718
+0001b6f4 ldrb     r0, [r0, #0x2b]
+0001b6f8 cmp      r0, #8
+0001b6fc cmpne    r0, #0
+0001b700 bne      #0x1b718
+0001b704 mrc      p15, #0, r0, c0, c0, #5
+0001b708 and      r0, r0, #3
+0001b70c ldr      r0, [r8, r0, lsl #2]
+
+eg1630_026000.bi.payload arm file offset 1b704
+0001b6f4 ldrb     r0, [r0, #0x2b]
+0001b6f8 cmp      r0, #8
+0001b6fc cmpne    r0, #0
+0001b700 bne      #0x1b718
+0001b704 mrc      p15, #0, r0, c0, c0, #5
+0001b708 and      r0, r0, #3
+0001b70c ldr      r0, [r8, r0, lsl #2]
+0001b710 cmp      r0, #0
+0001b714 blle     #0x14208
+0001b718 mrc      p15, #0, r0, c0, c0, #5
+0001b71c and      r5, r0, #3
+0001b720 ldr      r1, [r7, r5, lsl #2]
+0001b724 ldr      r0, [r1, #0x8c]
+0001b728 cmp      r0, r4
+0001b72c moveq    r6, #1
+0001b730 movne    r6, #0
+
+eg1630_026000.bi.payload arm file offset 1b718
+0001b708 and      r0, r0, #3
+0001b70c ldr      r0, [r8, r0, lsl #2]
+0001b710 cmp      r0, #0
+0001b714 blle     #0x14208
+0001b718 mrc      p15, #0, r0, c0, c0, #5
+0001b71c and      r5, r0, #3
+0001b720 ldr      r1, [r7, r5, lsl #2]
+0001b724 ldr      r0, [r1, #0x8c]
+0001b728 cmp      r0, r4
+0001b72c moveq    r6, #1
+0001b730 movne    r6, #0
+0001b734 cmp      r6, #0
+0001b738 bne      #0x1b788
+0001b73c ldr      r0, [r4]
+0001b740 cmp      r0, #0
+0001b744 beq      #0x1b7f4
+
+eg1630_026000.bi.payload arm file offset 1b794
+0001b784 bl       #0x18424
+0001b788 bl       #0x147bc
+0001b78c dmb      sy
+0001b790 mov      r1, #0
+0001b794 mrc      p15, #0, r0, c0, c0, #5
+0001b798 and      ip, r0, #3
+0001b79c mov      r0, r1
+0001b7a0 cmp      r0, ip
+0001b7a4 ldrne    r2, [r7, r0, lsl #2]
+0001b7a8 cmpne    r2, #0
+0001b7ac ldrne    r3, [sl, r0, lsl #2]
+0001b7b0 cmpne    r2, r3
+0001b7b4 beq      #0x1b7c0
+0001b7b8 add      r2, r0, #0x10
+0001b7bc orr      r1, r1, fp, lsl r2
+0001b7c0 add      r0, r0, #1
+
+eg1630_026000.bi.payload arm file offset 1b7e0
+0001b7d0 beq      #0x1b7e0
+0001b7d4 ldr      r0, [pc, #0x23c]
+0001b7d8 ldr      r0, [r0]
+0001b7dc str      r1, [r0, #0xf00]
+0001b7e0 mrc      p15, #0, r0, c0, c0, #5
+0001b7e4 tst      sb, #0xc0
+0001b7e8 and      r0, r0, #3
+0001b7ec bne      #0x1b850
+0001b7f0 b        #0x1b818
+0001b7f4 str      r4, [r4]
+0001b7f8 mov      r6, #1
+0001b7fc str      r4, [r4, #4]
+0001b800 ldr      r0, [r7, r5, lsl #2]
+0001b804 ldr      r0, [r0, #0x8c]
+0001b808 str      r0, [r4, #8]
+0001b80c ldr      r0, [r7, r5, lsl #2]
+
+eg1630_026000.bi.payload arm file offset 1b828
+0001b818 ldr      r1, [r7, r0, lsl #2]
+0001b81c ldr      r2, [sl, r0, lsl #2]
+0001b820 cmp      r1, r2
+0001b824 beq      #0x1b850
+0001b828 mrc      p15, #0, r1, c0, c0, #5
+0001b82c and      r1, r1, #3
+0001b830 ldr      r1, [r8, r1, lsl #2]
+0001b834 cmp      r1, #0
+0001b838 bgt      #0x1b850
+0001b83c ldr      r1, [pc, #0x1d8]
+0001b840 ldr      r0, [r1, r0, lsl #2]
+0001b844 cmp      r0, #0
+0001b848 svceq    #8
+0001b84c beq      #0x1b858
+0001b850 ldr      r0, [pc, #0x1b8]
+0001b854 bl       #0x16808
+
+eg1630_026000.bi.payload arm file offset 1b880
+0001b870 bl       #0x1b120
+0001b874 mov      r6, r0
+0001b878 ldr      r0, [pc, #0x190]
+0001b87c bl       #0x16780
+0001b880 mrc      p15, #0, r0, c0, c0, #5
+0001b884 ldr      r4, [pc, #0x178]
+0001b888 and      r0, r0, #3
+0001b88c ldr      r5, [pc, #0x178]
+0001b890 ldr      r0, [r4, r0, lsl #2]
+0001b894 cmp      r0, #0
+0001b898 beq      #0x1b8c0
+0001b89c ldrb     r0, [r0, #0x2b]
+0001b8a0 cmp      r0, #8
+0001b8a4 cmpne    r0, #0
+0001b8a8 bne      #0x1b8c0
+0001b8ac mrc      p15, #0, r0, c0, c0, #5
+
+eg1630_026000.bi.payload arm file offset 1b8ac
+0001b89c ldrb     r0, [r0, #0x2b]
+0001b8a0 cmp      r0, #8
+0001b8a4 cmpne    r0, #0
+0001b8a8 bne      #0x1b8c0
+0001b8ac mrc      p15, #0, r0, c0, c0, #5
+0001b8b0 and      r0, r0, #3
+0001b8b4 ldr      r0, [r5, r0, lsl #2]
+0001b8b8 cmp      r0, #0
+0001b8bc blle     #0x14208
+0001b8c0 mrc      p15, #0, r0, c0, c0, #5
+0001b8c4 and      r0, r0, #3
+0001b8c8 ldr      r0, [r4, r0, lsl #2]
+0001b8cc ldr      r2, [r0, #0x8c]
+0001b8d0 ldr      r1, [r2, #8]
+0001b8d4 str      r1, [r0, #0x8c]
+0001b8d8 mov      r0, #0
+
+eg1630_026000.bi.payload arm file offset 1b8c0
+0001b8b0 and      r0, r0, #3
+0001b8b4 ldr      r0, [r5, r0, lsl #2]
+0001b8b8 cmp      r0, #0
+0001b8bc blle     #0x14208
+0001b8c0 mrc      p15, #0, r0, c0, c0, #5
+0001b8c4 and      r0, r0, #3
+0001b8c8 ldr      r0, [r4, r0, lsl #2]
+0001b8cc ldr      r2, [r0, #0x8c]
+0001b8d0 ldr      r1, [r2, #8]
+0001b8d4 str      r1, [r0, #0x8c]
+0001b8d8 mov      r0, #0
+0001b8dc ldr      r1, [r2]
+0001b8e0 cmp      r1, r2
+0001b8e4 moveq    r1, r0
+0001b8e8 beq      #0x1b8fc
+0001b8ec ldr      ip, [r1]
+
+eg1630_026000.bi.payload arm file offset 1b94c
+0001b93c bl       #0x146b4
+0001b940 bl       #0x147bc
+0001b944 dmb      sy
+0001b948 mov      r2, #0
+0001b94c mrc      p15, #0, r0, c0, c0, #5
+0001b950 ldr      ip, [pc, #0xb0]
+0001b954 and      r0, r0, #3
+0001b958 mov      r1, r2
+0001b95c mov      r7, #1
+0001b960 cmp      r1, r0
+0001b964 ldrne    r3, [r4, r1, lsl #2]
+0001b968 cmpne    r3, #0
+0001b96c ldrne    r8, [ip, r1, lsl #2]
+0001b970 cmpne    r3, r8
+0001b974 beq      #0x1b980
+0001b978 add      r3, r1, #0x10
+
+eg1630_026000.bi.payload arm file offset 1b9a0
+0001b990 beq      #0x1b9a0
+0001b994 ldr      r0, [pc, #0x7c]
+0001b998 ldr      r0, [r0]
+0001b99c str      r2, [r0, #0xf00]
+0001b9a0 mrc      p15, #0, r0, c0, c0, #5
+0001b9a4 tst      r6, #0xc0
+0001b9a8 and      r0, r0, #3
+0001b9ac bne      #0x1b9e8
+0001b9b0 ldr      r1, [r4, r0, lsl #2]
+0001b9b4 ldr      r2, [ip, r0, lsl #2]
+0001b9b8 cmp      r1, r2
+0001b9bc beq      #0x1b9e8
+0001b9c0 mrc      p15, #0, r1, c0, c0, #5
+0001b9c4 and      r1, r1, #3
+0001b9c8 ldr      r1, [r5, r1, lsl #2]
+0001b9cc cmp      r1, #0
+
+eg1630_026000.bi.payload arm file offset 1b9c0
+0001b9b0 ldr      r1, [r4, r0, lsl #2]
+0001b9b4 ldr      r2, [ip, r0, lsl #2]
+0001b9b8 cmp      r1, r2
+0001b9bc beq      #0x1b9e8
+0001b9c0 mrc      p15, #0, r1, c0, c0, #5
+0001b9c4 and      r1, r1, #3
+0001b9c8 ldr      r1, [r5, r1, lsl #2]
+0001b9cc cmp      r1, #0
+0001b9d0 bgt      #0x1b9e8
+0001b9d4 ldr      r1, [pc, #0x40]
+0001b9d8 ldr      r0, [r1, r0, lsl #2]
+0001b9dc cmp      r0, #0
+0001b9e0 svceq    #8
+0001b9e4 beq      #0x1b9f0
+0001b9e8 ldr      r0, [pc, #0x20]
+0001b9ec bl       #0x16808
+
+eg1630_026000.bi.payload arm file offset 1ba34
+0001ba24 bl       #0x1b120
+0001ba28 str      r0, [sp]
+0001ba2c ldr      r0, [pc, #-0x24]
+0001ba30 bl       #0x16780
+0001ba34 mrc      p15, #0, r0, c0, c0, #5
+0001ba38 ldr      r7, [pc, #-0x3c]
+0001ba3c and      r0, r0, #3
+0001ba40 ldr      r0, [r7, r0, lsl #2]
+0001ba44 cmp      r0, #0
+0001ba48 beq      #0x1ba74
+0001ba4c ldrb     r0, [r0, #0x2b]
+0001ba50 cmp      r0, #8
+0001ba54 cmpne    r0, #0
+0001ba58 bne      #0x1ba74
+0001ba5c mrc      p15, #0, r0, c0, c0, #5
+0001ba60 ldr      r1, [pc, #-0x5c]
+
+eg1630_026000.bi.payload arm file offset 1ba5c
+0001ba4c ldrb     r0, [r0, #0x2b]
+0001ba50 cmp      r0, #8
+0001ba54 cmpne    r0, #0
+0001ba58 bne      #0x1ba74
+0001ba5c mrc      p15, #0, r0, c0, c0, #5
+0001ba60 ldr      r1, [pc, #-0x5c]
+0001ba64 and      r0, r0, #3
+0001ba68 ldr      r0, [r1, r0, lsl #2]
+0001ba6c cmp      r0, #0
+0001ba70 blle     #0x14208
+0001ba74 mrc      p15, #0, r0, c0, c0, #5
+0001ba78 and      r6, r0, #3
+0001ba7c mov      fp, #1
+0001ba80 ldr      r0, [r7, r6, lsl #2]
+0001ba84 ldr      r0, [r0, #0x8c]
+0001ba88 cmp      r0, #0
+
+eg1630_026000.bi.payload arm file offset 1ba74
+0001ba64 and      r0, r0, #3
+0001ba68 ldr      r0, [r1, r0, lsl #2]
+0001ba6c cmp      r0, #0
+0001ba70 blle     #0x14208
+0001ba74 mrc      p15, #0, r0, c0, c0, #5
+0001ba78 and      r6, r0, #3
+0001ba7c mov      fp, #1
+0001ba80 ldr      r0, [r7, r6, lsl #2]
+0001ba84 ldr      r0, [r0, #0x8c]
+0001ba88 cmp      r0, #0
+0001ba8c beq      #0x1bbb4
+0001ba90 ldr      r1, [pc, #-0x84]
+0001ba94 movw     r2, #0x7fc
+0001ba98 mov      sl, #0
+0001ba9c add      r8, r1, r2
+0001baa0 movw     r2, #0x81c
+
+eg1630_026000.bi.payload arm file offset 1bbd8
+0001bbc8 bl       #0x146b4
+0001bbcc bl       #0x147bc
+0001bbd0 dmb      sy
+0001bbd4 mov      r1, #0
+0001bbd8 mrc      p15, #0, r0, c0, c0, #5
+0001bbdc ldr      r3, [pc, #-0x1dc]
+0001bbe0 and      ip, r0, #3
+0001bbe4 mov      r0, r1
+0001bbe8 cmp      r0, ip
+0001bbec ldrne    r2, [r7, r0, lsl #2]
+0001bbf0 cmpne    r2, #0
+0001bbf4 ldrne    r4, [r3, r0, lsl #2]
+0001bbf8 cmpne    r2, r4
+0001bbfc beq      #0x1bc08
+0001bc00 add      r2, r0, #0x10
+0001bc04 orr      r1, r1, fp, lsl r2
+
+eg1630_026000.bi.payload arm file offset 1bc28
+0001bc18 beq      #0x1bc28
+0001bc1c ldr      r0, [pc, #-0x20c]
+0001bc20 ldr      r0, [r0]
+0001bc24 str      r1, [r0, #0xf00]
+0001bc28 mrc      p15, #0, r0, c0, c0, #5
+0001bc2c ldr      r1, [sp]
+0001bc30 and      r0, r0, #3
+0001bc34 tst      r1, #0xc0
+0001bc38 bne      #0x1bc78
+0001bc3c ldr      r1, [r7, r0, lsl #2]
+0001bc40 ldr      r2, [r3, r0, lsl #2]
+0001bc44 cmp      r1, r2
+0001bc48 beq      #0x1bc78
+0001bc4c mrc      p15, #0, r1, c0, c0, #5
+0001bc50 ldr      r2, [pc, #-0x24c]
+0001bc54 and      r1, r1, #3
+
+eg1630_026000.bi.payload arm file offset 1bc4c
+0001bc3c ldr      r1, [r7, r0, lsl #2]
+0001bc40 ldr      r2, [r3, r0, lsl #2]
+0001bc44 cmp      r1, r2
+0001bc48 beq      #0x1bc78
+0001bc4c mrc      p15, #0, r1, c0, c0, #5
+0001bc50 ldr      r2, [pc, #-0x24c]
+0001bc54 and      r1, r1, #3
+0001bc58 ldr      r1, [r2, r1, lsl #2]
+0001bc5c cmp      r1, #0
+0001bc60 bgt      #0x1bc78
+0001bc64 ldr      r1, [pc, #-0x250]
+0001bc68 ldr      r0, [r1, r0, lsl #2]
+0001bc6c cmp      r0, #0
+0001bc70 svceq    #8
+0001bc74 beq      #0x1bc80
+0001bc78 ldr      r0, [pc, #-0x270]
+
+eg1630_026000.bi.payload arm file offset 1bf3c
+0001bf2c bl       #0x1b120
+0001bf30 str      r0, [sp, #8]
+0001bf34 ldr      r0, [pc, #0x760]
+0001bf38 bl       #0x16780
+0001bf3c mrc      p15, #0, r0, c0, c0, #5
+0001bf40 ldr      r1, [pc, #0x758]
+0001bf44 and      r0, r0, #3
+0001bf48 ldr      r0, [r1, r0, lsl #2]
+0001bf4c cmp      r0, #0
+0001bf50 beq      #0x1bfac
+0001bf54 ldrb     r0, [r0, #0x2b]
+0001bf58 cmp      r0, #8
+0001bf5c cmpne    r0, #0
+0001bf60 beq      #0x1bf94
+0001bf64 b        #0x1bfac
+0001bf68 ldr      r0, [r5, #0x10]
+
+eg1630_026000.bi.payload arm file offset 1bf94
+0001bf84 bl       #0x1a3f8
+0001bf88 add      sp, sp, #0x14
+0001bf8c mov      r0, r4
+0001bf90 pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+0001bf94 mrc      p15, #0, r0, c0, c0, #5
+0001bf98 ldr      r1, [pc, #0x704]
+0001bf9c and      r0, r0, #3
+0001bfa0 ldr      r0, [r1, r0, lsl #2]
+0001bfa4 cmp      r0, #0
+0001bfa8 blle     #0x14214
+0001bfac ldr      r0, [r5, #4]
+0001bfb0 tst      r0, #0x10000
+0001bfb4 moveq    r7, #0
+0001bfb8 beq      #0x1bfd0
+0001bfbc ldr      r0, [r5, #0x28]
+0001bfc0 bl       #0x3034c
+
+eg1630_026000.bi.payload arm file offset 1c2b0
+0001c2a0 cmp      r0, #0
+0001c2a4 bne      #0x1c2d8
+0001c2a8 bl       #0x1b120
+0001c2ac mov      r1, r0
+0001c2b0 mrc      p15, #0, r0, c0, c0, #5
+0001c2b4 and      r0, r0, #3
+0001c2b8 ldr      r0, [r6, r0, lsl #2]
+0001c2bc ldr      r7, [r0, #8]
+0001c2c0 mov      r0, r1
+0001c2c4 bl       #0x1b130
+0001c2c8 cmp      r7, r5
+0001c2cc bne      #0x1c2d8
+0001c2d0 mov      r0, r8
+0001c2d4 pop      {r4, r5, r6, r7, r8, pc}
+0001c2d8 ldr      r1, [pc, #0x3cc]
+0001c2dc add      r0, r4, r4, lsl #3
+
+eg1630_026000.bi.payload arm file offset 1c300
+0001c2f0 bl       #0x1b120
+0001c2f4 mov      r7, r0
+0001c2f8 ldr      r0, [pc, #0x39c]
+0001c2fc bl       #0x16780
+0001c300 mrc      p15, #0, r0, c0, c0, #5
+0001c304 and      r0, r0, #3
+0001c308 ldr      r0, [r6, r0, lsl #2]
+0001c30c cmp      r0, #0
+0001c310 beq      #0x1c33c
+0001c314 ldrb     r0, [r0, #0x2b]
+0001c318 cmp      r0, #8
+0001c31c cmpne    r0, #0
+0001c320 bne      #0x1c33c
+0001c324 mrc      p15, #0, r0, c0, c0, #5
+0001c328 ldr      r1, [pc, #0x374]
+0001c32c and      r0, r0, #3
+
+eg1630_026000.bi.payload arm file offset 1c324
+0001c314 ldrb     r0, [r0, #0x2b]
+0001c318 cmp      r0, #8
+0001c31c cmpne    r0, #0
+0001c320 bne      #0x1c33c
+0001c324 mrc      p15, #0, r0, c0, c0, #5
+0001c328 ldr      r1, [pc, #0x374]
+0001c32c and      r0, r0, #3
+0001c330 ldr      r0, [r1, r0, lsl #2]
+0001c334 cmp      r0, #0
+0001c338 blle     #0x14214
+0001c33c ldrb     r6, [r4, #0x2b]
+0001c340 cmp      r6, #0
+0001c344 ldreq    r5, [pc, #0x374]
+0001c348 beq      #0x1c3f4
+0001c34c ldr      r1, [r4, #8]
+0001c350 mov      r0, r5
+
+eg1630_026000.bi.payload arm file offset 1c484
+0001c474 cmp      r0, #0
+0001c478 bne      #0x1c4ac
+0001c47c bl       #0x1b120
+0001c480 mov      r1, r0
+0001c484 mrc      p15, #0, r0, c0, c0, #5
+0001c488 and      r0, r0, #3
+0001c48c ldr      r0, [r7, r0, lsl #2]
+0001c490 ldr      r6, [r0, #8]
+0001c494 mov      r0, r1
+0001c498 bl       #0x1b130
+0001c49c cmp      r6, r5
+0001c4a0 bne      #0x1c4ac
+0001c4a4 mov      r0, sl
+0001c4a8 pop      {r4, r5, r6, r7, r8, sb, sl, fp, ip, pc}
+0001c4ac ldr      r1, [pc, #0x1f8]
+0001c4b0 add      r0, r4, r4, lsl #3
+
+eg1630_026000.bi.payload arm file offset 1c4d4
+0001c4c4 bl       #0x1b120
+0001c4c8 mov      sb, r0
+0001c4cc ldr      r0, [pc, #0x1c8]
+0001c4d0 bl       #0x16780
+0001c4d4 mrc      p15, #0, r0, c0, c0, #5
+0001c4d8 and      r0, r0, #3
+0001c4dc ldr      r8, [pc, #0x1c0]
+0001c4e0 ldr      r0, [r7, r0, lsl #2]
+0001c4e4 cmp      r0, #0
+0001c4e8 beq      #0x1c510
+0001c4ec ldrb     r0, [r0, #0x2b]
+0001c4f0 cmp      r0, #8
+0001c4f4 cmpne    r0, #0
+0001c4f8 bne      #0x1c510
+0001c4fc mrc      p15, #0, r0, c0, c0, #5
+0001c500 and      r0, r0, #3
+
+eg1630_026000.bi.payload arm file offset 1c4fc
+0001c4ec ldrb     r0, [r0, #0x2b]
+0001c4f0 cmp      r0, #8
+0001c4f4 cmpne    r0, #0
+0001c4f8 bne      #0x1c510
+0001c4fc mrc      p15, #0, r0, c0, c0, #5
+0001c500 and      r0, r0, #3
+0001c504 ldr      r0, [r8, r0, lsl #2]
+0001c508 cmp      r0, #0
+0001c50c blle     #0x14214
+0001c510 ldrb     r6, [r4, #0x2b]
+0001c514 cmp      r6, #0
+0001c518 ldreq    r5, [pc, #0x1a0]
+0001c51c beq      #0x1c5bc
+0001c520 ldr      r1, [r4, #8]
+0001c524 mov      r0, r5
+0001c528 ldr      r2, [r4, #0x10]
+
+eg1630_026000.bi.payload arm file offset 1c5c8
+0001c5b8 bl       #0x147d4
+0001c5bc bl       #0x147bc
+0001c5c0 dmb      sy
+0001c5c4 mov      r1, #0
+0001c5c8 mrc      p15, #0, r0, c0, c0, #5
+0001c5cc ldr      r3, [pc, #0xf0]
+0001c5d0 and      ip, r0, #3
+0001c5d4 mov      r0, r1
+0001c5d8 mov      r4, #1
+0001c5dc cmp      r0, ip
+0001c5e0 ldrne    r2, [r7, r0, lsl #2]
+0001c5e4 cmpne    r2, #0
+0001c5e8 ldrne    r6, [r3, r0, lsl #2]
+0001c5ec cmpne    r2, r6
+0001c5f0 beq      #0x1c5fc
+0001c5f4 add      r2, r0, #0x10
+
+eg1630_026000.bi.payload arm file offset 1c61c
+0001c60c beq      #0x1c61c
+0001c610 ldr      r0, [pc, #0xb0]
+0001c614 ldr      r0, [r0]
+0001c618 str      r1, [r0, #0xf00]
+0001c61c mrc      p15, #0, r0, c0, c0, #5
+0001c620 tst      sb, #0xc0
+0001c624 and      r0, r0, #3
+0001c628 bne      #0x1c664
+0001c62c ldr      r1, [r7, r0, lsl #2]
+0001c630 ldr      r2, [r3, r0, lsl #2]
+0001c634 cmp      r1, r2
+0001c638 beq      #0x1c664
+0001c63c mrc      p15, #0, r1, c0, c0, #5
+0001c640 and      r1, r1, #3
+0001c644 ldr      r1, [r8, r1, lsl #2]
+0001c648 cmp      r1, #0

@@ -1,0 +1,23 @@
+# EG wrappers calling Arm926 IPCU send 0x1030b402(channel, cmd, args, wait); channel 6 = Bluetooth CAM API
+call 102fb2d2 (func ~102fb2c2): ch=6 cmd=0 wait=1
+call 102fb2fa (func ~102fb2d8): ch=6 cmd=? wait=1
+call 102fb312 (func ~102fb300): ch=6 cmd=2 wait=1
+call 102fb3a0 (func ~102fb376): ch=6 cmd=3 wait=?
+call 102fb3d0 (func ~102fb3ae): ch=6 cmd=4 wait=1
+call 102fb3fa (func ~102fb3d6): ch=6 cmd=5 wait=0
+call 102fb450 (func ~102fb408): ch=? cmd=6 wait=0
+call 102fb4b0 (func ~102fb48c): ch=6 cmd=7 wait=0
+call 102fb508 (func ~102fb4be): ch=6 cmd=8 wait=0
+call 102fb52e (func ~102fb51a): ch=6 cmd=9 wait=1
+call 102fb546 (func ~102fb534): ch=6 cmd=0xa wait=1
+call 102fb588 (func ~102fb54c): ch=6 cmd=0xc wait=1
+call 102fb5ca (func ~102fb590): ch=6 cmd=0xb wait=1
+call 102fb5fc (func ~102fb5d2): ch=6 cmd=0xd wait=1
+call 102fb62c (func ~102fb602): ch=6 cmd=0xe wait=1
+call 102fb688 (func ~102fb632): ch=6 cmd=0xf wait=0
+call 102fb6b8 (func ~102fb698): ch=6 cmd=0x10 wait=1
+call 102fb6de (func ~102fb6be): ch=6 cmd=0x11 wait=1
+call 102fb704 (func ~102fb6e4): ch=6 cmd=0x12 wait=1
+call 102fb726 (func ~102fb70a): ch=6 cmd=0x13 wait=1
+call 102fb740 (func ~102fb72c): ch=6 cmd=0x14 wait=1
+call 102fb77a (func ~102fb746): ch=6 cmd=0x15 wait=?

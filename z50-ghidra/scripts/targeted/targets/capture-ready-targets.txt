@@ -1,0 +1,21 @@
+# Thumb entry points verified against stock Z50 C2.60 instructions.
+# 0x101e5010 is the PUSH, not the entry: preceding LDR is required.
+0x101e500f kept_data_notification
+0x101e50dd kept_data_register_callbacks
+0x101e4fe1 kept_data_secondary_notification
+0x10068a6d kept_data_register_primary
+0x100689df kept_data_reply_dispatch
+0x101fe95d capture_startup_wait
+0x10068997 kept_data_initial_dispatch
+0x100689c9 kept_data_start_registration
+0x1008e93b kept_data_wire_dispatch
+0x1008e9f9 kept_data_bind_callbacks
+0x10242571 kept_data_codec
+0x101e5199 kept_data_store_secondary
+0x100c4dcd data_service_copy_in
+0x1017f6e1 kept_data_failure_flag
+0x1017f6f5 kept_data_secondary_flag
+0x10173181 event_flag_wrapper
+0x1017306c memcpy_arm
+0x10036335 event_flag_thumb_to_arm
+0x10036338 event_flag_arm_entry

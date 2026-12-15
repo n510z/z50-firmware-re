@@ -1,0 +1,6 @@
+# OPEN-GATE step 25: pool service register/alloc internals.
+0x100e4c89 pool_register_100e4c88
+0x100e517d pool_alloc_inner_100e50d0
+0x100e4dcd pool_alloc_100e4dcc
+0x100e4ee3 pool_100e4ee2
+0x101907b3 pool_carve_101907b2

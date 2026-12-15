@@ -1,0 +1,11 @@
+# OPEN-GATE step 23: op-4 gate checks and class-config appliers.
+0x101ca3fd gate_check_ca3fc
+0x1007c3a1 gate_check_c3a0
+0x1007c3f7 gate_check_c3f6
+0x101cfcf5 gate_side_cfcf4
+0x10142343 gate_callback_10142342
+0x10142f5d class_config_caller_10142f5c
+0x1013b541 class_apply_caller_1013b540
+0x1014562d class_apply_caller_1014562c
+0x10145e45 class_apply_caller_10145e44
+0x10148dcf class_apply_caller_10148dce

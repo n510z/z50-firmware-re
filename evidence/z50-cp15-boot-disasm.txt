@@ -1,0 +1,84 @@
+-- CBAR file 0x324 va 0x10020324
+   1002030c mov r1, #0
+   10020310 str r1, [r0, #8]
+   10020314 ldr r1, [pc, #0x68]
+   10020318 str r1, [r0, #0x10]
+   1002031c ldr r1, [pc, #0x64]
+   10020320 str r1, [r0, #0x14]
+   10020324 mrc p15, #4, r1, c15, c0, #0
+   10020328 bfc r1, #0, #0xf
+   1002032c add r1, r1, #0x1000
+   10020330 str r1, [r0, #0x1c]
+   10020334 mrc p15, #4, r1, c15, c0, #0
+   10020338 bfc r1, #0, #0xf
+   1002033c add r1, r1, #0x2000
+   10020340 str r1, [r0, #0x18]
+   10020344 mov r1, #0x1d
+   10020348 str r1, [r0, #0x20]
+   1002034c movw r1, #0x100
+   10020350 str r1, [r0, #0x24]
+   10020354 ldr r1, [pc, #0x30]
+   10020358 str r1, [r0, #0x28]
+-- CBAR file 0x334 va 0x10020334
+   1002031c ldr r1, [pc, #0x64]
+   10020320 str r1, [r0, #0x14]
+   10020324 mrc p15, #4, r1, c15, c0, #0
+   10020328 bfc r1, #0, #0xf
+   1002032c add r1, r1, #0x1000
+   10020330 str r1, [r0, #0x1c]
+   10020334 mrc p15, #4, r1, c15, c0, #0
+   10020338 bfc r1, #0, #0xf
+   1002033c add r1, r1, #0x2000
+   10020340 str r1, [r0, #0x18]
+   10020344 mov r1, #0x1d
+   10020348 str r1, [r0, #0x20]
+   1002034c movw r1, #0x100
+   10020350 str r1, [r0, #0x24]
+   10020354 ldr r1, [pc, #0x30]
+   10020358 str r1, [r0, #0x28]
+   1002035c ldr r1, [pc, #0x2c]
+   10020360 str r1, [r0, #0x2c]
+   10020364 bx lr
+   10020368 andne r0, r3, r0
+-- CNTFRQ file 0x124 va 0x10020124
+   1002010c mrceq p15, #0, r0, c14, c2, #1
+   10020110 biceq r0, r0, #1
+   10020114 mcreq p15, #0, r0, c14, c2, #1
+   10020118 isb sy
+   1002011c bx lr
+   10020120 isb sy
+   10020124 mrc p15, #0, r0, c14, c0, #0
+   10020128 bx lr
+   1002012c ldr r0, [pc, #0x40]
+   10020130 ldr r0, [r0]
+   10020134 ldr r1, [r0]
+   10020138 bic r1, r1, #3
+   1002013c str r1, [r0]
+   10020140 mov r1, #0
+   10020144 str r1, [r0, #8]
+   10020148 str r1, [r0, #0xc]
+   1002014c ldr r1, [pc, #0x1c]
+   10020150 str r1, [r0, #0x10]
+   10020154 bx lr
+   10020158 ldr r0, [pc, #0x14]
+-- ACTLR file 0xbcdc va 0x1002bcdc
+   1002bcc4 mrc p15, #0, r0, c1, c0, #0
+   1002bcc8 bic r0, r0, #1
+   1002bccc bic r0, r0, #4
+   1002bcd0 bic r0, r0, #0x1000
+   1002bcd4 mcr p15, #0, r0, c1, c0, #0
+   1002bcd8 isb sy
+   1002bcdc mrc p15, #0, r0, c1, c0, #1
+   1002bce0 orr r0, r0, #0x40
+   1002bce4 bic r0, r0, #0x6000
+   1002bce8 mcr p15, #0, r0, c1, c0, #1
+   1002bcec isb sy
+   1002bcf0 ldr r0, [pc, #0x2c8]
+   1002bcf4 mcr p15, #0, r0, c2, c0, #0
+   1002bcf8 ldr r0, [pc, #0x2c4]
+   1002bcfc mcr p15, #0, r0, c3, c0, #0
+   1002bd00 mrc p15, #0, r0, c1, c0, #0
+   1002bd04 orr r0, r0, #1
+   1002bd08 bic r0, r0, #2
+   1002bd0c orr r0, r0, #4
+   1002bd10 orr r0, r0, #0x1000

@@ -1,0 +1,20 @@
+BTPAD S149
+arm926 reset=00000000
+pending=0000FFFF
+mode0=00000011
+start classic ...
+start=00000011
+arm926 reset=00000000
+install HIDH926 (ARM926 running) ...
+install 3
+status command, try 1 ...
+cmd 3 ret=2 NO ANSWER
+  hidh step=00000000
+  hidh commands=00000000
+  hidh state=00000000
+  table word=C1236FA1
+  pending=00001009
+hidh status=FFFC0000
+hidh commands=00000000
+stack log lines=00000000
+end: no answer before, Bluetooth left as it is (restart the camera)

@@ -1,0 +1,11 @@
+# Explicit instruction set: odd = Thumb, even = ARM.
+0x10274b35 storage_phase_0_candidate
+0x10274b45 storage_phase_1_candidate
+0x10274b61 storage_phase_2_candidate
+0x10274b6f storage_phase_3_candidate
+0x10283f49 storage_initialize_candidate
+0x102a8ce5 sd_gpio_initialize_candidate
+0x102a8e23 sd_power_candidate
+0x101bbfb5 resource_get
+0x10253029 filesystem_attach_candidate
+0x10274bb3 block_attach_candidate

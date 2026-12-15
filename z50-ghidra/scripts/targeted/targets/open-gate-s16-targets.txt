@@ -1,0 +1,8 @@
+# All entries are Thumb. S16-r1 selected EG, not stock.
+0x1007b1c7 capture_packet_entry
+0x100d2a41 isp_start
+0x100d26c9 isp_configuration
+0x10174ebd statistics_mode_selector
+0x11e13239 full_area_packet_wrapper
+0x11e13339 original_packet_trampoline
+0x11e13359 full_area_isp_hook

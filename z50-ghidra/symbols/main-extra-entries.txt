@@ -1,0 +1,324 @@
+# Thumb-входы главного CPU, пропущенные Гидрой (cam_missing_entries.py)
+# формат entries.tsv: addr	prologue	callers	module
+102e5736	push	2	cam-missing  # вызовы: 102e57d2 102e57fc
+102e5d64	push	1	cam-missing  # вызовы: 102e5df0
+102e6080	push	1	cam-missing  # вызовы: 102e613c
+102e619a	push	1	cam-missing  # вызовы: 102e6226
+102e6284	push	1	cam-missing  # вызовы: 102e6350
+102eab7c	push	8	cam-missing  # вызовы: 102eac3e 102eac48 102eac5a 102eac62 102eac6c 102eac74 102eac88 102eacc8
+102eb4e2	push	1	cam-missing  # вызовы: 102eb4f4
+102fa380	push	3	cam-missing  # вызовы: 102fa38c 102fa392 102fa398
+102fa3a0	push	3	cam-missing  # вызовы: 102fa3ac 102fa3b2 102fa3b8
+102fa3e0	push	3	cam-missing  # вызовы: 102fa3ec 102fa3f2 102fa3f8
+102fa462	push	3	cam-missing  # вызовы: 102fa46e 102fa474 102fa47a
+102fa52c	push	3	cam-missing  # вызовы: 102fa532 102fa536 102fa53c
+102fa544	push	3	cam-missing  # вызовы: 102fa550 102fa556 102fa55c
+102fa564	push	3	cam-missing  # вызовы: 102fa56a 102fa56e 102fa574
+102fa57c	push	3	cam-missing  # вызовы: 102fa588 102fa58e 102fa594
+102fa5bc	push	3	cam-missing  # вызовы: 102fa5c2 102fa5c6 102fa5cc
+102fa5d4	push	3	cam-missing  # вызовы: 102fa5da 102fa5de 102fa5e4
+102fa700	push	3	cam-missing  # вызовы: 102fa706 102fa70a 102fa710
+102fa7fa	push	3	cam-missing  # вызовы: 102fa800 102fa804 102fa80a
+102fa812	push	3	cam-missing  # вызовы: 102fa818 102fa81c 102fa822
+102fa82a	push	3	cam-missing  # вызовы: 102fa836 102fa83c 102fa842
+102fa84a	push	3	cam-missing  # вызовы: 102fa850 102fa854 102fa85a
+102fa862	push	3	cam-missing  # вызовы: 102fa86e 102fa874 102fa87a
+102fa882	push	3	cam-missing  # вызовы: 102fa888 102fa88c 102fa892
+102fa8bc	push	3	cam-missing  # вызовы: 102fa8c2 102fa8c6 102fa8cc
+102fa91c	push	3	cam-missing  # вызовы: 102fa928 102fa92e 102fa934
+102fa9d0	push	3	cam-missing  # вызовы: 102fa9d6 102fa9da 102fa9e0
+102fa9e8	push	3	cam-missing  # вызовы: 102fa9ee 102fa9f2 102fa9f8
+102faae8	push	3	cam-missing  # вызовы: 102faaf4 102faafa 102fab00
+102fade8	push	2	cam-missing  # вызовы: 102fadee 102fadf2
+102fae00	push	2	cam-missing  # вызовы: 102fae06 102fae0a
+102fae9c	push	2	cam-missing  # вызовы: 102faea8 102faeae
+102faf34	push	2	cam-missing  # вызовы: 102faf40 102faf46
+102faf54	push	2	cam-missing  # вызовы: 102faf5a 102faf5e
+102faf8e	push	2	cam-missing  # вызовы: 102faf94 102faf98
+# [2026-11-10] функции с вызовами ядра/клея nk_evf_* вне дерева (вход только через таблицы указателей): scratchpad callscan+orphan_starts, проверены дизассемблером
+10053712	ptr	1	  # thunk_100360e0_tk_ext_tsk
+10053766	ptr	1	  # nk_evf_clr,nk_evf_set,nk_evf_twait_or,thunk_100360e0_tk_ext_tsk
+10054cec	push	1	  # tk_chg_pri
+10054d0c	ptr	1	  # nk_evf_set,nk_evf_wait_and_clr,tk_chg_pri
+100560b4	ptr	1	  # nk_evf_set
+100573d2	push	1	  # nk_evf_clr,nk_evf_wait_or
+1005751e	ptr	1	  # nk_evf_wait_or
+1005752e	ptr	1	  # nk_evf_wait_or
+100578c0	ptr	1	  # nk_evf_set
+10057966	push	1	  # nk_evf_clr
+10057e80	ptr	1	  # nk_evf_set
+10058aea	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+10058b36	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+10058b7a	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+100599a4	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+10059a6c	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+10059ae6	ptr	1	  # nk_evf_twait_or
+10059b1a	ptr	1	  # nk_evf_clr
+10059b56	ptr	1	  # nk_evf_twait_or
+1005c5a8	ptr	1	  # nk_evf_set
+100648e8	ptr	1	  # nk_evf_set
+10066cd4	ptr	1	  # nk_evf_set
+10066f72	ptr	1	  # nk_evf_set
+10072a7c	ptr	1	  # nk_evf_set
+1007336a	ptr	1	  # nk_evf_set
+10074650	ptr	1	  # nk_evf_set
+1007476e	ptr	1	  # nk_evf_set
+100748b2	ptr	1	  # nk_evf_set
+10074c1c	ptr	1	  # nk_evf_set
+10074d64	ptr	1	  # nk_evf_set
+100753ce	ptr	1	  # nk_evf_set
+1008d9ac	ptr	1	  # nk_evf_set
+1008df28	ptr	1	  # nk_evf_clr,nk_evf_set,nk_evf_twait_or
+1008e1f8	push	1	  # nk_evf_clr,nk_evf_set
+1008e34c	ptr	1	  # nk_evf_set
+1008fd90	ptr	1	  # nk_evf_set
+1008fe9a	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+100904b4	ptr	1	  # nk_evf_set
+100a9406	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+100a9b18	ptr	1	  # nk_evf_set
+100a9bbc	ptr	1	  # nk_evf_set
+100aa5ca	ptr	1	  # nk_evf_set
+100aea2e	push	1	  # nk_evf_clr,nk_evf_twait_or
+100aecf4	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100aed2c	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100aed6c	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100aeda2	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100aedec	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b070a	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+100b0820	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+100b23e6	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b30ea	ptr	1	  # nk_evf_set
+100b4474	ptr	1	  # nk_evf_set
+100b5fde	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b76fc	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b77b6	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b781e	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b7894	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b7952	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b7a42	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b7f3a	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b82e8	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b846e	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b84ca	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100b9124	ptr	1	  # nk_evf_clr,nk_evf_twait_and
+100ba2a6	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+100ba2fc	ptr	1	  # nk_evf_clr
+100ba35a	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+100bf070	ptr	1	  # nk_evf_set
+100c3d40	ptr	1	  # nk_evf_twait_or
+100c82a6	push	1	  # nk_evf_clr
+100da21c	ptr	1	  # nk_evf_set
+100da52c	ptr	1	  # nk_evf_set
+100dbc26	ptr	1	  # nk_evf_set
+100ddbf4	ptr	1	  # nk_evf_set
+100ddd20	ptr	1	  # nk_evf_set
+100dddfc	ptr	1	  # nk_evf_set
+100ddf3e	ptr	1	  # nk_evf_set
+100ddfc0	ptr	1	  # nk_evf_set
+100de0ae	ptr	1	  # nk_evf_set
+100de130	ptr	1	  # nk_evf_set
+100de21e	ptr	1	  # nk_evf_set
+100de3e6	push	1	  # nk_evf_clr
+100de40c	ptr	1	  # nk_evf_set
+100de452	ptr	1	  # nk_evf_set
+100de554	ptr	1	  # nk_evf_set
+100e53ec	ptr	1	  # nk_evf_set
+100fa222	ptr	1	  # nk_evf_set
+100fa22a	ptr	1	  # nk_evf_set
+100fa232	ptr	1	  # nk_evf_set
+100fa23a	ptr	1	  # nk_evf_set
+10109820	ptr	1	  # nk_evf_set
+1010d046	push	1	  # nk_evf_set
+1011010e	push	1	  # nk_evf_set
+10117aa8	ptr	1	  # nk_evf_set
+10118902	ptr	1	  # nk_evf_set
+101190cc	ptr	1	  # nk_evf_set
+1011912e	ptr	1	  # nk_evf_set
+10132dc0	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+10132e18	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+10134036	ptr	1	  # nk_evf_clr
+10172e14	ptr	1	  # nk_evf_wait_or_clr
+10173ae8	ptr	1	  # nk_evf_set
+1017f684	ptr	1	  # nk_evf_set
+1018befc	ptr	1	  # nk_evf_wait_or_clr
+1018c1c0	ptr	1	  # nk_evf_set
+101aa932	push	1	  # nk_evf_create
+101aa94c	push	1	  # nk_evf_set
+101aa962	push	1	  # nk_evf_set
+101aaee2	push	1	  # tk_get_tid
+101aaf8a	push	1	  # tk_get_tid
+101aafc6	push	1	  # tk_get_tid
+101ab0b8	push	1	  # td_ref_dsname
+101ab3d0	push	1	  # td_inf_tsk
+101b00b0	ptr	1	  # nk_evf_twait_or
+101c3448	ptr	1	  # nk_evf_set
+101cf1a6	ptr	1	  # nk_evf_set
+101cf9bc	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+101d2dd4	ptr	1	  # nk_evf_set
+101d8106	push	1	  # nk_evf_set
+101da006	ptr	1	  # nk_evf_set
+101da0dc	ptr	1	  # nk_evf_set
+101da3c4	ptr	1	  # nk_evf_set
+101da3cc	ptr	1	  # nk_evf_set
+101da8a6	ptr	1	  # nk_evf_clr,nk_evf_set,nk_evf_wait_or
+101dc034	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+101e27d4	ptr	1	  # nk_evf_set
+101e52d4	ptr	1	  # nk_evf_set
+101e5514	ptr	1	  # nk_evf_set
+101e5550	ptr	1	  # nk_evf_set
+101e556a	ptr	1	  # nk_evf_set
+101e55aa	ptr	1	  # nk_evf_set
+101e55c4	ptr	1	  # nk_evf_set
+101e55ec	ptr	1	  # nk_evf_set
+101e560a	ptr	1	  # nk_evf_set
+101e5634	ptr	1	  # nk_evf_set
+101e5686	ptr	1	  # nk_evf_set
+101e56a4	ptr	1	  # nk_evf_set
+101e56ce	ptr	1	  # nk_evf_set
+101e56ec	ptr	1	  # nk_evf_set
+101e570c	ptr	1	  # nk_evf_set
+101e5740	ptr	1	  # nk_evf_set
+101ea796	ptr	1	  # nk_evf_set
+101ea926	ptr	1	  # nk_evf_set,nk_evf_wait_and
+101ea96e	ptr	1	  # nk_evf_set
+101ea984	ptr	1	  # nk_evf_set
+101ea99a	ptr	1	  # nk_evf_set,nk_evf_wait_and
+101eaa08	ptr	1	  # nk_evf_set
+101f5d90	ptr	1	  # nk_evf_set
+101f64a2	push	1	  # nk_evf_set
+101f88cc	push	1	  # thunk_100362e4_tk_rel_mpf,tk_get_mpf
+101f91d8	ptr	1	  # nk_evf_set
+101f94ca	push	1	  # nk_evf_clr,nk_evf_twait_or
+10201588	ptr	1	  # nk_evf_set
+102015e6	ptr	1	  # nk_evf_clr
+1020161e	ptr	1	  # nk_evf_set
+1021426a	push	1	  # nk_evf_clr,nk_evf_set,nk_evf_wait_or
+102145f8	ptr	1	  # nk_evf_set
+10214600	ptr	1	  # nk_evf_set
+10214608	ptr	1	  # nk_evf_set
+10214610	ptr	1	  # nk_evf_set
+1021499e	push	1	  # nk_evf_clr,nk_evf_twait_or
+102168d0	push	1	  # nk_evf_clr,nk_evf_wait_or
+10216904	push	1	  # nk_evf_clr,nk_evf_wait_or
+1021693a	push	1	  # nk_evf_clr,nk_evf_wait_or
+1021794e	ptr	1	  # nk_evf_set
+102197a0	push	1	  # td_hok_dsp,td_hok_svc,thunk_10035b58_td_hok_int
+10247128	ptr	1	  # nk_evf_set
+1024a984	push	1	  # nk_evf_clr,nk_evf_twait_or
+1024aa8e	push	1	  # nk_evf_clr,nk_evf_twait_or
+1024ab62	push	1	  # nk_evf_clr,nk_evf_twait_or
+1024ac36	push	1	  # nk_evf_clr,nk_evf_twait_or
+1024acc0	push	1	  # nk_evf_clr,nk_evf_twait_or
+1024c540	ptr	1	  # nk_evf_set
+102517a2	ptr	1	  # nk_evf_set
+102599ee	ptr	1	  # nk_evf_set
+1026dd80	ptr	1	  # nk_evf_set
+10278126	ptr	1	  # nk_evf_set
+10291f2a	ptr	1	  # nk_evf_set
+10292ca0	push	1	  # nk_evf_clr
+102933b2	push	1	  # nk_evf_set
+102950d4	ptr	1	  # nk_evf_set
+102a9078	ptr	1	  # nk_evf_set
+102aa5fa	push	1	  # nk_evf_set
+102b0510	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+102b1212	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+102b3578	ptr	1	  # nk_evf_set,nk_evf_twait_and,nk_evf_twait_or,nk_evf_twait_or_clr,nk_evf_wait_or_clr
+102c758c	ptr	1	  # nk_evf_set
+102cb4f0	ptr	1	  # nk_evf_set
+102cb99c	push	1	  # nk_evf_clr,nk_evf_wait_and,tk_get_tid
+102d0df0	push	1	  # nk_evf_clr,nk_evf_twait_or
+102e2740	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+102e2bfa	ptr	1	  # nk_evf_clr
+102e3948	ptr	1	  # nk_evf_set
+102e3952	ptr	1	  # nk_evf_set
+102e3b7e	ptr	1	  # nk_evf_set
+102e416a	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+102e4c10	ptr	1	  # nk_evf_set
+102e4c5e	ptr	1	  # nk_evf_set
+102e4c9a	ptr	1	  # nk_evf_set
+102e4cec	ptr	1	  # nk_evf_set
+102e500c	ptr	1	  # nk_evf_set
+102e5016	ptr	1	  # nk_evf_set
+102e5020	ptr	1	  # nk_evf_set
+102e589c	ptr	1	  # nk_evf_set
+102e6a22	ptr	1	  # nk_evf_set
+102e7320	ptr	1	  # nk_evf_set
+102e7328	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+102e76ce	ptr	1	  # nk_evf_set
+102e9cec	ptr	1	  # nk_evf_set
+102e9cf4	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+102eaa00	ptr	1	  # nk_evf_set
+102ec198	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+102ec58e	push	1	  # nk_evf_wait_or
+102ed140	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+102f9874	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+102f9942	ptr	1	  # nk_evf_set
+102fba3c	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+102fcfec	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+102fe552	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+1030a2e4	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+1031dbc4	ptr	1	  # nk_evf_set
+1031e91c	ptr	1	  # nk_evf_set
+1031e9c2	ptr	1	  # nk_evf_set
+103269b8	ptr	1	  # nk_evf_set
+10326e08	ptr	1	  # nk_evf_set
+1032baf2	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+10331dea	ptr	1	  # nk_evf_set
+103326ae	ptr	1	  # nk_evf_clr,nk_evf_set,nk_evf_wait_or
+1033276a	ptr	1	  # nk_evf_clr,nk_evf_set,nk_evf_wait_or
+10332878	ptr	1	  # nk_evf_set
+103465aa	ptr	1	  # nk_evf_clr,nk_evf_twait_or
+1036c2f8	push	1	  # nk_evf_clr,nk_evf_twait_or
+1036c3a6	push	1	  # nk_evf_clr,nk_evf_twait_or
+1036c45a	push	1	  # nk_evf_clr,nk_evf_twait_or
+1036c510	push	1	  # nk_evf_clr,nk_evf_twait_or
+1036c58c	push	1	  # nk_evf_clr,nk_evf_twait_or
+1038fbf4	ptr	1	  # nk_evf_set
+10391fe6	push	1	  # nk_evf_clr,nk_evf_wait_and
+10392034	push	1	  # nk_evf_clr,nk_evf_wait_and
+10394560	ptr	1	  # nk_evf_set
+1039456a	ptr	1	  # nk_evf_set
+10394574	ptr	1	  # nk_evf_set
+1039d32a	ptr	1	  # nk_evf_set
+1039fb7a	push	1	  # nk_evf_set
+1039fd98	ptr	1	  # nk_evf_set
+1039fdf0	ptr	1	  # nk_evf_set
+1039fe82	ptr	1	  # nk_evf_set
+103e1454	ptr	1	  # nk_evf_set
+1045bdbc	ptr	1	  # nk_evf_set
+1045c916	ptr	1	  # nk_evf_set
+104609fc	ptr	1	  # nk_evf_set
+1048f496	push	1	  # td_ref_dsname,tk_get_tid
+104a8488	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+104d0138	ptr	1	  # nk_evf_set
+104d3104	ptr	1	  # nk_evf_set
+104d31e6	ptr	1	  # nk_evf_set
+104d32a8	push	1	  # nk_evf_clr,nk_evf_wait_or
+104d3734	push	1	  # nk_evf_clr,nk_evf_wait_or
+104d41ac	ptr	1	  # nk_evf_set
+104d4a5e	ptr	1	  # nk_evf_set
+104d4b08	ptr	1	  # nk_evf_set
+104d4bfe	ptr	1	  # nk_evf_set
+104d4c10	ptr	1	  # nk_evf_set
+104f56a4	ptr	1	  # nk_evf_set
+10518b40	push	1	  # nk_evf_clr,nk_evf_wait_or
+10518c44	push	1	  # nk_evf_set
+1051fcd0	push	1	  # tk_ter_tsk
+10527c52	ptr	1	  # nk_evf_clr
+10527cda	ptr	1	  # nk_evf_set
+10527cea	ptr	1	  # nk_evf_set
+105284dc	ptr	1	  # seg_svc_010a
+1052a846	ptr	1	  # nk_evf_set
+1052a86e	ptr	1	  # nk_evf_set
+1053b1fe	ptr	1	  # nk_evf_set
+1053b21c	ptr	1	  # nk_evf_clr,nk_evf_wait_or
+1053b540	ptr	1	  # nk_evf_set
+# [2026-11-10] обработчики/заглушки, вызывающие nk_evf_* через таблицу заглушек 0x1006be00 и tk_ext_tsk (не найдены указатели)
+102419ea	manual	1	
+10241a04	manual	1	
+10241a20	manual	1	
+10241a32	manual	1	
+1006be0c	manual	1	
+1006be18	manual	1	
+1006be1c	manual	1	
+1051fccc	manual	1	

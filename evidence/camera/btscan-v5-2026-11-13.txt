@@ -1,0 +1,45 @@
+BTSCAN v5
+pending code=0x0000FFFF
+  svc flags=00 power=0 last init answer=0000 p1=00000000 p2=00000000
+  prepare stamp=00000000 00000000
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+prepare: BluetoothService mode 0
+  callback=1 ok=00000001 ms=101
+  svc flags=00 power=0 last init answer=0000 p1=00000000 p2=00000000
+  prepare stamp=00000000 0000133F
+  arm926 ctx(may be stale) open=00000000 ready=00000000 flags=00000000
+start A: classic only
+  callback=1 ok=00000001 ms=808
+  svc flags=01 power=1 last init answer=2000 p1=00000000 p2=00000000
+  prepare stamp=00000000 0000133F
+  arm926 ctx(may be stale) open=00004006 ready=00000001 flags=00000000
+call CAM_Inquiry
+inquiry ret=0x00000002
+scan 1 ret=2 complete=1 status=00000000 devices=1
+ msg 100E p1=00000002 p2=00000000
+ msg 4006 p1=C137E730 p2=00000000
+ msg 4007 p1=00000000 p2=00000001
+dev0 raw: 03 E4 17 D8 63 10 40 00 08 25 00 00 B3 FF FF FF 38 42 69 74 44 6F 20 50 72 6F 20 32 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+scan 2 ret=2 complete=1 status=00000000 devices=1
+ msg 100E p1=00000002 p2=00000000
+ msg 4006 p1=C137E730 p2=00000000
+ msg 4007 p1=00000000 p2=00000001
+scan 3 ret=2 complete=1 status=00000000 devices=1
+ msg 100E p1=00000002 p2=00000000
+ msg 4006 p1=C137E730 p2=00000000
+ msg 4007 p1=00000000 p2=00000001
+scan 4 ret=2 complete=1 status=00000000 devices=1
+ msg 100E p1=00000002 p2=00000000
+ msg 4006 p1=C137E730 p2=00000000
+ msg 4007 p1=00000000 p2=00000001
+scan 5 ret=2 complete=1 status=00000000 devices=1
+ msg 100E p1=00000002 p2=00000000
+ msg 4006 p1=C137E730 p2=00000000
+ msg 4007 p1=00000000 p2=00000001
+scan 6 ret=2 complete=1 status=00000000 devices=1
+ msg 100E p1=00000002 p2=00000000
+ msg 4006 p1=C137E730 p2=00000000
+ msg 4007 p1=00000000 p2=00000001
+scan 7 ret=2 complete=1 status=00000000 devices=1
+ msg 100E p1=00000002 p2=00000000
+ msg 4007 p1=00000000 p2=00000000

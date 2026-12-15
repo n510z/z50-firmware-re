@@ -1,0 +1,18 @@
+# Firmware images and derived payloads never belong in this repo.
+# Stock firmware, decrypted modules, patched builds: keep them in the local workspace.
+*.bin
+*.BIN
+*.bi
+*.payload
+*.dec
+
+# Ghidra projects are regenerable (the Ghidra pipeline lives in the sibling z50-ghidra repo)
+proj/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS junk
+Thumbs.db
+.DS_Store

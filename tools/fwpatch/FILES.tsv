@@ -1,0 +1,30 @@
+path	bytes	date	first comment	non-stdlib imports	flags
+build_log155.py	13295	2026-11-18	S155-LOG: passive power-on journal in RAM on top of the exact S153-TCH image (EG1630WM.BIN).	build_nka, build_z50, capstone, keystone	USERPATH FWREF
+build_log156.py	3443	2026-11-18	S156-LOG: the S155-LOG power-on journal (build_log155.py) with a logger that uses no exclusive accesses.	capstone	FWREF
+build_rmt152.py	15002	2026-11-16	S152-RMT: see the camera screen and press its keys from the PC, on top of the exact S148-USBW	build_nka, build_z50	USERPATH FWREF
+build_rmt153.py	7831	2026-11-16	S153-TCH: touch events from the PC through the touch-panel service, on top of the exact	build_nka, build_z50	USERPATH FWREF
+build_s149.py	7613	2026-11-15	S149-MEM: memory layout for a taller IMP output frame, on top of the exact S148-USBW image.	video_profiles_lab	USERPATH FWREF
+build_sapp.py	13902	2026-11-17	build_sapp.py  -  SAPP recovery for a Z50 bricked by EG1630WN (S155-LOG ldrex hooks)	keystone	FWREF
+build_sapp8.py	12086	2026-11-17	build_sapp8.py - SAPPFIX v13: one-sector SAPP for the bricked Z50 (EG1630WN in NOR).	keystone	
+build_sapp_boot.py	7520	2026-11-17	Build SAPPBOOT.BIN — full EG recovery: loads S144 firmware via MMU redirect.	keystone	USERPATH FWREF
+build_sapp_filelog.py	33084	2026-11-18	Card logger + optional RAM recovery, using the dumped DSC BootLoader API.	keystone	FWREF
+build_sapp_full.py	5478	2026-11-17	Build SAPPFULL.BIN — EG + SC_Top pre-init + GIC heartbeat.	keystone	USERPATH FWREF
+build_sapp_lcd.py	3580	2026-11-17	Build SAPPLCD.BIN - minimal MMU+LCD test payload.	keystone	USERPATH
+build_sapp_recovery.py	3801	2026-11-17	SAPP RAM recovery candidate; restores all WN hooks. Never writes NOR.	keystone	FWREF
+build_sappblnk.py	1676	2026-11-17	SAPPBLNK.BIN - minimal probe: does code from the card run at all, without touching DDR?	keystone	
+build_sappnor.py	3262	2026-11-17	SAPPNOR.BIN - does the camera's NOR read back at 0x10000000 after the boot loader's card path?	keystone	
+build_sapppll.py	3452	2026-11-17	SAPPPLL.BIN - does the first PLL of 0x10023CC4 lock after the boot loader's card path?	keystone	
+build_sapppll2.py	3671	2026-11-17	SAPPPLL2.BIN - which way does PLL 0x20024000 lock after the boot loader's card path?	keystone	
+build_sappstep.py	3135	2026-11-17	SAPPSTEP.BIN - step probe (one sector, copied by the loader's CPU path like SAPPBLNK).	keystone	
+build_usbwrite.py	16520	2026-11-15	S147-USBW: RAM write (FEE3) and remote call (FEE4) over the Nikon service channel, on top of the	build_diag_s20, build_z50, video_profiles_lab	USERPATH FWREF
+fat32img.py	4544	2026-11-17	Minimal FAT32 card images for emulator tests of the boot loader's card path.		
+loader_e2e_probe.py	4881	2026-11-17	Full card-path check: the camera's own DSC BootLoader (HWBOOT dump) runs in QEMU from reset with the	session_z50	USERPATH FWREF
+log155.c	3705	2026-11-16	S155-LOG: passive boot/power-on journal in RAM, read over USB after the camera is on. Every hook trampoline (build_log155.py) saves r0-r3, r12, lr on the stack and calls		
+log156.c	3650	2026-11-18	S156-LOG: the S155-LOG power-on journal (log155.c) without exclusive accesses. S155 (EG1630WN) bricked the camera at power-on and booted again once the 18 hooks were take		
+read_sapp_filelog.py	7187	2026-11-18	Decode the single-sector SAPP PIO journal; Python standard library only.		
+rmt152.c	11956	2026-11-16	S152-RMT: remote screen and keys over the Nikon service channel, on top of S148-USBW. Three handlers, reached from the operation-table dispatchers emitted by build_rmt152		
+rmt153.c	4697	2026-11-16	S153-TCH: a touch event from the PC through the touch-panel service's own publisher, on top of S152-RMT revision 2 (EG1630WL).		
+sapp_e2e_probe.py	3918	2026-11-17	End-to-end SAPP check: broken WN in NOR, CPUs start in the SAPP payload at its load address.	session_z50	USERPATH FWREF
+sapp_pio_log.py	7091	2026-11-17	Experimental single-sector SDHCI logger; deliberately no filesystem writer.		
+test_sapp_filelog.py	29841	2026-11-18	Actual payload instruction tests with mocked ROM I/O and SDHCI registers.	unicorn	
+test_sapp_recovery.py	4628	2026-11-17	Execute actual payload on Cortex-A7, compare RAM, check each core's MMU.	unicorn	

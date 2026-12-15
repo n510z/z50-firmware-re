@@ -1,0 +1,4 @@
+Candidate plaintext label offset: 0x260
+Z_f_0301.bin: bytes=107,820,261, sha256=bfc1ef4ec1588ef10c85e06bf1bf5bcaa7456e49bb2b7160dd4043ab8934d1a6, label=yes
+Legacy-XOR padding signal: repeated normalized sectors at different offsets = 0; sectors scanned = 421,170.
+The public legacy T1/T2/T3 table-recovery assumption was not observed. This does not rule out every XOR variant, but it is not enough to derive keys.

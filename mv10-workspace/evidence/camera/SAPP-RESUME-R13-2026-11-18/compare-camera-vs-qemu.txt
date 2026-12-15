@@ -1,0 +1,47 @@
+﻿qemu keys ['firmware', 'camera_status', 'force', 'checkpoint_reached', 'boot', 'power_state_boot', 'force_steps', 'after_force', 'lcd', 'pc', 'guest_faults']
+32 {'seq': 1, 'id': 18, 'name': 'ui_42061007', 'r0': 50, 'r1': 5, 'r2': 0, 'r3': 0, 'lr': 273863327, 'sp': 3304719712, 'memory': None}
+camera 125 qemu 32 first divergence at 11
+8 appctl_slot54 r1=3                         appctl_slot54 r1=3
+9 power_sm r1=3                              power_sm r1=3
+10 mcu_family1_receive                        mcu_family1_receive
+11 appctl_message 00000006                    mcu_family1_receive
+12 appctl_message 01000006                    mcu_family1_receive
+13 appctl_message 02000006                    mcu_family1_receive
+14 appctl_message 00000006                    mcu_family1_receive
+15 appctl_message 00000006                    appctl_message 01000006
+16 appctl_message 02000006                    appctl_message 02000006
+17 appctl_message 00000001                    appctl_message 00000006
+18 appctl_message 00000001                    appctl_message 00000001
+19 appctl_message 00000001                    appctl_message 00000001
+20 appctl_message 00000001                    appctl_message 00000001
+21 appctl_message 00000001                    appctl_message 00000001
+22 open_menu                                  appctl_message 00000001
+qemu calls {'power_transition': 1, 'power_sm': 1, 'appctl_request': 1, 'appctl_message': 18, 'mcu_family1_receive': 7, 'power_st14': 1, 'open_menu': 1, 'appctl_slot54': 1, 'ui_42061007': 1}
+qemu after force calls {'power_transition': 3, 'power_sm': 4, 'appctl_request': 4, 'appctl_message': 19, 'appctl_continue': 1, 'mcu_family1_receive': 7, 'power_st18': 1, 'power_st14': 1, 'open_menu': 1, 'appctl_slot54': 4, 'ui_42061007': 1}
+power_state_boot [0, 255]
+camera calls {'power_transition': 4, 'power_sm': 5, 'appctl_request': 6, 'appctl_message': 42, 'appctl_continue': 1, 'mcu_family1_receive': 7, 'power_st18': 1, 'power_st14': 1, 'display_layer1': 1, 'open_menu': 2, 'ui_42060000': 1036, 'appctl_slot54': 6, 'ui_42061007': 1}
+CAMERA
+    2 power_transition     r1=0x0 r2=0x0 mem=00000000ffff000000000000000000000000000000000000
+    3 mcu_family1_receive  r1=0x1005980f r2=0xa mem=0a0000003c4b55c200000000000000000000000000000000
+    4 mcu_family1_receive  r1=0x1005980f r2=0x6a mem=0b000000504b55c200000000000000000000000000000000
+    6 power_st14           r1=0xc1f9968c r2=0x1006b9c5 mem=000000000800000000000000010000000000000002000000
+   10 mcu_family1_receive  r1=0x1005980f r2=0xc5070ba8 mem=0e00000065a48dc100000000000000000000000000000000
+   35 appctl_continue      r1=0x0 r2=0x1005d137 mem=64bb81c100ff000000000000080000000000000001000000
+   37 power_st18           r1=0x0 r2=0x1006ba4f mem=020000000000000008000000000000000100000000000000
+   41 power_transition     r1=0x1 r2=0x0 mem=64bb81c100ff000000000000080000000000000001000000
+   47 power_transition     r1=0x2 r2=0x0 mem=84b881c10100000000000000080000000000000001000000
+   53 power_transition     r1=0x4 r2=0x0 mem=78bc81c10201000000000000080000000000000001000000
+  118 mcu_family1_receive  r1=0x1005980f r2=0xc5070ba8 mem=100000000000000000000000000000000000000000000000
+  123 mcu_family1_receive  r1=0x1005980f r2=0xc5070ba8 mem=100000000000000000000000000000000000000000000000
+  124 mcu_family1_receive  r1=0x1005980f r2=0xc5070ba8 mem=100000000000000000000000000000000000000000000000
+  125 mcu_family1_receive  r1=0x1005980f r2=0xc5070ba8 mem=100000000000000000000000000000000000000000000000
+QEMU
+    2 power_transition     r1=0x0 r2=0x0 mem=00000000ffff000000000000000000000000000000000000
+    3 mcu_family1_receive  r1=0x1005980f r2=0xa mem=0a0000003c4b55c200000000000000000000000000000000
+    4 mcu_family1_receive  r1=0x1005980f r2=0x6a mem=0b000000504b55c200000000000000000000000000000000
+    6 power_st14           r1=0xc1f9968c r2=0x1006b9c5 mem=000000000002000000000000010000000000000002000000
+   10 mcu_family1_receive  r1=0x1005980f r2=0xc506eba8 mem=0e00000065a48dc100000000000000000000000000000000
+   11 mcu_family1_receive  r1=0x1005980f r2=0x6a mem=0b000000504b55c200000000000000000000000000000000
+   12 mcu_family1_receive  r1=0x1005980f r2=0xc506ebb0 mem=100000000000000000000000000000000000000000000000
+   13 mcu_family1_receive  r1=0x1005980f r2=0x6a mem=0b000000504b55c200000000000000000000000000000000
+   14 mcu_family1_receive  r1=0x1005980f r2=0x6a mem=0b000000504b55c200000000000000000000000000000000

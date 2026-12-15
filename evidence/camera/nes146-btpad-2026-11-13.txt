@@ -1,0 +1,8 @@
+BTPAD S146
+arm926 reset=00000000
+pending=0000FFFF
+install HIDH926 into the ARM926 RAM ...
+install -1
+stopped=00000001
+arm926 reset=00000000
+reports=00000000

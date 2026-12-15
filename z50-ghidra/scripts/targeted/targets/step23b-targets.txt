@@ -1,0 +1,5 @@
+# OPEN-GATE step 23b: mode sub-state byte writers and request-result dispatcher.
+0x101fb0ed substate_writer_101fb0ec
+0x101fefa9 substate_writer_101fefa8
+0x1007590d request_result_dispatcher
+0x101fb1cb mode_change_gate

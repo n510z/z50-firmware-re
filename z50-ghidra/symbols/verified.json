@@ -1,0 +1,2408 @@
+{
+ "schema": 1,
+ "source": "recovered from symbols.json 2026-11-07 (оригинал: Z50-RECONSTRUCTION-BLUEPRINT-RU.md §5-15 + atlas.json + bzero-поправка)",
+ "evidence_legend": {
+  "K": "подтверждено на физической камере",
+  "Q": "исполнено нативным кодом в QEMU",
+  "U": "исполнено в Unicorn",
+  "S": "статика (байты образа / декомпилированный C)"
+ },
+ "functions": {
+  "0x10035fdc": [
+   "tk_cre_tsk",
+   "S",
+   "T_CTSK как у stock-хелпера 0x10172c6a; svc 0x80010100; svc #6 0x80010100 fn 0x01 argc 1: = офиц.; svc #6 0x80010100 fn 0x01 argc 1: = офиц."
+  ],
+  "0x10036048": [
+   "tk_del_tsk",
+   "S",
+   "svc #6 0x80020100 fn 0x02 argc 1: = офиц."
+  ],
+  "0x10036444": [
+   "tk_sta_tsk",
+   "U",
+   "svc 0x80030200; ВНИМАНИЕ: 0x10035e70 = tk_chg_slt, НЕ sta; svc #6 0x80030200 fn 0x03 argc 2: = офиц.; svc #6 0x80030200 fn 0x03 argc 2: = офиц."
+  ],
+  "0x10036094": [
+   "tk_dly_tsk",
+   "S",
+   "; svc #6 0x80520100 fn 0x52 argc 1: правило −6 (офиц. 0x80580100); svc #6 0x80520100 fn 0x52 argc 1: правило −6 (офиц. 0x80580100)"
+  ],
+  "0x100360e4": [
+   "tk_ext_tsk",
+   "S",
+   "svc 0x80040000; svc #6 0x80040000 fn 0x04 argc 0: = офиц.; svc #6 0x80040000 fn 0x04 argc 0: = офиц."
+  ],
+  "0x1005223c": [
+   "tk_exd_tsk",
+   "S",
+   "svc #6 0x80050000 fn 0x05 argc 0: = офиц."
+  ],
+  "0x10035e70": [
+   "tk_chg_slt",
+   "S",
+   "НЕ tk_sta_tsk (ошибка S26); svc #6 0x800a0200 fn 0x0a argc 2: = офиц.; svc #6 0x800a0200 fn 0x0a argc 2: = офиц."
+  ],
+  "0x100521d0": [
+   "console_out",
+   "S",
+   "CONSIO_SVC(1) fn 0x21 argc 3 = офиц. CONSIO_CONSOLE_OUT_FN; CONSIO_SVC(1) fn 0x21 argc 3 = офиц. CONSIO_CONSOLE_OUT_FN"
+  ],
+  "0x10035aac": [
+   "seg_svc_010a",
+   "S",
+   "SEG_SVC(17) fn 0x010a argc 4 (офиц. FlushMemCache argc 3) — сигнатура Nikon не установлена; SEG_SVC(17) fn 0x010a argc 4: кэш по диапазону (addr, len, mode 1=записать/2=сбросить, 2); 3 вызова в 0x1052 (0x1052840e/843e/84f8); офиц. 0x010a = FlushMemCache argc 3"
+  ],
+  "0x10035ad4": [
+   "seg_svc_010b",
+   "S",
+   "SEG_SVC(17) fn 0x010b argc 2 (офиц. SetCacheMode argc 3) — сигнатура Nikon не установлена; SEG_SVC(17) fn 0x010b argc 2: весь кэш (mode 3, 2) из lib/cache 0x101db008/044 через переходник 0x10035ad0, если диапазон > 0x45000; офиц. 0x010b = SetCacheMode argc 3"
+  ],
+  "0x10052efc": [
+   "_GetKernelCommonArea",
+   "S",
+   "SYSTEM_SVC(9) fn 0x1000 argc 1 = офиц.; SYSTEM_SVC(9) fn 0x1000 argc 1 = офиц."
+  ],
+  "0x10173180": [
+   "nk_evf_set",
+   "S",
+   "клей Nikon (obj, ptn) -> tk_set_flg(obj->id, ptn); камерный хук S27 [U]"
+  ],
+  "0x10173186": [
+   "nk_evf_clr",
+   "S",
+   "клей Nikon (obj, ptn) -> tk_clr_flg(obj->id, ~ptn): сбросить биты ptn"
+  ],
+  "0x101731ca": [
+   "nk_evf_twait_or",
+   "S",
+   "клей Nikon (obj, ptn, p_flgptn, tmout) TWF_ORW; return ercd==E_OK"
+  ],
+  "0x102690b8": [
+   "mod_init_def_int_0x2016",
+   "S",
+   "модуль-init с tk_def_int: 0x84->0x10268fd2, 0x85->0x10268e78"
+  ],
+  "0x10268fd2": [
+   "int132_dispatcher_0x2016",
+   "Q",
+   "IRQ132: читает WORD 0x201605c0 (bit2 -> ISR 0x10268efc)"
+  ],
+  "0x10268efc": [
+   "int132_isr_0x2016",
+   "Q",
+   "читает BYTE 0x20160414 -> tk_set_flg(0xc1d36c40,...)"
+  ],
+  "0x10268e78": [
+   "int133_dispatcher_0x2016",
+   "S",
+   ""
+  ],
+  "0x10172412": [
+   "settings_get_u32",
+   "S",
+   "accessor по id; 0x158e = movie-гейт (D1A6)"
+  ],
+  "0x1034ea6e": [
+   "ptp_d1a6_source",
+   "S",
+   "= 0x10172412(0x158e)"
+  ],
+  "0x10172348": [
+   "malloc",
+   "U",
+   "обёртка над 0x101723ee"
+  ],
+  "0x1017235a": [
+   "free",
+   "U",
+   ""
+  ],
+  "0x101723ee": [
+   "heap_alloc_core",
+   "S",
+   "ядро аллокатора"
+  ],
+  "0x10172fb4": [
+   "memcpy",
+   "U",
+   "векторизованный (32B строки + хвост)"
+  ],
+  "0x10173018": [
+   "bzero",
+   "U",
+   "zero-fill (dst,n) — декомпил пишет только 0; в блюпринте назван memset, уточнено дифф-тестом"
+  ],
+  "0x101db010": [
+   "cache_clean",
+   "U",
+   ""
+  ],
+  "0x101db04c": [
+   "cache_invalidate",
+   "U",
+   ""
+  ],
+  "0x101db080": [
+   "cache_clean_invalidate",
+   "U",
+   ""
+  ],
+  "0x102e3642": [
+   "file_path_open",
+   "S",
+   "путь; open 0x102e3646(ctx,0x301,0) -> 0x04390080"
+  ],
+  "0x102e3646": [
+   "file_open",
+   "S",
+   ""
+  ],
+  "0x102924fa": [
+   "file_write",
+   "S",
+   "(h,buf,len,&n)"
+  ],
+  "0x102e36d2": [
+   "file_close",
+   "S",
+   ""
+  ],
+  "0x1006990c": [
+   "sensor_ch8_fifo_fill",
+   "S",
+   "ctx: +0x28 buf, +0x2c cnt, +0x30 idx, +0x1c reg данных 0x2c0a0800"
+  ],
+  "0x1010d050": [
+   "sensor_mode_request_entry",
+   "S",
+   "-> 0x1011e0cc"
+  ],
+  "0x1011e0cc": [
+   "sensor_request_type_build",
+   "S",
+   "msg[0],[1],[5],[3],[2] -> 0xc18fae0c[0]"
+  ],
+  "0x1011b8e6": [
+   "sensor_request_column",
+   "S",
+   "колонка таблицы запросов"
+  ],
+  "0x119a9f2e": [
+   "sensor_request_table",
+   "S",
+   "данные: режимы сенсора 0..23"
+  ],
+  "0x1011b74c": [
+   "sensor_mode_record_copy",
+   "S",
+   "копия 0x50 из драйвер-блоба [0xc18faf34+0x14]+0x8d0"
+  ],
+  "0x100e4866": [
+   "sensor_mode_apply_glue",
+   "S",
+   "-> 0x100d97bc TG"
+  ],
+  "0x1011b69a": [
+   "sensor_blob2_selector",
+   "S",
+   "tbb 0x1011b6c0; блоки по request type"
+  ],
+  "0x1011b6c0": [
+   "sensor_blob2_tbb",
+   "S",
+   ""
+  ],
+  "0x100d97bc": [
+   "tg_config_write",
+   "S",
+   "TG-регистры из cfg +0x234/238/23c"
+  ],
+  "0x100d97be": [
+   "tg_lines_write",
+   "S",
+   "писатель строк 0x2006123c"
+  ],
+  "0x10110c30": [
+   "imp_reset",
+   "U",
+   "IMP0/IMP1 release"
+  ],
+  "0x1011093a": [
+   "imp_init0",
+   "S",
+   ""
+  ],
+  "0x10110dea": [
+   "imp_init1",
+   "S",
+   ""
+  ],
+  "0x100bc20a": [
+   "imp_tiles_compute",
+   "S",
+   "desc{+0 type,+4 W}; W<=0x400->1; <=0x7b0->2; else (W-0x401)/0x3b0+2; dual->(n+1)&~1; align 0x20/0x40; overlap 40"
+  ],
+  "0x10111050": [
+   "imp_tile_size",
+   "S",
+   ""
+  ],
+  "0x10111126": [
+   "imp_tiles_config",
+   "S",
+   "из cfg[0]+0x10"
+  ],
+  "0x100e215c": [
+   "imp_job_setup",
+   "S",
+   "msg 0x42180802; задача IMPMIPU0"
+  ],
+  "0x100e2050": [
+   "imp_job_task1",
+   "S",
+   "задача IMPMIPU1"
+  ],
+  "0x100e211a": [
+   "imp_acquire",
+   "S",
+   ""
+  ],
+  "0x100e19f2": [
+   "imp_config",
+   "S",
+   ""
+  ],
+  "0x100e281a": [
+   "imp_applier",
+   "S",
+   ""
+  ],
+  "0x100e1718": [
+   "imp_run",
+   "S",
+   "ожидание 0x100e1512"
+  ],
+  "0x100e1512": [
+   "imp_wait",
+   "S",
+   ""
+  ],
+  "0x100e17e4": [
+   "imp_error",
+   "S",
+   ""
+  ],
+  "0x100e167f": [
+   "imp0_running_cb",
+   "S",
+   ""
+  ],
+  "0x100e159f": [
+   "imp1_running_cb",
+   "S",
+   ""
+  ],
+  "0x100e1443": [
+   "imp0_idle_cb",
+   "S",
+   ""
+  ],
+  "0x100e13f1": [
+   "imp1_idle_cb",
+   "S",
+   ""
+  ],
+  "0x100ac084": [
+   "imp_dual_condition",
+   "S",
+   "cfg+0xcc = ctx+0x374: state[0]==1 && ([0x492]in{0,1} || ([0x491]==2 && [4]==0))"
+  ],
+  "0x10115578": [
+   "resizer_t1_write",
+   "Q",
+   "(unit, rec+0xd0) — писатель горизонтального полифазника"
+  ],
+  "0x10115704": [
+   "resizer_t2_write",
+   "Q",
+   "копия 24B коэф-тов на блок, цикл r5=0..0x18"
+  ],
+  "0x10100efa": [
+   "resizer_stage_t1_select",
+   "S",
+   "таблица 0x1136e4dc"
+  ],
+  "0x10100f24": [
+   "resizer_stage_t2_select",
+   "S",
+   "таблица 0x1136e564"
+  ],
+  "0x100c9254": [
+   "resizer_stage_dispatch",
+   "S",
+   "(msg{type,area}) -> стабы 0x100e3f36/0x100e3f44"
+  ],
+  "0x100e3f36": [
+   "rt_stub_0x100e3f36",
+   "S",
+   "runtime-стаб (вызовы собираются в RAM)"
+  ],
+  "0x100e3f44": [
+   "rt_stub_0x100e3f44",
+   "S",
+   "runtime-стаб"
+  ],
+  "0x100e3fbe": [
+   "rt_stub_0x100e3fbe",
+   "S",
+   "runtime-стаб диспетчеров"
+  ],
+  "0x100e3e2a": [
+   "rt_stub_0x100e3e2a",
+   "S",
+   ""
+  ],
+  "0x100e3e7e": [
+   "rt_stub_0x100e3e7e",
+   "S",
+   ""
+  ],
+  "0x100e41f2": [
+   "rt_stub_0x100e41f2",
+   "S",
+   ""
+  ],
+  "0x10115254": [
+   "resizer_cfg_write",
+   "S",
+   "0x20069514..28"
+  ],
+  "0x101159d8": [
+   "raw_block_write",
+   "S",
+   "(r0,r1,r2); вызов собирается в 0x100c7aea"
+  ],
+  "0x10115ab8": [
+   "raw_stats_write",
+   "S",
+   "+0x58..+0x88 RAW-блока"
+  ],
+  "0x100c7aea": [
+   "raw_writer_call_site",
+   "S",
+   "runtime-built bl"
+  ],
+  "0x101244aa": [
+   "descriptor_stride_wh_write",
+   "S",
+   "через 0x10124616; +2 stride, +4 W, +6 H"
+  ],
+  "0x10124616": [
+   "descriptor_apply",
+   "S",
+   ""
+  ],
+  "0x101245da": [
+   "descriptor_4k_record_branch",
+   "S",
+   "жёстко 6000/4000/2268 (..0x101245e2)"
+  ],
+  "0x1012464a": [
+   "descriptor_frame_size",
+   "S",
+   "<- литерал 0x101247ac (0xcfa440)"
+  ],
+  "0x10125248": [
+   "post_isp_crop_read",
+   "S",
+   "таблица 0x113691e0..0x11369580"
+  ],
+  "0x10126074": [
+   "post_isp_buffer_select",
+   "S",
+   "буферы 0x1b/0x20/0x2c по флагам состояния"
+  ],
+  "0x101271c4": [
+   "encoder_input_select",
+   "S",
+   "по video size"
+  ],
+  "0x100e4dcc": [
+   "buffer_registry_query",
+   "S",
+   "таблица 0x100e4db6, +id*0x68: [1] base, [2] pool bytes, [3] slot bytes, [5] count, [7] desc size"
+  ],
+  "0x100e4db6": [
+   "buffer_pool_table",
+   "S",
+   "данные"
+  ],
+  "0x1136a958": [
+   "buffer_pool_static_table",
+   "S",
+   "данные"
+  ],
+  "0x10293602": [
+   "h264_ctor_caller",
+   "S",
+   ""
+  ],
+  "0x10297662": [
+   "movie_service_start",
+   "S",
+   "ctx+0xa0"
+  ],
+  "0x102977b0": [
+   "movie_service_stop",
+   "S",
+   "ctx+0xb2"
+  ],
+  "0x1014cdb6": [
+   "movie_quality_enforce",
+   "S",
+   "выводит 0x151c, принуждает 1 в 4K | Из меню 0xb04 выводит 0x151c; принудительная 1 в 4K нужна"
+  ],
+  "0x1014cdfa": [
+   "movie_quality_recheck",
+   "S",
+   "принуждение НЕ снимать"
+  ],
+  "0x102c23c4": [
+   "mux_avc1_write1",
+   "Q",
+   "s57_pasp_probe — воспроизведение байт-в-байт"
+  ],
+  "0x102c2506": [
+   "mux_avc1_write2",
+   "Q",
+   ""
+  ],
+  "0x102c2700": [
+   "mux_box_colr",
+   "Q",
+   "ctx+0x4a0/4a4"
+  ],
+  "0x102c2708": [
+   "mux_box_gama",
+   "Q",
+   "ctx+0x4a8/4ac; pasp-хак: 'gama'->'pasp'"
+  ],
+  "0x102c237c": [
+   "mux_box_setter",
+   "Q",
+   "(ctx,colr,n<=0x40,box2,n2<=0x10)"
+  ],
+  "0x102ce68e": [
+   "mux_veneer1",
+   "S",
+   ""
+  ],
+  "0x102ce692": [
+   "mux_veneer2",
+   "S",
+   ""
+  ],
+  "0x102ce52e": [
+   "mux_getter",
+   "S",
+   ""
+  ],
+  "0x102f8904": [
+   "boot_registrar",
+   "S",
+   "селектор групп 0x102f8a18; группа 2 = PTP-таблица 0x11387fe0"
+  ],
+  "0x102f8a18": [
+   "boot_group_selector",
+   "S",
+   "данные"
+  ],
+  "0x11387fe0": [
+   "ptp_ops_table",
+   "S",
+   "данные: таблица PTP-операций"
+  ],
+  "0x1138a154": [
+   "ptp_subcmd_table",
+   "S",
+   "161 запись x 0x1c: +0 код u16, +4 флаг, +0xc precondition (часто 0x10328582), +0x10 begin, +0x14 data, +0x18 end"
+  ],
+  "0x10328538": [
+   "ptp_subcmd_lookup",
+   "S",
+   "единственный указатель на таблицу — слово 0x10328598"
+  ],
+  "0x10328598": [
+   "ptp_subcmd_table_ptr",
+   "S",
+   "данные"
+  ],
+  "0x10328582": [
+   "ptp_precondition_std",
+   "S",
+   ""
+  ],
+  "0x10328568": [
+   "ptp_94ff_begin",
+   "S",
+   ""
+  ],
+  "0x10347d70": [
+   "ptp_op_lookup",
+   "S",
+   "-> 0x10328538"
+  ],
+  "0x10347c1c": [
+   "ptp_94ff_handler",
+   "S",
+   "сессия 0x10347bbc"
+  ],
+  "0x10347bbc": [
+   "ptp_debug_session",
+   "S",
+   "данные"
+  ],
+  "0x104198fc": [
+   "ptp_send_data",
+   "S",
+   "(ctx,src,len,5000)"
+  ],
+  "0x10419810": [
+   "ptp_recv_data",
+   "S",
+   "буфер c18e9750+0xc"
+  ],
+  "0x10419824": [
+   "ptp_recv_max",
+   "S",
+   "= 0x7fff4"
+  ],
+  "0x1041998a": [
+   "ptp_send_response",
+   "S",
+   "(ctx,code,nparams,params,mode)"
+  ],
+  "0x1032c024": [
+   "ptp_runtime_registry_build",
+   "S",
+   "RAM 0xc29250f4, 12-байтовые записи"
+  ],
+  "0x101165e0": [
+   "capture_disp_0x41082800",
+   "S",
+   "0x41082800, status[8]"
+  ],
+  "0x100793a1": [
+   "capture_disp_0x100793a1",
+   "S",
+   ""
+  ],
+  "0x100799be": [
+   "capture_fsm_msg000c",
+   "S",
+   "0x419000c на 4->5"
+  ],
+  "0x1007e50a": [
+   "capture_fsm_event2",
+   "S",
+   ""
+  ],
+  "0x100c7568": [
+   "capture_delayed_stop",
+   "S",
+   "(0xc261dd58)"
+  ],
+  "0x10251520": [
+   "disp_0x2016_transfer_engine",
+   "Q",
+   "f810|=0x20 -> событие 0x10 -> submit 0x102693b4"
+  ],
+  "0x102693b4": [
+   "disp_0x2016_submit",
+   "Q",
+   "-> 0x10268eaa (6 байт по 0xc1801514)"
+  ],
+  "0x10268eaa": [
+   "disp_0x2016_post",
+   "Q",
+   "флаг + копия 0x80 байт из кольца 0xc1d36c4c"
+  ],
+  "0x1036bf29": [
+   "hdmi_consumer_1036",
+   "Q",
+   "потребитель = модуль 1036 (HDMI); 0x80 = EDID"
+  ],
+  "0x101681f4": [
+   "screen_rects_calc",
+   "K",
+   "view 720x480: (0,38,720,442); view 1920x1080: (264,28,1656,956)"
+  ],
+  "0x101683c5": [
+   "screen_rects_caller1",
+   "K",
+   "результат (0,38,720,442)"
+  ],
+  "0x101683f1": [
+   "screen_rects_caller2",
+   "K",
+   "результат (58,38,664,442)"
+  ],
+  "0x10168425": [
+   "screen_rects_caller3",
+   "S",
+   ""
+  ],
+  "0x1016844d": [
+   "screen_rects_caller4",
+   "S",
+   ""
+  ],
+  "0x101d9250": [
+   "gpio_power_bits",
+   "S",
+   "биты 17/13"
+  ],
+  "0x101d9288": [
+   "gpio_power_bits2",
+   "S",
+   ""
+  ],
+  "0x101e500e": [
+   "kept_data_entry",
+   "S",
+   "Данные/ошибка/готовность 0x3400 (open-gate-symbols.json) | KeptData: данные, ошибка или готовность 0x3400"
+  ],
+  "0x101e50dc": [
+   "kept_data_register_callbacks",
+   "S",
+   "Регистрация потребителей сохранённых данных"
+  ],
+  "0x10068a6c": [
+   "kept_data_cb_register",
+   "S",
+   "в 0xc18fb598 | Регистрация KeptData callback в 0xc18fb598"
+  ],
+  "0x100689c8": [
+   "kept_data_phase2_bind",
+   "S",
+   "Фаза 2: привязка обратных вызовов KeptData"
+  ],
+  "0x10068996": [
+   "kept_data_primary_response",
+   "S",
+   "событие 0x03020001 | Первичный ответ: событие 0x03020001 → данные/готовность либо ошибка"
+  ],
+  "0x100689de": [
+   "kept_data_response_dispatch",
+   "S",
+   "Диспетчер последующих ответов сохранённых данных"
+  ],
+  "0x106459cc": [
+   "encoder_mode_table",
+   "S",
+   "строки 0-5: W,H,timebase,duration,M,N,+0x14 max bps,+0x18 avg bps (поля Z50 не верифицированы)"
+  ],
+  "0x10645906": [
+   "mux_template_mov",
+   "S",
+   "MOV; tmcd 0x106458e4+0x22"
+  ],
+  "0x10645969": [
+   "mux_template_mp4",
+   "S",
+   ""
+  ],
+  "0x106458e4": [
+   "mux_tmcd_data",
+   "S",
+   ""
+  ],
+  "0x106458c0": [
+   "mux_nclc_data",
+   "S",
+   ""
+  ],
+  "0x1136e4dc": [
+   "resizer_t1_table",
+   "S",
+   "0x178B: +0x00 in H, +0x04 in W, +0xd0/+0x120 блоки, маски фаз +0x108/+0x158 (коэф /128), +0x170 out W, +0x172 in W, +0x174..176 a/8/b, байт +0x176 = S = 2*step*P"
+  ],
+  "0x1136e564": [
+   "resizer_t2_table",
+   "S",
+   "0x94B: hw11 in H, hw13 out W, +0x58 out H, +0x66 num, +0x6a den, +0x64 a, +0x68 b, +0x04 01 P 00 Q, банки коэф +0x1c..3b/+0x44..6b"
+  ],
+  "0x1136e828": [
+   "resizer_t3_table",
+   "S",
+   "type 8 = нули"
+  ],
+  "0x11368a68": [
+   "capture_unit_mask_table",
+   "S",
+   ""
+  ],
+  "0x1136b184": [
+   "video_size_table",
+   "S",
+   "+4*code: 720p/1080p/4K; дубли 0x1136b1b8/0x1136b1ac"
+  ],
+  "0x1136b1ac": [
+   "video_size_table2",
+   "S",
+   ""
+  ],
+  "0x1136b1b8": [
+   "video_size_table3",
+   "S",
+   ""
+  ],
+  "0x113691e0": [
+   "post_isp_geom_table",
+   "S",
+   "..0x11369580: FHD 1862x1050->1856x1044->1920x1080; фото 1390x928->1388x926->1920x1280"
+  ],
+  "0x101e60e4": [
+   "vsize_accessor1",
+   "S",
+   "..0x101e6306; 0x101e6118/0x101e6122"
+  ],
+  "0x101e6118": [
+   "vsize_accessor2",
+   "S",
+   ""
+  ],
+  "0x101e6122": [
+   "vsize_accessor3",
+   "S",
+   ""
+  ],
+  "0x100abef8": [
+   "vsize_reader1",
+   "S",
+   ""
+  ],
+  "0x100b17c0": [
+   "vsize_reader2",
+   "S",
+   ""
+  ],
+  "0x10122ec0": [
+   "vsize_reader3",
+   "S",
+   ""
+  ],
+  "0x101271f8": [
+   "vsize_reader4",
+   "S",
+   ""
+  ],
+  "0x10127b9c": [
+   "vsize_reader5",
+   "S",
+   ""
+  ],
+  "0x1020de6e": [
+   "vsize_reader6",
+   "S",
+   ""
+  ],
+  "0x11dc1c3e": [
+   "final_scaler_candidate1",
+   "S",
+   "П1 кандидаты 0x11dc1c3e/0x11dc8416/0x11dc8d06/0x11dc9f2e"
+  ],
+  "0x11dc8416": [
+   "final_scaler_candidate2",
+   "S",
+   ""
+  ],
+  "0x11dc8d06": [
+   "final_scaler_candidate3",
+   "S",
+   ""
+  ],
+  "0x11dc9f2e": [
+   "final_scaler_candidate4",
+   "S",
+   ""
+  ],
+  "0x11e07e64": [
+   "isp_row5_crop1",
+   "S",
+   ""
+  ],
+  "0x11e07e70": [
+   "isp_row5_crop2",
+   "S",
+   ""
+  ],
+  "0x1017fc28": [
+   "capture_full_size_movw",
+   "S",
+   "Область матрицы для типа считывания (4K 5600x3174, 1080p 5600x1058, фото LV 1864x1242)"
+  ],
+  "0x1017fc58": [
+   "capture_full_size_movw2",
+   "S",
+   ""
+  ],
+  "0x1005d116": [
+   "appctl_post",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005d99e": [
+   "conv_d99e",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005db7a": [
+   "conv_db7a",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005dcf2": [
+   "conv_dcf2",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005e13c": [
+   "conv_e13c",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005e1ea": [
+   "conv_e1ea",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005e364": [
+   "conv_e364",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005e37e": [
+   "conv_e37e",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005e3b2": [
+   "conv_e3b2",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005e5c6": [
+   "conv_e5c6",
+   "S",
+   "atlas.json export=ghidra-appctl-conv"
+  ],
+  "0x1005e700": [
+   "conv_e700",
+   "S",
+   "atlas.json export=ghidra-appctl-conv; baddata-предупреждения декомпилятора"
+  ],
+  "0x10036334": [
+   "thunk_10036334_tk_set_flg",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10036338 (вызов из Thumb через b.w)"
+  ],
+  "0x10036338": [
+   "tk_set_flg",
+   "S",
+   "svc #6 0x802e0200 fn 0x2e argc 2: правило −6 (офиц. 0x80340200)"
+  ],
+  "0x1008e93a": [
+   "kept_data_wire_dispatch",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4; baddata-предупреждения декомпилятора | Преобразование декодированного KeptData в события callback"
+  ],
+  "0x1008e9f8": [
+   "kept_data_bind_callbacks",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4; baddata-предупреждения декомпилятора"
+  ],
+  "0x100c4dcc": [
+   "data_service_copy_in",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4; baddata-предупреждения декомпилятора"
+  ],
+  "0x1017306c": [
+   "memcpy_arm",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4"
+  ],
+  "0x1017f6e0": [
+   "kept_data_failure_flag",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4; baddata-предупреждения декомпилятора"
+  ],
+  "0x1017f6f4": [
+   "kept_data_secondary_flag",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4; baddata-предупреждения декомпилятора"
+  ],
+  "0x101e4fe0": [
+   "kept_data_secondary_notification",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4; baddata-предупреждения декомпилятора"
+  ],
+  "0x101e5198": [
+   "kept_data_store_secondary",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4; baddata-предупреждения декомпилятора"
+  ],
+  "0x101fe95c": [
+   "capture_startup_wait",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4; baddata-предупреждения декомпилятора | Запуск захвата: ожидание ненулевого 0x3400"
+  ],
+  "0x10242570": [
+   "kept_data_codec",
+   "S",
+   "atlas.json export=ghidra-capture-ready-v4; baddata-предупреждения декомпилятора | Возвращает интерфейс кодека KeptData 0xc18da0ac"
+  ],
+  "0x101f6360": [
+   "lv_f6360",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f63a2": [
+   "lv_start_a",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f651e": [
+   "lv_f651e",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f659a": [
+   "lv_f659a",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f6a5c": [
+   "lv_event_a",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f6a7a": [
+   "lv_event_main",
+   "S",
+   "atlas.json export=ghidra-lv"
+  ],
+  "0x101f6abc": [
+   "lv_f6abc",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f6adc": [
+   "lv_f6adc",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f6bc6": [
+   "lv_f6bc6",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f6c08": [
+   "lv_f6c08",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f6ca4": [
+   "lv_f6ca4",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f6df6": [
+   "lv_f6df6",
+   "S",
+   "atlas.json export=ghidra-lv"
+  ],
+  "0x101f6f8c": [
+   "lv_event_41",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f7e90": [
+   "lv_f7e90",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f7ed6": [
+   "lv_f7ed6",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f809a": [
+   "lv_f809a",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x101f80fc": [
+   "lv_f80fc",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x10201170": [
+   "lv_dispatch",
+   "S",
+   "atlas.json export=ghidra-lv; baddata-предупреждения декомпилятора"
+  ],
+  "0x10243f32": [
+   "mcu_id7_decode",
+   "S",
+   "atlas.json export=ghidra-mcu-id7; baddata-предупреждения декомпилятора"
+  ],
+  "0x1024431c": [
+   "eg_id8_encode",
+   "S",
+   "atlas.json export=ghidra-mcu-id7; baddata-предупреждения декомпилятора"
+  ],
+  "0x1024437e": [
+   "mcu_id9_decode",
+   "S",
+   "atlas.json export=ghidra-mcu-id7; baddata-предупреждения декомпилятора"
+  ],
+  "0x102443d2": [
+   "eg_id10_encode",
+   "S",
+   "atlas.json export=ghidra-mcu-id7; baddata-предупреждения декомпилятора"
+  ],
+  "0x10058c08": [
+   "appctl_slot54",
+   "S",
+   "atlas.json export=ghidra-mcu-power; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005980e": [
+   "family1_receive",
+   "S",
+   "atlas.json export=ghidra-mcu-power; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005c8a8": [
+   "appctl_mcu_handler",
+   "S",
+   "atlas.json export=ghidra-mcu-power; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005d426": [
+   "power_sm_entry",
+   "S",
+   "atlas.json export=ghidra-mcu-power; baddata-предупреждения декомпилятора"
+  ],
+  "0x1005d4e0": [
+   "power_sm",
+   "S",
+   "atlas.json export=ghidra-mcu-power; baddata-предупреждения декомпилятора"
+  ],
+  "0x10241768": [
+   "card_mcu_message",
+   "S",
+   "atlas.json export=ghidra-mcu-power; baddata-предупреждения декомпилятора"
+  ],
+  "0x10059586": [
+   "family1_notify_cb",
+   "S",
+   "atlas.json export=ghidra-mcu-status; baddata-предупреждения декомпилятора"
+  ],
+  "0x10243464": [
+   "family1_status_codec",
+   "S",
+   "atlas.json export=ghidra-mcu-status; baddata-предупреждения декомпилятора"
+  ],
+  "0x101fe362": [
+   "mode_block",
+   "S",
+   "atlas.json export=ghidra-mode-block; baddata-предупреждения декомпилятора"
+  ],
+  "0x10099f5e": [
+   "st_3c",
+   "S",
+   "atlas.json export=ghidra-mode-request"
+  ],
+  "0x10203aba": [
+   "mode_request",
+   "S",
+   "atlas.json export=ghidra-mode-request; baddata-предупреждения декомпилятора"
+  ],
+  "0x1006b92a": [
+   "st_enter",
+   "S",
+   "atlas.json export=ghidra-power-state"
+  ],
+  "0x1006b9b0": [
+   "st_exit",
+   "S",
+   "atlas.json export=ghidra-power-state; baddata-предупреждения декомпилятора"
+  ],
+  "0x1006b9c4": [
+   "st_14",
+   "S",
+   "atlas.json export=ghidra-power-state"
+  ],
+  "0x1006ba4e": [
+   "st_18",
+   "S",
+   "atlas.json export=ghidra-power-state"
+  ],
+  "0x1006bb2e": [
+   "st_48",
+   "S",
+   "atlas.json export=ghidra-power-state; baddata-предупреждения декомпилятора"
+  ],
+  "0x1006bb54": [
+   "st_4c",
+   "S",
+   "atlas.json export=ghidra-power-state; baddata-предупреждения декомпилятора"
+  ],
+  "0x1009a16c": [
+   "st_50",
+   "S",
+   "atlas.json export=ghidra-power-state; baddata-предупреждения декомпилятора"
+  ],
+  "0x1009a18c": [
+   "st_54",
+   "S",
+   "atlas.json export=ghidra-power-state; baddata-предупреждения декомпилятора"
+  ],
+  "0x1009a19a": [
+   "st_58",
+   "S",
+   "atlas.json export=ghidra-power-state; baddata-предупреждения декомпилятора"
+  ],
+  "0x1009a206": [
+   "st_60",
+   "S",
+   "atlas.json export=ghidra-power-state"
+  ],
+  "0x102552cc": [
+   "recorder_permission_check",
+   "S",
+   "atlas.json export=ghidra-recorder-card"
+  ],
+  "0x10255756": [
+   "recorder_state_helper",
+   "S",
+   "atlas.json export=ghidra-recorder-card"
+  ],
+  "0x10255b2c": [
+   "recorder_build_request",
+   "S",
+   "atlas.json export=ghidra-recorder-card; baddata-предупреждения декомпилятора"
+  ],
+  "0x1026e398": [
+   "recorder_fs_notification",
+   "S",
+   "atlas.json export=ghidra-recorder-card; baddata-предупреждения декомпилятора"
+  ],
+  "0x10256c84": [
+   "recorder_state_18",
+   "S",
+   "atlas.json export=ghidra-recorder-card2; baddata-предупреждения декомпилятора"
+  ],
+  "0x1026e7f8": [
+   "recorder_fs_query",
+   "S",
+   "atlas.json export=ghidra-recorder-card2; baddata-предупреждения декомпилятора"
+  ],
+  "0x1026ee52": [
+   "recorder_card_slots",
+   "S",
+   "atlas.json export=ghidra-recorder-card2; baddata-предупреждения декомпилятора | Бюджет числа файлов записи"
+  ],
+  "0x1032e9d0": [
+   "fs_slot_info",
+   "S",
+   "atlas.json export=ghidra-recorder-card3; baddata-предупреждения декомпилятора"
+  ],
+  "0x1025f3a2": [
+   "fs_fill_info",
+   "S",
+   "atlas.json export=ghidra-recorder-card4; baddata-предупреждения декомпилятора"
+  ],
+  "0x1033809e": [
+   "mode_a_103381ac",
+   "S",
+   "atlas.json export=ghidra-sensor-mode; baddata-предупреждения декомпилятора"
+  ],
+  "0x103387de": [
+   "mode_b_103389d0",
+   "S",
+   "atlas.json export=ghidra-sensor-mode; baddata-предупреждения декомпилятора | Сборка настроек захвата, номер видеорежима +0x1d9"
+  ],
+  "0x1039abf8": [
+   "mode_c_1039ac6c",
+   "S",
+   "atlas.json export=ghidra-sensor-mode; baddata-предупреждения декомпилятора"
+  ],
+  "0x103e927c": [
+   "mode_d_103e92ca",
+   "S",
+   "atlas.json export=ghidra-sensor-mode"
+  ],
+  "0x103ec08e": [
+   "mode_e_103ec0cc",
+   "S",
+   "atlas.json export=ghidra-sensor-mode"
+  ],
+  "0x1040d930": [
+   "mode_f_1040d950",
+   "S",
+   "atlas.json export=ghidra-sensor-mode"
+  ],
+  "0x10413b0e": [
+   "mode_g_10413b2e",
+   "S",
+   "atlas.json export=ghidra-sensor-mode; baddata-предупреждения декомпилятора"
+  ],
+  "0x103e7fea": [
+   "movie_mode_derive",
+   "S",
+   "atlas.json export=ghidra-sensor-mode2"
+  ],
+  "0x1040c626": [
+   "capture_param_set",
+   "S",
+   "atlas.json export=ghidra-sensor-mode2; baddata-предупреждения декомпилятора"
+  ],
+  "0x1041834c": [
+   "movie_mode_index",
+   "S",
+   "atlas.json export=ghidra-sensor-mode2 | Свойства FPS/размера → один из 13 режимов захвата"
+  ],
+  "0x100c487c": [
+   "property_get",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора"
+  ],
+  "0x1014ce4e": [
+   "quality_disabled_callback",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора"
+  ],
+  "0x10255532": [
+   "recorder_config",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора | Конфигурация рекордера: размер/FPS/качество в native namespace"
+  ],
+  "0x1026cb6e": [
+   "record_start_gate",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора | Проверки допуска старта; прохождение не доказывает запись"
+  ],
+  "0x1026ee8e": [
+   "recordable_time_ms",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора | Расчёт доступной длительности в миллисекундах"
+  ],
+  "0x10275b0c": [
+   "movie_capacity_rate_a",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора"
+  ],
+  "0x10275bdc": [
+   "movie_capacity_rate_b",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора"
+  ],
+  "0x10275cb4": [
+   "mode_capacity_rate",
+   "S",
+   "atlas.json export=ghidra-stock"
+  ],
+  "0x10276b42": [
+   "encoder_buffer_layout",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора | Раскладка буферов кодировщика; требует проверки для новой геометрии"
+  ],
+  "0x10276bec": [
+   "encoder_parameters",
+   "S",
+   "atlas.json export=ghidra-stock | Сборка блока кодировщика, +8 max bps, +12 average bps"
+  ],
+  "0x10276caa": [
+   "encoder_setup",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора"
+  ],
+  "0x10277d18": [
+   "mux_setup",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора | Настройка мультиплексора и передача пути файла"
+  ],
+  "0x10291e92": [
+   "service_request_dispatch",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора | Диспетчер запросов сервиса кодека"
+  ],
+  "0x10292a12": [
+   "service_worker",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора | Рабочий обработчик сервиса кодека"
+  ],
+  "0x10292d32": [
+   "encoder_service_submit",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора | Отправка задания сервису кодека"
+  ],
+  "0x103542dc": [
+   "mode_row_index",
+   "S",
+   "atlas.json export=ghidra-stock | Индекс строки параметров видео"
+  ],
+  "0x103543c4": [
+   "mode_row_copy",
+   "S",
+   "atlas.json export=ghidra-stock; baddata-предупреждения декомпилятора | Копирование строки параметров видео (30 × 28 байт)"
+  ],
+  "0x101bbfb4": [
+   "resource_get",
+   "S",
+   "atlas.json export=ghidra-storage; baddata-предупреждения декомпилятора"
+  ],
+  "0x10253028": [
+   "filesystem_attach_candidate",
+   "S",
+   "atlas.json export=ghidra-storage; baddata-предупреждения декомпилятора"
+  ],
+  "0x10274b34": [
+   "storage_phase_0_candidate",
+   "S",
+   "atlas.json export=ghidra-storage; baddata-предупреждения декомпилятора"
+  ],
+  "0x10274b44": [
+   "storage_phase_1_candidate",
+   "S",
+   "atlas.json export=ghidra-storage; baddata-предупреждения декомпилятора"
+  ],
+  "0x10274b60": [
+   "storage_phase_2_candidate",
+   "S",
+   "atlas.json export=ghidra-storage"
+  ],
+  "0x10274b6e": [
+   "storage_phase_3_candidate",
+   "S",
+   "atlas.json export=ghidra-storage; baddata-предупреждения декомпилятора"
+  ],
+  "0x10274bb2": [
+   "block_attach_candidate",
+   "S",
+   "atlas.json export=ghidra-storage; baddata-предупреждения декомпилятора"
+  ],
+  "0x10283f48": [
+   "storage_initialize_candidate",
+   "S",
+   "atlas.json export=ghidra-storage; baddata-предупреждения декомпилятора"
+  ],
+  "0x102a8ce4": [
+   "sd_gpio_initialize_candidate",
+   "S",
+   "atlas.json export=ghidra-storage; baddata-предупреждения декомпилятора"
+  ],
+  "0x102a8e22": [
+   "sd_power_candidate",
+   "S",
+   "atlas.json export=ghidra-storage; baddata-предупреждения декомпилятора"
+  ],
+  "0x10249768": [
+   "filesystem_task_create",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x1024a79c": [
+   "filesystem_init",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x1024a890": [
+   "filesystem_start",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x10252378": [
+   "storage_worker",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x10252a78": [
+   "sd_backend_attach",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x10252c7a": [
+   "sd_backend_presence",
+   "S",
+   "atlas.json export=ghidra-storage-active"
+  ],
+  "0x1026b0fa": [
+   "sd_presence_poll",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x1026b8d8": [
+   "storage_event_task_create",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x1026b93a": [
+   "storage_event_callbacks",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x10330308": [
+   "external_input_irq",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x1033053e": [
+   "external_input_read",
+   "S",
+   "atlas.json export=ghidra-storage-active"
+  ],
+  "0x1052d220": [
+   "storage_lifecycle_create",
+   "S",
+   "atlas.json export=ghidra-storage-active"
+  ],
+  "0x1052d27e": [
+   "storage_lifecycle_init",
+   "S",
+   "atlas.json export=ghidra-storage-active"
+  ],
+  "0x1052d2aa": [
+   "storage_lifecycle_start",
+   "S",
+   "atlas.json export=ghidra-storage-active; baddata-предупреждения декомпилятора"
+  ],
+  "0x1025ca22": [
+   "storage_mount",
+   "S",
+   "atlas.json export=ghidra-storage-mount; baddata-предупреждения декомпилятора"
+  ],
+  "0x1025fab2": [
+   "storage_mount_volume",
+   "S",
+   "atlas.json export=ghidra-storage-mount2; baddata-предупреждения декомпилятора"
+  ],
+  "0x100364b8": [
+   "tk_ter_tsk",
+   "S",
+   "svc #6 0x80060100 fn 0x06 argc 1: = офиц."
+  ],
+  "0x1003606c": [
+   "tk_dis_dsp",
+   "S",
+   "svc #6 0x80070000 fn 0x07 argc 0: = офиц."
+  ],
+  "0x100360bc": [
+   "tk_ena_dsp",
+   "S",
+   "svc #6 0x80080000 fn 0x08 argc 0: = офиц."
+  ],
+  "0x10035e48": [
+   "tk_chg_pri",
+   "S",
+   "svc #6 0x80090200 fn 0x09 argc 2: = офиц."
+  ],
+  "0x1003619c": [
+   "tk_get_tid",
+   "S",
+   "svc #6 0x800d0000 fn 0x0d argc 0: = офиц."
+  ],
+  "0x100362c0": [
+   "tk_ref_tsk",
+   "S",
+   "fn 0x17: T_RTSK-буфер 0x30..0x34 у всех 4 вызовов (гипотеза A); fn 0x17: T_RTSK-буфер 0x30..0x34 у всех 4 вызовов (гипотеза A)"
+  ],
+  "0x10036550": [
+   "tk_wup_tsk",
+   "S",
+   "svc #6 0x801c0100 fn 0x1c argc 1: правило −6 (офиц. 0x80220100)"
+  ],
+  "0x10035fb8": [
+   "tk_cre_sem",
+   "S",
+   "svc #6 0x80220100 fn 0x22 argc 1: правило −6 (офиц. 0x80280100)"
+  ],
+  "0x10052b68": [
+   "tk_del_sem",
+   "S",
+   "svc #6 0x80230100 fn 0x23 argc 1: правило −6 (офиц. 0x80290100)"
+  ],
+  "0x10036384": [
+   "tk_sig_sem",
+   "S",
+   "svc #6 0x80240200 fn 0x24 argc 2: правило −6 (офиц. 0x802a0200)"
+  ],
+  "0x10035f94": [
+   "tk_cre_mtx",
+   "S",
+   "svc #6 0x80270100 fn 0x27 argc 1: правило −6 (офиц. 0x802d0100)"
+  ],
+  "0x10052f20": [
+   "tk_del_flg",
+   "S",
+   "svc #6 0x802d0100 fn 0x2d argc 1: правило −6 (офиц. 0x80330100)"
+  ],
+  "0x10035e98": [
+   "tk_clr_flg",
+   "S",
+   "svc #6 0x802f0200 fn 0x2f argc 2: правило −6 (офиц. 0x80350200)"
+  ],
+  "0x10035f28": [
+   "tk_cre_mbx",
+   "S",
+   "svc #6 0x80320100 fn 0x32 argc 1: правило −6 (офиц. 0x80380100)"
+  ],
+  "0x100363d0": [
+   "tk_snd_mbx",
+   "S",
+   "svc #6 0x80340200 fn 0x34 argc 2: правило −6 (офиц. 0x803a0200)"
+  ],
+  "0x10052218": [
+   "tk_del_mbf",
+   "S",
+   "svc #6 0x80380100 fn 0x38 argc 1: правило −6 (офиц. 0x803e0100)"
+  ],
+  "0x10036310": [
+   "tk_rel_mpl",
+   "S",
+   "svc #6 0x80480200 fn 0x48 argc 2: правило −6 (офиц. 0x804e0200)"
+  ],
+  "0x10036278": [
+   "tk_ref_mpl",
+   "S",
+   "svc #6 0x80490200 fn 0x49 argc 2: правило −6 (офиц. 0x804f0200)"
+  ],
+  "0x10036254": [
+   "tk_ref_mpf",
+   "S",
+   "svc #6 0x804e0200 fn 0x4e argc 2: правило −6 (офиц. 0x80540200)"
+  ],
+  "0x100361c0": [
+   "tk_get_tim",
+   "S",
+   "svc #6 0x80500100 fn 0x50 argc 1: правило −6 (офиц. 0x80560100)"
+  ],
+  "0x10036174": [
+   "tk_get_otm",
+   "S",
+   "svc #6 0x80510100 fn 0x51 argc 1: правило −6 (офиц. 0x80570100)"
+  ],
+  "0x1003641c": [
+   "tk_sta_cyc",
+   "S",
+   "svc #6 0x80550100 fn 0x55 argc 1: правило −6 (офиц. 0x805b0100)"
+  ],
+  "0x10036494": [
+   "tk_stp_cyc",
+   "S",
+   "svc #6 0x80560100 fn 0x56 argc 1: правило −6 (офиц. 0x805c0100)"
+  ],
+  "0x10035ebc": [
+   "tk_cre_alm",
+   "S",
+   "svc #6 0x80580100 fn 0x58 argc 1: правило −6 (офиц. 0x805e0100)"
+  ],
+  "0x1003646c": [
+   "tk_stp_alm",
+   "S",
+   "svc #6 0x805b0100 fn 0x5b argc 1: правило −6 (офиц. 0x80610100)"
+  ],
+  "0x1003629c": [
+   "tk_ref_sys",
+   "S",
+   "svc #6 0x805e0100 fn 0x5e argc 1: правило −6 (офиц. 0x80640100)"
+  ],
+  "0x100363a8": [
+   "tk_slp_tsk",
+   "S",
+   "svc #6 0x801b0100 fn 0x1b argc 1: правило −6 (офиц. 0x80210100)"
+  ],
+  "0x1003652c": [
+   "tk_wai_sem",
+   "S",
+   "svc #6 0x80250300 fn 0x25 argc 3: правило −6 (офиц. 0x802b0300)"
+  ],
+  "0x100361e8": [
+   "tk_loc_mtx",
+   "S",
+   "svc #6 0x80290200 fn 0x29 argc 2: правило −6 (офиц. 0x802f0200)"
+  ],
+  "0x100364e0": [
+   "tk_unl_mtx",
+   "S",
+   "svc #6 0x802a0100 fn 0x2a argc 1: правило −6 (офиц. 0x80300100)"
+  ],
+  "0x10035f04": [
+   "tk_cre_flg",
+   "S",
+   "svc #6 0x802c0100 fn 0x2c argc 1: правило −6 (офиц. 0x80320100)"
+  ],
+  "0x10036504": [
+   "tk_wai_flg",
+   "S",
+   "svc #6 0x80300500 fn 0x30 argc 5: правило −6 (офиц. 0x80360500)"
+  ],
+  "0x1003620c": [
+   "tk_rcv_mbx",
+   "S",
+   "svc #6 0x80350300 fn 0x35 argc 3: правило −6 (офиц. 0x803b0300)"
+  ],
+  "0x10036230": [
+   "tk_ref_mbx",
+   "S",
+   "svc #6 0x80360200 fn 0x36 argc 2: правило −6 (офиц. 0x803c0200)"
+  ],
+  "0x100521f4": [
+   "tk_cre_mbf",
+   "S",
+   "svc #6 0x80370100 fn 0x37 argc 1: правило −6 (офиц. 0x803d0100)"
+  ],
+  "0x100522a8": [
+   "tk_snd_mbf",
+   "S",
+   "svc #6 0x80390400 fn 0x39 argc 4: правило −6 (офиц. 0x803f0400)"
+  ],
+  "0x10052260": [
+   "tk_rcv_mbf",
+   "S",
+   "svc #6 0x803a0300 fn 0x3a argc 3: правило −6 (офиц. 0x80400300)"
+  ],
+  "0x10052284": [
+   "tk_ref_mbf",
+   "S",
+   "svc #6 0x803b0200 fn 0x3b argc 2: правило −6 (офиц. 0x80410200)"
+  ],
+  "0x10036000": [
+   "tk_def_int",
+   "S",
+   "svc #6 0x80430200 fn 0x43 argc 2: правило −6 (офиц. 0x80490200)"
+  ],
+  "0x10035f70": [
+   "tk_cre_mpl",
+   "S",
+   "svc #6 0x80450100 fn 0x45 argc 1: правило −6 (офиц. 0x804b0100)"
+  ],
+  "0x10036150": [
+   "tk_get_mpl",
+   "S",
+   "svc #6 0x80470400 fn 0x47 argc 4: правило −6 (офиц. 0x804d0400)"
+  ],
+  "0x10035f4c": [
+   "tk_cre_mpf",
+   "S",
+   "svc #6 0x804a0100 fn 0x4a argc 1: правило −6 (офиц. 0x80500100)"
+  ],
+  "0x1003612c": [
+   "tk_get_mpf",
+   "S",
+   "svc #6 0x804c0300 fn 0x4c argc 3: правило −6 (офиц. 0x80520300)"
+  ],
+  "0x100362e8": [
+   "tk_rel_mpf",
+   "S",
+   "svc #6 0x804d0200 fn 0x4d argc 2: правило −6 (офиц. 0x80530200)"
+  ],
+  "0x1003635c": [
+   "tk_set_tim",
+   "S",
+   "svc #6 0x804f0100 fn 0x4f argc 1: правило −6 (офиц. 0x80550100)"
+  ],
+  "0x10035ee0": [
+   "tk_cre_cyc",
+   "S",
+   "svc #6 0x80530100 fn 0x53 argc 1: правило −6 (офиц. 0x80590100)"
+  ],
+  "0x10036024": [
+   "tk_del_cyc",
+   "S",
+   "svc #6 0x80540100 fn 0x54 argc 1: правило −6 (офиц. 0x805a0100)"
+  ],
+  "0x100363f4": [
+   "tk_sta_alm",
+   "S",
+   "svc #6 0x805a0200 fn 0x5a argc 2: правило −6 (офиц. 0x80600200)"
+  ],
+  "0x10036108": [
+   "tk_get_cfn",
+   "S",
+   "fn 0x7d: (имя SYSCONF \"TMax*Id\", INT *val, max 3) у всех 10 вызовов; fn 0x7d: (имя SYSCONF \"TMax*Id\", INT *val, max 3) у всех 10 вызовов"
+  ],
+  "0x10172c6a": [
+   "task_create_helper",
+   "S",
+   "stock-хелпер T_CTSK (exinf, attr 0x41, entry, pri, stack 0x2000, имя +0x30); прямых вызовов tk_cre_tsk почти нет — все через него (47 владельцев)"
+  ],
+  "0x101aeea6": [
+   "int_register_helper",
+   "S",
+   "клей tk_def_int(INTID, dispatcher|1); пример mod_init 0x2016: 0x84->0x10268fd2, 0x85->0x10268e78"
+  ],
+  "0x101b0f38": [
+   "task_start_pair_helper",
+   "S",
+   "tk_sta_tsk x2 по сохранённым id DAT_c180ae74/78"
+  ],
+  "0x101b0eca": [
+   "task_create_named_helper",
+   "S",
+   "вариант cre-хелпера; вызывается из 0x10053d40"
+  ],
+  "0x10035ad0": [
+   "thunk_10035ad0_seg_svc_010b",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10035ad4 (вызов из Thumb через b.w)"
+  ],
+  "0x10035af8": [
+   "td_flg_que",
+   "S",
+   "svc #9 0x80220300 = офиц. TDFN_FLG_QUE"
+  ],
+  "0x10035b10": [
+   "td_get_otm",
+   "S",
+   "svc #9 0x801f0200 = офиц. TDFN_GET_OTM"
+  ],
+  "0x10035b28": [
+   "td_get_reg",
+   "S",
+   "svc #9 0x801b0400 = офиц. TDFN_GET_REG"
+  ],
+  "0x10035b40": [
+   "td_hok_dsp",
+   "S",
+   "svc #9 0x802c0100 = офиц. TDFN_HOK_DSP"
+  ],
+  "0x10035b58": [
+   "thunk_10035b58_td_hok_int",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10035b5c (вызов из Thumb через b.w)"
+  ],
+  "0x10035b5c": [
+   "td_hok_int",
+   "S",
+   "svc #9 0x802d0100 = офиц. TDFN_HOK_INT"
+  ],
+  "0x10035b74": [
+   "td_hok_svc",
+   "S",
+   "svc #9 0x802b0100 = офиц. TDFN_HOK_SVC"
+  ],
+  "0x10035b8c": [
+   "td_inf_tsk",
+   "S",
+   "svc #9 0x801a0300 = офиц. TDFN_INF_TSK"
+  ],
+  "0x10035ba4": [
+   "td_lst_alm",
+   "S",
+   "svc #9 0x800b0200 = офиц. TDFN_LST_ALM"
+  ],
+  "0x10035bbc": [
+   "td_lst_cyc",
+   "S",
+   "svc #9 0x800a0200 = офиц. TDFN_LST_CYC"
+  ],
+  "0x10035bd4": [
+   "td_lst_flg",
+   "S",
+   "svc #9 0x80030200 = офиц. TDFN_LST_FLG"
+  ],
+  "0x10035bec": [
+   "td_lst_mbf",
+   "S",
+   "svc #9 0x80060200 = офиц. TDFN_LST_MBF"
+  ],
+  "0x10035c04": [
+   "td_lst_mbx",
+   "S",
+   "svc #9 0x80040200 = офиц. TDFN_LST_MBX"
+  ],
+  "0x10035c1c": [
+   "td_lst_mpf",
+   "S",
+   "svc #9 0x80080200 = офиц. TDFN_LST_MPF"
+  ],
+  "0x10035c34": [
+   "td_lst_mpl",
+   "S",
+   "svc #9 0x80090200 = офиц. TDFN_LST_MPL"
+  ],
+  "0x10035c4c": [
+   "td_lst_mtx",
+   "S",
+   "svc #9 0x80050200 = офиц. TDFN_LST_MTX"
+  ],
+  "0x10035c64": [
+   "td_lst_por",
+   "S",
+   "svc #9 0x80070200 = офиц. TDFN_LST_POR"
+  ],
+  "0x10035c7c": [
+   "td_lst_sem",
+   "S",
+   "svc #9 0x80020200 = офиц. TDFN_LST_SEM"
+  ],
+  "0x10035c94": [
+   "td_lst_tsk",
+   "S",
+   "svc #9 0x80010200 = офиц. TDFN_LST_TSK"
+  ],
+  "0x10035cac": [
+   "td_mbx_que",
+   "S",
+   "svc #9 0x80230300 = офиц. TDFN_MBX_QUE"
+  ],
+  "0x10035cc4": [
+   "td_mpf_que",
+   "S",
+   "svc #9 0x80290300 = офиц. TDFN_MPF_QUE"
+  ],
+  "0x10035cdc": [
+   "td_mpl_que",
+   "S",
+   "svc #9 0x802a0300 = офиц. TDFN_MPL_QUE"
+  ],
+  "0x10035cf4": [
+   "td_mtx_que",
+   "S",
+   "svc #9 0x80240300 = офиц. TDFN_MTX_QUE"
+  ],
+  "0x10035d0c": [
+   "td_ref_alm",
+   "S",
+   "svc #9 0x80160200 = офиц. TDFN_REF_ALM"
+  ],
+  "0x10035d24": [
+   "td_ref_cyc",
+   "S",
+   "svc #9 0x80150200 = офиц. TDFN_REF_CYC"
+  ],
+  "0x10035d3c": [
+   "thunk_10035d3c_td_ref_dsname",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10035d40 (вызов из Thumb через b.w)"
+  ],
+  "0x10035d40": [
+   "td_ref_dsname",
+   "S",
+   "svc #9 0x802e0300 = офиц. TDFN_REF_DSNAME"
+  ],
+  "0x10035d58": [
+   "td_ref_flg",
+   "S",
+   "svc #9 0x800e0200 = офиц. TDFN_REF_FLG"
+  ],
+  "0x10035d70": [
+   "td_ref_mbf",
+   "S",
+   "svc #9 0x80110200 = офиц. TDFN_REF_MBF"
+  ],
+  "0x10035d88": [
+   "td_ref_mbx",
+   "S",
+   "svc #9 0x800f0200 = офиц. TDFN_REF_MBX"
+  ],
+  "0x10035da0": [
+   "td_ref_mpf",
+   "S",
+   "svc #9 0x80130200 = офиц. TDFN_REF_MPF"
+  ],
+  "0x10035db8": [
+   "td_ref_mpl",
+   "S",
+   "svc #9 0x80140200 = офиц. TDFN_REF_MPL"
+  ],
+  "0x10035dd0": [
+   "td_ref_mtx",
+   "S",
+   "svc #9 0x80100200 = офиц. TDFN_REF_MTX"
+  ],
+  "0x10035de8": [
+   "td_ref_sem",
+   "S",
+   "svc #9 0x800d0200 = офиц. TDFN_REF_SEM"
+  ],
+  "0x10035e00": [
+   "td_ref_sys",
+   "S",
+   "svc #9 0x801d0100 = офиц. TDFN_REF_SYS"
+  ],
+  "0x10035e18": [
+   "td_ref_tsk",
+   "S",
+   "svc #9 0x80180200 = офиц. TDFN_REF_TSK"
+  ],
+  "0x10035e30": [
+   "td_sem_que",
+   "S",
+   "svc #9 0x80210300 = офиц. TDFN_SEM_QUE"
+  ],
+  "0x10035e6c": [
+   "thunk_10035e6c_tk_chg_slt",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10035e70 (вызов из Thumb через b.w)"
+  ],
+  "0x10035e94": [
+   "thunk_10035e94_tk_clr_flg",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10035e98 (вызов из Thumb через b.w)"
+  ],
+  "0x10036090": [
+   "thunk_10036090_tk_dly_tsk",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10036094 (вызов из Thumb через b.w)"
+  ],
+  "0x100360b8": [
+   "thunk_100360b8_tk_ena_dsp",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x100360bc (вызов из Thumb через b.w)"
+  ],
+  "0x100360e0": [
+   "thunk_100360e0_tk_ext_tsk",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x100360e4 (вызов из Thumb через b.w)"
+  ],
+  "0x10036198": [
+   "thunk_10036198_tk_get_tid",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x1003619c (вызов из Thumb через b.w)"
+  ],
+  "0x100361e4": [
+   "thunk_100361e4_tk_loc_mtx",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x100361e8 (вызов из Thumb через b.w)"
+  ],
+  "0x100362e4": [
+   "thunk_100362e4_tk_rel_mpf",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x100362e8 (вызов из Thumb через b.w)"
+  ],
+  "0x1003630c": [
+   "thunk_1003630c_tk_rel_mpl",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10036310 (вызов из Thumb через b.w)"
+  ],
+  "0x10036380": [
+   "thunk_10036380_tk_sig_sem",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10036384 (вызов из Thumb через b.w)"
+  ],
+  "0x100363cc": [
+   "thunk_100363cc_tk_snd_mbx",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x100363d0 (вызов из Thumb через b.w)"
+  ],
+  "0x10036418": [
+   "thunk_10036418_tk_sta_cyc",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x1003641c (вызов из Thumb через b.w)"
+  ],
+  "0x10036440": [
+   "thunk_10036440_tk_sta_tsk",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10036444 (вызов из Thumb через b.w)"
+  ],
+  "0x10036468": [
+   "thunk_10036468_tk_stp_alm",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x1003646c (вызов из Thumb через b.w)"
+  ],
+  "0x10036490": [
+   "thunk_10036490_tk_stp_cyc",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x10036494 (вызов из Thumb через b.w)"
+  ],
+  "0x100364dc": [
+   "thunk_100364dc_tk_unl_mtx",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x100364e0 (вызов из Thumb через b.w)"
+  ],
+  "0x10036528": [
+   "thunk_10036528_tk_wai_sem",
+   "S",
+   "Thumb `bx pc; nop` -> ARM 0x1003652c (вызов из Thumb через b.w)"
+  ],
+  "0x10052180": [
+   "tm_monitor",
+   "S",
+   "svc #4 ip=0"
+  ],
+  "0x10052194": [
+   "tm_putchar",
+   "S",
+   "svc #4 ip=2"
+  ],
+  "0x100521a8": [
+   "tm_putstring",
+   "S",
+   "svc #4 ip=4"
+  ],
+  "0x100521bc": [
+   "tm_exit",
+   "S",
+   "svc #4 ip=9"
+  ],
+  "0x10173136": [
+   "nk_evf_create",
+   "S",
+   "клей Nikon (obj, iflgptn, fifo, name): T_CFLG{0, TA_WMUL|(fifo==1?TFIFO:TPRI)|TA_ONAME?, iflgptn, -, name@+0x10} -> tk_cre_flg, obj->id"
+  ],
+  "0x1017318e": [
+   "nk_evf_wait_or",
+   "S",
+   "клей Nikon (obj, ptn, p_flgptn) TWF_ORW, TMO_FEVR; return 1"
+  ],
+  "0x101731ac": [
+   "nk_evf_wait_or_clr",
+   "S",
+   "клей Nikon (obj, ptn, p_flgptn) TWF_ORW|TWF_BITCLR, TMO_FEVR; return 1"
+  ],
+  "0x101731ea": [
+   "nk_evf_twait_or_clr",
+   "S",
+   "клей Nikon (obj, ptn, p_flgptn, tmout) TWF_ORW|TWF_BITCLR; return ercd==E_OK"
+  ],
+  "0x1017320a": [
+   "nk_evf_wait_and",
+   "S",
+   "клей Nikon (obj, ptn, p_flgptn) TWF_ANDW, TMO_FEVR; return 1"
+  ],
+  "0x10173228": [
+   "nk_evf_wait_and_clr",
+   "S",
+   "клей Nikon (obj, ptn, p_flgptn) TWF_ANDW|TWF_BITCLR, TMO_FEVR; return 1"
+  ],
+  "0x10173246": [
+   "nk_evf_twait_and",
+   "S",
+   "клей Nikon (obj, ptn, p_flgptn, tmout) TWF_ANDW; return ercd==E_OK"
+  ],
+  "0x10173266": [
+   "nk_evf_twait_and_clr",
+   "S",
+   "клей Nikon (obj, ptn, p_flgptn, tmout) TWF_ANDW|TWF_BITCLR; return ercd==E_OK"
+  ]
+ },
+ "objects": {
+  "0xc1d36c40": [
+   "evflag_0x2016",
+   "S",
+   "T-Kernel eventflag блока 0x2016"
+  ],
+  "0xc1d53788": [
+   "evflag_disvd00",
+   "S",
+   "DisSvD00 — HDMI hotplug/EDID"
+  ],
+  "0xc255903c": [
+   "evflag_capture_0x20",
+   "S",
+   "bit 0x20 <- msg 0x4190006"
+  ],
+  "0xc1d8811c": [
+   "impmipu0_handle",
+   "S",
+   "задача 0x100e215c"
+  ],
+  "0xc1d88288": [
+   "impmipu1_handle",
+   "S",
+   "задача 0x100e2050"
+  ],
+  "0xc180afc0": [
+   "imp_ctx",
+   "S",
+   "контекст IMP-сервиса"
+  ],
+  "0xc180afd8": [
+   "imp_dual_ack0",
+   "S",
+   ""
+  ],
+  "0xc180afec": [
+   "imp_dual_ack1",
+   "S",
+   ""
+  ],
+  "0xc180afe0": [
+   "imp_busy_dual",
+   "S",
+   "-> msg 0x42180808"
+  ],
+  "0xc18faf34": [
+   "sensor_ctx",
+   "S",
+   "[+0x14] драйвер-блоб, [+0x18] blob2"
+  ],
+  "0xc18fae0c": [
+   "sensor_req_ctx",
+   "S",
+   "[0] request type"
+  ],
+  "0xc1d36c4c": [
+   "disp_ring_0x2016",
+   "S",
+   "кольцо 0x80-байт копий"
+  ],
+  "0xc1801500": [
+   "disp_manager_0x2016",
+   "S",
+   ""
+  ],
+  "0xc18db25c": [
+   "fsm_fe",
+   "S",
+   "строка 4 ждёт событие 2/6"
+  ],
+  "0xc233f2e0": [
+   "capture_queue3",
+   "S",
+   "очередь третьей ступени"
+  ],
+  "0xc261de14": [
+   "capture_inflight",
+   "S",
+   "счётчик in-flight"
+  ],
+  "0xc261dd58": [
+   "capture_delayed_stop_flag",
+   "S",
+   ""
+  ],
+  "0xc29250f4": [
+   "ptp_runtime_registry",
+   "S",
+   "12-байтовые записи"
+  ],
+  "0xc18e9750": [
+   "ptp_session_ctx",
+   "S",
+   "+0xc буфер приёма"
+  ],
+  "0xc18eb3d8": [
+   "ptp_precondition_data",
+   "S",
+   "DAT_c18eb3d8"
+  ],
+  "0xc1801514": [
+   "disp_post_target",
+   "S",
+   "6 байт"
+  ],
+  "0xc18fb598": [
+   "kept_data_cb_slot",
+   "S",
+   ""
+  ]
+ },
+ "registers": {
+  "0x2c000000": [
+   "GIC",
+   "Q",
+   "num-irq 256 [Q]"
+  ],
+  "0x2c0a0800": [
+   "SENSOR_CH8_DATA",
+   "S",
+   "serial ch8 данные; формат 0x81,addr_hi,addr_lo,data..."
+  ],
+  "0x20060000": [
+   "CAPTURE_BASE",
+   "S",
+   "0x20060000-0x2006ffff"
+  ],
+  "0x20065000": [
+   "SDES",
+   "Q",
+   "..0x2006550c; 0x20065504=0x8000 (режим 2) [Q]"
+  ],
+  "0x20061230": [
+   "TG",
+   "S",
+   "..0x2006128c; 0x2006123c строки"
+  ],
+  "0x20068500": [
+   "RAW",
+   "S",
+   "..0x2006851c; 0x2006850c размер WxH"
+  ],
+  "0x2006a25c": [
+   "CAP_STATS",
+   "S",
+   "..0x2006a264"
+  ],
+  "0x20069000": [
+   "RESIZER",
+   "S",
+   "..0x20069efc"
+  ],
+  "0x20069a00": [
+   "OUT_CHANNEL",
+   "S",
+   "stride 0x20069a08; 4K: 4000px stride 6000, слоты 0x82800000 шаг 0x11a8000"
+  ],
+  "0x20069300": [
+   "CHANNEL2",
+   "S",
+   "слоты 0x87cb1400 шаг 0x353a00"
+  ],
+  "0x20380000": [
+   "IMP0",
+   "S",
+   "+0x40000 шаг"
+  ],
+  "0x203c0000": [
+   "IMP1",
+   "S",
+   ""
+  ],
+  "0x20160414": [
+   "DISP_SUB_STATUS",
+   "S",
+   "0x2016"
+  ],
+  "0x201605c0": [
+   "DISP_MASTER_CAUSE",
+   "S",
+   "0x2016; INT132"
+  ],
+  "0x2017f810": [
+   "DISP_CMD1",
+   "S",
+   ""
+  ],
+  "0x2017f850": [
+   "DISP_CMD2",
+   "S111",
+   "команда 0x11 = FUN_102696b6 — МЁРТВЫЙ код [S/Q S111]"
+  ],
+  "0x2017f8c0": [
+   "DISP_RESP1",
+   "S",
+   ""
+  ],
+  "0x2017f8c4": [
+   "DISP_RESP2",
+   "S",
+   ""
+  ],
+  "0x24070e00": [
+   "ENC_WIDTH",
+   "Q/U",
+   "= 0x8000|W [Q/U]"
+  ],
+  "0x24070c80": [
+   "ENC_MB_COUNT",
+   "Q/U",
+   "= (W/16)*(H/16) [Q/U]"
+  ],
+  "0x20100220": [
+   "DETECTION_RECTS",
+   "S",
+   "4 прямоугольника .."
+  ],
+  "0x20068210": [
+   "CAP_STATUS",
+   "S",
+   ""
+  ],
+  "0x20068140": [
+   "CAP_STATUS2",
+   "S",
+   ""
+  ],
+  "0x20069d00": [
+   "RSZ_IN",
+   "S",
+   "<<16"
+  ],
+  "0x20069e70": [
+   "RSZ_WIDTHS",
+   "S",
+   "out W | in W"
+  ],
+  "0x20069e78": [
+   "RSZ_IN_H",
+   "S",
+   ""
+  ],
+  "0x20069ed4": [
+   "RSZ_OUT_H",
+   "S",
+   ""
+  ],
+  "0x20069ee8": [
+   "RSZ_PHASE_A",
+   "S",
+   "a<<16|num"
+  ],
+  "0x20069eec": [
+   "RSZ_PHASE_B",
+   "S",
+   "b<<16|den<<1|flag"
+  ],
+  "0x20069548": [
+   "RSZ_ROW_COUNT",
+   "S",
+   ""
+  ],
+  "0x2006953c": [
+   "RSZ_FRAME_SIZE",
+   "S",
+   "= out W*H*1.5"
+  ],
+  "0x20069518": [
+   "RSZ_WIDTH16",
+   "S",
+   "W<<16"
+  ],
+  "0x20069208": [
+   "RSZ_SIZE1",
+   "S",
+   ""
+  ],
+  "0x2006920c": [
+   "RSZ_SIZE2",
+   "S",
+   ""
+  ],
+  "0x20069a08": [
+   "OUT_STRIDE",
+   "S",
+   ""
+  ],
+  "0x2404xxxx": [
+   "LUT",
+   "S",
+   "тон-таблицы пиксельного движка"
+  ]
+ },
+ "messages": {
+  "0x42180802": "IMP job setup",
+  "0x42180803": "IMP job: done — успешное завершение (imp_run) [S]",
+  "0x42180806": "IMP job: abort/стоп с уведомлением (imp_run) [S]",
+  "0x42180808": "IMP busy-dual",
+  "0x4218080b": "IMP job: fatal/error после него imp_reset+ре-иниц (imp_run) [S]",
+  "0x43100008": "buffer-size query",
+  "0x43100009": "buffer-size query2",
+  "0x4190006": "кадры/capture FSM (bit 0x20 evflag 0xc255903c)",
+  "0x4190008": "кадр завершён",
+  "0x419000c": "FSM 4->5",
+  "0x4180041": "диспетчер capture",
+  "0x41a0041": "диспетчер capture2",
+  "0x41082800": "бэкенд статуса",
+  "0x42180810": "IMP job: acquire — запрос задачи (imp_acquire 0x100e211a) [S]",
+  "0x42180804": "IMP job: start — команда запуска конвейера (imp_run 0x100e1718) [S]"
+ },
+ "ptp_ops": {
+  "0x94FD": "debug no-data",
+  "0x94FE": "debug write",
+  "0x94FF": "debug read"
+ }
+}

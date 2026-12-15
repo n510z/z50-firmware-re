@@ -1,0 +1,127 @@
+records 125/510, dropped when full 0, over the per-hook limit 988
+calls per hook: power_transition 4, power_sm 5, appctl_request 6, appctl_message 42, appctl_continue 1, mcu_family1_receive 7, power_st18 1, power_st14 1, display_layer1 1, open_menu 2, ui_42060000 1036, appctl_slot54 6, ui_42061007 1
+   1  ui_42061007          from 0x1052d29f  sp 0xc4fa0560  r0 0x32 r1 0x5 r2 0x0
+   2  power_transition     from 0x1005d08b  sp 0xc4fa0550  state 255 -> 0  enter args 0x0 0x0
+   3  mcu_family1_receive  from 0x1005932d  sp 0xc5070ba8  body 0a0000003c4b55c2000000000000000000000000000000000000000000000000
+   4  mcu_family1_receive  from 0x1005932d  sp 0xc5070ba8  body 0b000000504b55c2000000000000000000000000000000000000000000000000
+   5  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x02000000 payload 02000403000000000800000000000000
+   6  power_st14           from 0x1005ced1  sp 0xc515a7c0  msg 00000000080000000000000001000000
+   7  appctl_request       from 0x1006ba4d  sp 0xc515a7a8  event 3 arg 0xc515a7a8
+   8  appctl_slot54        from 0x1006ba4d  sp 0xc515a7a8  event 3 arg 0xc515a7a8
+   9  power_sm             from 0x1006ba4d  sp 0xc515a7a8  event 3 arg 0xc515a7a8
+  10  mcu_family1_receive  from 0x1005932d  sp 0xc5070ba8  body 0e00000065a48dc1000000000000000000000000000000000000000000000000
+  11  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  12  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000001 payload 01000000000000000000000000000000
+  13  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000002 payload 00000200000000000000000000000000
+  14  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  15  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  16  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000002 payload 00800000000000000000000000000000
+  17  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x01000000 payload 01000000000000000000000000000000
+  18  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x01000000 payload 01000000020000000000000000000000
+  19  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x01000000 payload 01000000030000000000000000000000
+  20  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x01000000 payload 01000000040000000000000000000000
+  21  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x01000000 payload 01000000010000000000000000000000
+  22  open_menu            from 0x100e61ff  sp 0xc515a790  r0 0xc1824df8 r1 0x0 r2 0x0
+  23  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x01000001 payload 02000000000000000000000000000000
+  24  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x08000000 payload 00000000000000000000000000000000
+  25  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  26  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  27  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  28  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x02000002 payload 00000000000000000000000000000000
+  29  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  30  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  31  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  32  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  33  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  34  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x02000003 payload 01000000000000000000000000000000
+  35  appctl_continue      from 0x1005eba1  sp 0xc5160788  arg 0x0 (posts APPCTL 0x02000001)
+  36  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x02000001 payload 00000000000000000000000000000000
+  37  power_st18           from 0x1005ced1  sp 0xc515a7c0  obj+0xe0 = 2
+  38  appctl_request       from 0x1006bb0b  sp 0xc515a7a0  event 1 arg 0x0
+  39  appctl_slot54        from 0x1006bb0b  sp 0xc515a7a0  event 1 arg 0x0
+  40  power_sm             from 0x1006bb0b  sp 0xc515a7a0  event 1 arg 0x0
+  41  power_transition     from 0x1006bb0b  sp 0xc515a7a0  state 0 -> 1  enter args 0x0 0x0
+  42  appctl_request       from 0x1006bb0b  sp 0xc515a7a0  event 1 arg 0x0
+  43  appctl_slot54        from 0x1006bb0b  sp 0xc515a7a0  event 1 arg 0x0
+  44  appctl_request       from 0x1006ae05  sp 0xc515a730  event 8 arg 0x1
+  45  appctl_slot54        from 0x1006ae05  sp 0xc515a730  event 8 arg 0x1
+  46  power_sm             from 0x1006ae05  sp 0xc515a730  event 8 arg 0x1
+  47  power_transition     from 0x1006ae05  sp 0xc515a730  state 1 -> 2  enter args 0x0 0x1
+  48  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  49  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x04000001 payload 00000000000000000000000000000000
+  50  appctl_request       from 0x1006bce5  sp 0xc515a7b0  event 1 arg 0x0
+  51  appctl_slot54        from 0x1006bce5  sp 0xc515a7b0  event 1 arg 0x0
+  52  power_sm             from 0x1006bce5  sp 0xc515a7b0  event 1 arg 0x0
+  53  power_transition     from 0x1006bce5  sp 0xc515a7b0  state 2 -> 4  enter args 0x0 0x0
+  54  appctl_request       from 0x1006bce5  sp 0xc515a7b0  event 1 arg 0x0
+  55  appctl_slot54        from 0x1006bce5  sp 0xc515a7b0  event 1 arg 0x0
+  56  power_sm             from 0x1006bce5  sp 0xc515a7b0  event 1 arg 0x0
+  57  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  58  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x01000003 payload 04000000030000000000000000000000
+  59  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x01000002 payload 03000000000000000000000000000000
+  60  open_menu            from 0x100e61ff  sp 0xc515a790  r0 0xc1824ef8 r1 0x0 r2 0x60000013
+  61  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x01000001 payload 02000000030000000000000000000000
+  62  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000001 payload 00000000000000000000000000000000
+  63  display_layer1       from 0x10249755  sp 0xc5073fe8  r0 0xc51add20 r1 0x2 r2 0x1024ce61
+  64  ui_42060000          from 0x1038f713  sp 0xc51add38  r0 0x1 r1 0x0 r2 0xc1d6020c
+  65  ui_42060000          from 0x1038f713  sp 0xc51add38  r0 0x1 r1 0x1 r2 0xc1d61028
+  66  ui_42060000          from 0x1038f713  sp 0xc51add38  r0 0x1 r1 0x2 r2 0xc1f140c4
+  67  ui_42060000          from 0x1038f713  sp 0xc51adbe0  r0 0x1 r1 0x1 r2 0xc1d614dc
+  68  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x08000000 payload 09000000000000000000000000000000
+  69  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+  70  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  71  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+  72  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x02000004 payload 00000000000000000000000000000000
+  73  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+  74  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  75  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+  76  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+  77  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  78  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+  79  ui_42060000          from 0x1038f713  sp 0xc51adba0  r0 0x1 r1 0x1 r2 0xc1d614dc
+  80  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  81  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+  82  ui_42060000          from 0x1038f713  sp 0xc51adba0  r0 0x1 r1 0x1 r2 0xc1d614dc
+  83  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  84  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+  85  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+  86  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  87  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+  88  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+  89  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  90  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+  91  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+  92  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  93  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+  94  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+  95  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  96  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+  97  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+  98  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+  99  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+ 100  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+ 101  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+ 102  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+ 103  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+ 104  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+ 105  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+ 106  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+ 107  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+ 108  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+ 109  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+ 110  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+ 111  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+ 112  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d614dc
+ 113  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61990
+ 114  ui_42060000          from 0x1038f713  sp 0xc51adb78  r0 0x1 r1 0x1 r2 0xc1d61028
+ 115  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000001 payload 01000000000000000000000000000000
+ 116  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000002 payload 02000000000000000000000000000000
+ 117  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+ 118  mcu_family1_receive  from 0x1005932d  sp 0xc5070ba8  body 1000000000000000000000000000000000000000000000000000000000000000
+ 119  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000002 payload 01000000000000000000000000000000
+ 120  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x09000002 payload 61454d10000000000000000000000000
+ 121  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x06000000 payload 00000000000000000000000000000000
+ 122  appctl_message       from 0x1011005d  sp 0xc515a800  message 0x09000003 payload 00000000000000000000000000000000
+ 123  mcu_family1_receive  from 0x1005932d  sp 0xc5070ba8  body 1000000000000000000000000000000000000000000000000000000000000000
+ 124  mcu_family1_receive  from 0x1005932d  sp 0xc5070ba8  body 1000000000000000000000000000000000000000000000000000000000000000
+ 125  mcu_family1_receive  from 0x1005932d  sp 0xc5070ba8  body 1000000000000000000000000000000000000000000000000000000000000000

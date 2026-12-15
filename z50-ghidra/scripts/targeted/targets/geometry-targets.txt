@@ -1,0 +1,30 @@
+# Functions holding sensor-geometry immediates (5600/3728/5568/3712/3128/3144/3918...), stock Z50 C2.60.
+# Entries are nearest preceding PUSH from a movw/cmp hit; names are research labels, not Nikon names.
+0x1017fc29 geom_mode_size_1017fc28
+0x1017fc95 geom_1017fc94
+0x1017fd1d geom_1017fd1c
+0x1017fdb5 geom_1017fdb4
+0x1017ff99 geom_1017ff98
+0x1017f16f geom_1017f16e
+0x1006dad5 geom_1006dad4
+0x100cbba1 geom_100cbba0
+0x101238fd geom_101238fc
+0x101244ab geom_101244aa
+0x10082de3 geom_10082de2
+0x1008c59b geom_1008c59a
+0x10190ddf geom_10190dde
+0x101ec421 geom_101ec420
+0x101efb2b geom_101efb2a
+0x1025b6fd geom_1025b6fc
+0x1025bcc3 geom_1025bcc2
+0x102b8e5f geom_102b8e5e
+0x102b9095 geom_102b9094
+0x102bf7d1 geom_regs_102bf7d0
+0x10300461 geom_10300460
+0x10300c61 geom_10300c60
+0x10301caf geom_10301cae
+0x10363d7f geom_10363d7e
+0x103fc325 geom_103fc324
+0x103ff05f geom_103ff05e
+0x1044465f geom_1044465e
+0x1049afff geom_1049affe

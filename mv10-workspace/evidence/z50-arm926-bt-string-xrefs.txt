@@ -1,0 +1,16 @@
+# ARM926 blob string xrefs (runtime addresses, blob base 0xC1000000)
+PSM Registered %04x.                          str 0xc10714a0  literal@ -
+L2Cap_FreeChannel(                            str 0xc106ae12  literal@ -
+AllocChannel() localCid                       str 0xc1078b84  literal@ 0xc1079508
+SDP_Query() returned                          str 0xc1057cb4  literal@ -
+CAM_Inquiry(%d, %d) return                    str 0xc101c348  literal@ -
+Pairing OK                                    str 0xc101aa36  literal@ -
+Invalid SSP Event                             str 0xc1022712  literal@ -
+SPP_Open                                      str 0xc105819c  literal@ -
+CAM_GATTC_NOTIFY_UPDATE                       str 0xc102cfa8  literal@ -
+CAM_LE_SCAN_REPORT                            str 0xc102cec8  literal@ -
+Indicating event to SMP pairing handler       str 0xc105b270  literal@ -
+BTE_TYPE_BASE_HCITRANSPORT                    str 0xc1048ac8  literal@ -
+BCM4345C0_003.001.025.0187.0364               str 0xc110cf94  literal@ 0xc10d8d1c
+A926_COM_RX                                   not in blob (image 0x10552396)
+A926_COM_TX                                   not in blob (image 0x105523b6)

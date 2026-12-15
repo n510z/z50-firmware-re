@@ -1,0 +1,25 @@
+path	bytes	date	first comment	non-stdlib imports	flags
+boot_scan.py	994	2026-11-17		capstone	
+build_fix3.py	3029	2026-11-17	PLL init 0x04281000	keystone	USERPATH FWREF
+build_inventory_2026-11-20.py	26000	2026-11-20	Build INVENTORY-2026-11-20.md from GitHub search JSON (pages 1-3, 50/page).		
+build_step2.py	4409	2026-11-17	Build SAPPSTP2.BIN — incremental diagnostic: DDR init + copy test + MMU test.	keystone	USERPATH
+build_step4.py	5321	2026-11-17	Build SAPPSTP4.BIN — SAPPSTEP prefix + copy + PATCH + MMU + jump.	keystone	USERPATH
+build_stp6.py	6131	2026-11-17	Build SAPPSTP6.BIN - the COMPLETE recovery SAPP.	keystone	USERPATH
+build_v1_lcd.py	4764	2026-11-17	Build 3 recovery variants:	keystone	USERPATH FWREF
+egdis.py	1231	2026-11-17	Disassemble EG1630WE regions (VA=file+0x10020000).	capstone	USERPATH FWREF
+flow.py	4229	2026-11-17	try 4 bytes for arm; thumb 2 then 4	capstone	USERPATH
+lin.py	457	2026-11-17		capstone	USERPATH
+parse_pdaf_032.py	3469	2026-11-20	Оффлайн-разбор NVRAM-элементов 0x32 (источник позиций PDAF) и 0x23 (параметры)		USERPATH
+ptrscan.py	736	2026-11-17			USERPATH
+xref.py	1729	2026-11-17	format: %06x %-4s %-12s %s  -> addr mode bytes "mnem ops		USERPATH
+afcmp/cmp.py	1100	2026-11-20			FWREF
+exemu/decode_tables.py	2666	2026-11-17	Decode runtime pin tables from ram-dump.bin (EX1630 02.10.00 emulated boot).		
+exemu/poweron_test.py	5118	2026-11-17	Drive the EX1630 firmware to RTOS idle, then synthetically invoke the PowMgCyc power-on (0x0802E0DC) and power-off (0x0802E1D0) handlers to capture GPIO writes.	unicorn	
+exemu/probe_uc.py	1583	2026-11-17	ldr r0,=0x40000100 ; ldr r1,[r0] ; str r1,[r0,#4] ; wfi ; bkpt	unicorn	
+exemu/run_ex1630.py	29237	2026-11-17	Emulate Nikon Z50 EX-MCU firmware ex1630_021000.bi (STM32F407-class Cortex-M4F) on Unicorn.	unicorn	USERPATH
+exemu2/ex_feed.py	7548	2026-11-17	Feed SoC frames into the emulated EX MCU (USART2 RX) and watch:	run_ex1630, unicorn	
+research-fwupd-2026-11-20/adr_scan.py	1647	2026-11-20	Scan DSC BootLoader (ARM) for PC-relative string references (ADR = add/sub rd, pc, #imm)	capstone	USERPATH
+research-fwupd-2026-11-20/gate_disasm.py	673	2026-11-20	reset entry path 0x12650..; doc19 cites 0x126B4 checking port7 bit9 @0x0428201C	capstone	USERPATH
+research-fwupd-2026-11-20/gate_disasm2.py	557	2026-11-20		capstone	USERPATH
+research-fwupd-2026-11-20/strings_scan.py	914	2026-11-20		capstone	USERPATH
+research-fwupd-2026-11-20/z50_container_check.py	3888	2026-11-20	Verify Z50 container structure, module CRCs, and test the K8/header-digest hypothesis.		USERPATH FWREF

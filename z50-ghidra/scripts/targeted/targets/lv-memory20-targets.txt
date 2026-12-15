@@ -1,0 +1,15 @@
+# Step 20: disassembly-confirmed Z50 image memory and sensor serial builders.
+0x1012177b image_memory_init
+0x1041178b image_memory_checkpoint
+0x101276eb image_buffer_allocate
+0x101222e3 image_buffer_size
+0x10109829 capture_power_sequence
+0x10109cd9 capture_power_start
+0x1011a85f sensor_command_select
+0x1006982d serial_transfer
+0x1014798b capture_memory_request
+0x101209c1 sensor_sequence_send
+0x1018bacd sensor_spi_write
+0x1018bb83 sensor_spi_read
+0x101db7cf resource_pointer
+0x101db3d7 resource_load

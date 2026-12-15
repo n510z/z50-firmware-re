@@ -1,0 +1,661 @@
+{
+  "sha256": "62c9d9ecd5db187456af72249aeef80b4f5e79e936c836f000d720a8c539efc2",
+  "mode8_nodes": [
+    {
+      "index": 0,
+      "address": "0xc18b29e0",
+      "type": 0,
+      "channel_initial": 0,
+      "node_id": 1,
+      "links": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b1f18"
+    },
+    {
+      "index": 1,
+      "address": "0xc18b29f0",
+      "type": 5,
+      "channel_initial": 0,
+      "node_id": 2,
+      "links": [
+        1,
+        0,
+        0,
+        0,
+        3,
+        21,
+        0,
+        0
+      ],
+      "state": "0xc18b1f58"
+    },
+    {
+      "index": 2,
+      "address": "0xc18b2a00",
+      "type": 9,
+      "channel_initial": 0,
+      "node_id": 3,
+      "links": [
+        2,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b20e8"
+    },
+    {
+      "index": 3,
+      "address": "0xc18b2a10",
+      "type": 2,
+      "channel_initial": 0,
+      "node_id": 4,
+      "links": [
+        3,
+        0,
+        0,
+        0,
+        5,
+        8,
+        0,
+        0
+      ],
+      "state": "0x0"
+    },
+    {
+      "index": 4,
+      "address": "0xc18b2a20",
+      "type": 11,
+      "channel_initial": 0,
+      "node_id": 8,
+      "links": [
+        4,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2170"
+    },
+    {
+      "index": 5,
+      "address": "0xc18b2a30",
+      "type": 1,
+      "channel_initial": 0,
+      "node_id": 9,
+      "links": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2210"
+    },
+    {
+      "index": 6,
+      "address": "0xc18b2a40",
+      "type": 8,
+      "channel_initial": 0,
+      "node_id": 10,
+      "links": [
+        9,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2268"
+    },
+    {
+      "index": 7,
+      "address": "0xc18b2a50",
+      "type": 8,
+      "channel_initial": 0,
+      "node_id": 11,
+      "links": [
+        9,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2308"
+    },
+    {
+      "index": 8,
+      "address": "0xc18b2a60",
+      "type": 8,
+      "channel_initial": 0,
+      "node_id": 12,
+      "links": [
+        9,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0
+      ],
+      "state": "0xc18b23a8"
+    },
+    {
+      "index": 9,
+      "address": "0xc18b2a70",
+      "type": 17,
+      "channel_initial": 0,
+      "node_id": 5,
+      "links": [
+        4,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2428"
+    },
+    {
+      "index": 10,
+      "address": "0xc18b2a80",
+      "type": 3,
+      "channel_initial": 0,
+      "node_id": 13,
+      "links": [
+        12,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      "state": "0x0"
+    },
+    {
+      "index": 11,
+      "address": "0xc18b2a90",
+      "type": 10,
+      "channel_initial": 0,
+      "node_id": 6,
+      "links": [
+        5,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b24a0"
+    },
+    {
+      "index": 12,
+      "address": "0xc18b2aa0",
+      "type": 10,
+      "channel_initial": 0,
+      "node_id": 14,
+      "links": [
+        10,
+        0,
+        0,
+        0,
+        17,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2540"
+    },
+    {
+      "index": 13,
+      "address": "0xc18b2ab0",
+      "type": 10,
+      "channel_initial": 0,
+      "node_id": 15,
+      "links": [
+        11,
+        0,
+        0,
+        0,
+        18,
+        20,
+        0,
+        0
+      ],
+      "state": "0xc18b25e0"
+    },
+    {
+      "index": 14,
+      "address": "0xc18b2ac0",
+      "type": 10,
+      "channel_initial": 0,
+      "node_id": 16,
+      "links": [
+        13,
+        0,
+        0,
+        0,
+        19,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2680"
+    },
+    {
+      "index": 15,
+      "address": "0xc18b2ad0",
+      "type": 0,
+      "channel_initial": 0,
+      "node_id": 7,
+      "links": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2720"
+    },
+    {
+      "index": 16,
+      "address": "0xc18b2ae0",
+      "type": 0,
+      "channel_initial": 0,
+      "node_id": 17,
+      "links": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2760"
+    },
+    {
+      "index": 17,
+      "address": "0xc18b2af0",
+      "type": 0,
+      "channel_initial": 0,
+      "node_id": 18,
+      "links": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b27a0"
+    },
+    {
+      "index": 18,
+      "address": "0xc18b2b00",
+      "type": 0,
+      "channel_initial": 0,
+      "node_id": 19,
+      "links": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b27e0"
+    },
+    {
+      "index": 19,
+      "address": "0xc18b2b10",
+      "type": 18,
+      "channel_initial": 0,
+      "node_id": 20,
+      "links": [
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2820"
+    },
+    {
+      "index": 20,
+      "address": "0xc18b2b20",
+      "type": 9,
+      "channel_initial": 0,
+      "node_id": 21,
+      "links": [
+        2,
+        0,
+        0,
+        0,
+        22,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2878"
+    },
+    {
+      "index": 21,
+      "address": "0xc18b2b30",
+      "type": 10,
+      "channel_initial": 0,
+      "node_id": 22,
+      "links": [
+        21,
+        0,
+        0,
+        0,
+        23,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b2900"
+    },
+    {
+      "index": 22,
+      "address": "0xc18b2b40",
+      "type": 0,
+      "channel_initial": 0,
+      "node_id": 23,
+      "links": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": "0xc18b29a0"
+    }
+  ],
+  "type0_resources": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      11,
+      0,
+      0,
+      0
+    ],
+    [
+      12,
+      0,
+      0,
+      0
+    ],
+    [
+      13,
+      0,
+      0,
+      0
+    ],
+    [
+      14,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      0,
+      0,
+      0
+    ]
+  ],
+  "dispatch": [
+    [
+      0,
+      269349401
+    ],
+    [
+      1,
+      269349423
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      269352633
+    ],
+    [
+      5,
+      269352999
+    ],
+    [
+      6,
+      269352999
+    ],
+    [
+      7,
+      269353179
+    ],
+    [
+      8,
+      269353795
+    ],
+    [
+      9,
+      269354539
+    ],
+    [
+      10,
+      269355529
+    ],
+    [
+      11,
+      269356193
+    ],
+    [
+      12,
+      269356499
+    ],
+    [
+      13,
+      269356761
+    ],
+    [
+      14,
+      269357061
+    ],
+    [
+      15,
+      269357335
+    ],
+    [
+      16,
+      269357697
+    ],
+    [
+      17,
+      269357861
+    ],
+    [
+      18,
+      269357597
+    ]
+  ],
+  "format_callbacks": [
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ],
+    [
+      0,
+      270062047
+    ]
+  ]
+}

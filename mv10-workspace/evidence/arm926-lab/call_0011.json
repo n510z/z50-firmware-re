@@ -1,0 +1,19 @@
+{
+ "instructions": 68,
+ "final_pc": "0xc1ffff00",
+ "error": null,
+ "stall_pc": null,
+ "log_lines": 1,
+ "log": [
+  {
+   "i": 51,
+   "lr": "0xc1076c69",
+   "msg": "L2CAP: PSM Registered 0011."
+  }
+ ],
+ "exceptions": [],
+ "hot_pc": [],
+ "svc_callers": [],
+ "automapped_pages": [],
+ "mmio_top": []
+}

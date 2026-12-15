@@ -1,0 +1,22 @@
+# Users of the 11-record sensor output table (ROM 0x11d9c210 -> RAM 0xc188ebfc), stock Z50 C2.60.
+# Getter 0x101cedd8(index) returns RAM 0xc188ebfc + index*0x3c. Labels are research names.
+0x101cedd9 sensor_mode_record
+0x101cede5 sensor_mode_aux_32
+0x101cedf3 sensor_mode_window_2d
+0x101cedbd sensor_mode_halfword_3d
+0x10174f49 smode_user_10174f48
+0x10192e07 smode_user_10192e06
+0x10193355 smode_user_10193354
+0x101b21f7 smode_user_101b21f6
+0x101cb58b smode_user_101cb58a
+0x101cb6af smode_user_101cb6ae
+0x101de7eb smode_user_101de7ea
+0x10174ba5 smode_window_10174ba4
+0x1017578f smode_window_1017578e
+0x10175bb7 smode_window_10175bb6
+0x10175cab smode_window_10175caa
+0x101cec9d smode_window_101cec9c
+0x101ceceb smode_window_101cecea
+0x101ced33 smode_window_101ced32
+0x101cb1df capture_sensor_101cb1de
+0x10113c83 capture_sensor_10113c82

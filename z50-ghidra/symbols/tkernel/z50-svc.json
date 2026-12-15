@@ -1,0 +1,1190 @@
+[
+ {
+  "addr": "0x10035aac",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x010a0411",
+  "name": "seg_svc_010a",
+  "evidence": "S",
+  "note": "SEG_SVC(17) fn 0x010a argc 4: кэш по диапазону (addr, len, mode 1=записать/2=сбросить, 2); 3 вызова в 0x1052 (0x1052840e/843e/84f8); офиц. 0x010a = FlushMemCache argc 3"
+ },
+ {
+  "addr": "0x10035ad0",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10035ad0_seg_svc_010b",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10035ad4 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10035ad4",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x010b0211",
+  "name": "seg_svc_010b",
+  "evidence": "S",
+  "note": "SEG_SVC(17) fn 0x010b argc 2: весь кэш (mode 3, 2) из lib/cache 0x101db008/044 через переходник 0x10035ad0, если диапазон > 0x45000; офиц. 0x010b = SetCacheMode argc 3"
+ },
+ {
+  "addr": "0x10035af8",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80220300",
+  "name": "td_flg_que",
+  "evidence": "S",
+  "note": "svc #9 0x80220300 = офиц. TDFN_FLG_QUE"
+ },
+ {
+  "addr": "0x10035b10",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x801f0200",
+  "name": "td_get_otm",
+  "evidence": "S",
+  "note": "svc #9 0x801f0200 = офиц. TDFN_GET_OTM"
+ },
+ {
+  "addr": "0x10035b28",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x801b0400",
+  "name": "td_get_reg",
+  "evidence": "S",
+  "note": "svc #9 0x801b0400 = офиц. TDFN_GET_REG"
+ },
+ {
+  "addr": "0x10035b40",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x802c0100",
+  "name": "td_hok_dsp",
+  "evidence": "S",
+  "note": "svc #9 0x802c0100 = офиц. TDFN_HOK_DSP"
+ },
+ {
+  "addr": "0x10035b58",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10035b58_td_hok_int",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10035b5c (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10035b5c",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x802d0100",
+  "name": "td_hok_int",
+  "evidence": "S",
+  "note": "svc #9 0x802d0100 = офиц. TDFN_HOK_INT"
+ },
+ {
+  "addr": "0x10035b74",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x802b0100",
+  "name": "td_hok_svc",
+  "evidence": "S",
+  "note": "svc #9 0x802b0100 = офиц. TDFN_HOK_SVC"
+ },
+ {
+  "addr": "0x10035b8c",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x801a0300",
+  "name": "td_inf_tsk",
+  "evidence": "S",
+  "note": "svc #9 0x801a0300 = офиц. TDFN_INF_TSK"
+ },
+ {
+  "addr": "0x10035ba4",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x800b0200",
+  "name": "td_lst_alm",
+  "evidence": "S",
+  "note": "svc #9 0x800b0200 = офиц. TDFN_LST_ALM"
+ },
+ {
+  "addr": "0x10035bbc",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x800a0200",
+  "name": "td_lst_cyc",
+  "evidence": "S",
+  "note": "svc #9 0x800a0200 = офиц. TDFN_LST_CYC"
+ },
+ {
+  "addr": "0x10035bd4",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80030200",
+  "name": "td_lst_flg",
+  "evidence": "S",
+  "note": "svc #9 0x80030200 = офиц. TDFN_LST_FLG"
+ },
+ {
+  "addr": "0x10035bec",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80060200",
+  "name": "td_lst_mbf",
+  "evidence": "S",
+  "note": "svc #9 0x80060200 = офиц. TDFN_LST_MBF"
+ },
+ {
+  "addr": "0x10035c04",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80040200",
+  "name": "td_lst_mbx",
+  "evidence": "S",
+  "note": "svc #9 0x80040200 = офиц. TDFN_LST_MBX"
+ },
+ {
+  "addr": "0x10035c1c",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80080200",
+  "name": "td_lst_mpf",
+  "evidence": "S",
+  "note": "svc #9 0x80080200 = офиц. TDFN_LST_MPF"
+ },
+ {
+  "addr": "0x10035c34",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80090200",
+  "name": "td_lst_mpl",
+  "evidence": "S",
+  "note": "svc #9 0x80090200 = офиц. TDFN_LST_MPL"
+ },
+ {
+  "addr": "0x10035c4c",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80050200",
+  "name": "td_lst_mtx",
+  "evidence": "S",
+  "note": "svc #9 0x80050200 = офиц. TDFN_LST_MTX"
+ },
+ {
+  "addr": "0x10035c64",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80070200",
+  "name": "td_lst_por",
+  "evidence": "S",
+  "note": "svc #9 0x80070200 = офиц. TDFN_LST_POR"
+ },
+ {
+  "addr": "0x10035c7c",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80020200",
+  "name": "td_lst_sem",
+  "evidence": "S",
+  "note": "svc #9 0x80020200 = офиц. TDFN_LST_SEM"
+ },
+ {
+  "addr": "0x10035c94",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80010200",
+  "name": "td_lst_tsk",
+  "evidence": "S",
+  "note": "svc #9 0x80010200 = офиц. TDFN_LST_TSK"
+ },
+ {
+  "addr": "0x10035cac",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80230300",
+  "name": "td_mbx_que",
+  "evidence": "S",
+  "note": "svc #9 0x80230300 = офиц. TDFN_MBX_QUE"
+ },
+ {
+  "addr": "0x10035cc4",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80290300",
+  "name": "td_mpf_que",
+  "evidence": "S",
+  "note": "svc #9 0x80290300 = офиц. TDFN_MPF_QUE"
+ },
+ {
+  "addr": "0x10035cdc",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x802a0300",
+  "name": "td_mpl_que",
+  "evidence": "S",
+  "note": "svc #9 0x802a0300 = офиц. TDFN_MPL_QUE"
+ },
+ {
+  "addr": "0x10035cf4",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80240300",
+  "name": "td_mtx_que",
+  "evidence": "S",
+  "note": "svc #9 0x80240300 = офиц. TDFN_MTX_QUE"
+ },
+ {
+  "addr": "0x10035d0c",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80160200",
+  "name": "td_ref_alm",
+  "evidence": "S",
+  "note": "svc #9 0x80160200 = офиц. TDFN_REF_ALM"
+ },
+ {
+  "addr": "0x10035d24",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80150200",
+  "name": "td_ref_cyc",
+  "evidence": "S",
+  "note": "svc #9 0x80150200 = офиц. TDFN_REF_CYC"
+ },
+ {
+  "addr": "0x10035d3c",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10035d3c_td_ref_dsname",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10035d40 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10035d40",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x802e0300",
+  "name": "td_ref_dsname",
+  "evidence": "S",
+  "note": "svc #9 0x802e0300 = офиц. TDFN_REF_DSNAME"
+ },
+ {
+  "addr": "0x10035d58",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x800e0200",
+  "name": "td_ref_flg",
+  "evidence": "S",
+  "note": "svc #9 0x800e0200 = офиц. TDFN_REF_FLG"
+ },
+ {
+  "addr": "0x10035d70",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80110200",
+  "name": "td_ref_mbf",
+  "evidence": "S",
+  "note": "svc #9 0x80110200 = офиц. TDFN_REF_MBF"
+ },
+ {
+  "addr": "0x10035d88",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x800f0200",
+  "name": "td_ref_mbx",
+  "evidence": "S",
+  "note": "svc #9 0x800f0200 = офиц. TDFN_REF_MBX"
+ },
+ {
+  "addr": "0x10035da0",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80130200",
+  "name": "td_ref_mpf",
+  "evidence": "S",
+  "note": "svc #9 0x80130200 = офиц. TDFN_REF_MPF"
+ },
+ {
+  "addr": "0x10035db8",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80140200",
+  "name": "td_ref_mpl",
+  "evidence": "S",
+  "note": "svc #9 0x80140200 = офиц. TDFN_REF_MPL"
+ },
+ {
+  "addr": "0x10035dd0",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80100200",
+  "name": "td_ref_mtx",
+  "evidence": "S",
+  "note": "svc #9 0x80100200 = офиц. TDFN_REF_MTX"
+ },
+ {
+  "addr": "0x10035de8",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x800d0200",
+  "name": "td_ref_sem",
+  "evidence": "S",
+  "note": "svc #9 0x800d0200 = офиц. TDFN_REF_SEM"
+ },
+ {
+  "addr": "0x10035e00",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x801d0100",
+  "name": "td_ref_sys",
+  "evidence": "S",
+  "note": "svc #9 0x801d0100 = офиц. TDFN_REF_SYS"
+ },
+ {
+  "addr": "0x10035e18",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80180200",
+  "name": "td_ref_tsk",
+  "evidence": "S",
+  "note": "svc #9 0x80180200 = офиц. TDFN_REF_TSK"
+ },
+ {
+  "addr": "0x10035e30",
+  "mode": "arm",
+  "svc": 9,
+  "code": "0x80210300",
+  "name": "td_sem_que",
+  "evidence": "S",
+  "note": "svc #9 0x80210300 = офиц. TDFN_SEM_QUE"
+ },
+ {
+  "addr": "0x10035e48",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80090200",
+  "name": "tk_chg_pri",
+  "evidence": "S",
+  "note": "svc #6 0x80090200 fn 0x09 argc 2: = офиц."
+ },
+ {
+  "addr": "0x10035e6c",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10035e6c_tk_chg_slt",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10035e70 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10035e70",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x800a0200",
+  "name": "tk_chg_slt",
+  "evidence": "S",
+  "note": "svc #6 0x800a0200 fn 0x0a argc 2: = офиц."
+ },
+ {
+  "addr": "0x10035e94",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10035e94_tk_clr_flg",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10035e98 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10035e98",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x802f0200",
+  "name": "tk_clr_flg",
+  "evidence": "S",
+  "note": "svc #6 0x802f0200 fn 0x2f argc 2: правило −6 (офиц. 0x80350200)"
+ },
+ {
+  "addr": "0x10035ebc",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80580100",
+  "name": "tk_cre_alm",
+  "evidence": "S",
+  "note": "svc #6 0x80580100 fn 0x58 argc 1: правило −6 (офиц. 0x805e0100)"
+ },
+ {
+  "addr": "0x10035ee0",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80530100",
+  "name": "tk_cre_cyc",
+  "evidence": "S",
+  "note": "svc #6 0x80530100 fn 0x53 argc 1: правило −6 (офиц. 0x80590100)"
+ },
+ {
+  "addr": "0x10035f04",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x802c0100",
+  "name": "tk_cre_flg",
+  "evidence": "S",
+  "note": "svc #6 0x802c0100 fn 0x2c argc 1: правило −6 (офиц. 0x80320100)"
+ },
+ {
+  "addr": "0x10035f28",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80320100",
+  "name": "tk_cre_mbx",
+  "evidence": "S",
+  "note": "svc #6 0x80320100 fn 0x32 argc 1: правило −6 (офиц. 0x80380100)"
+ },
+ {
+  "addr": "0x10035f4c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x804a0100",
+  "name": "tk_cre_mpf",
+  "evidence": "S",
+  "note": "svc #6 0x804a0100 fn 0x4a argc 1: правило −6 (офиц. 0x80500100)"
+ },
+ {
+  "addr": "0x10035f70",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80450100",
+  "name": "tk_cre_mpl",
+  "evidence": "S",
+  "note": "svc #6 0x80450100 fn 0x45 argc 1: правило −6 (офиц. 0x804b0100)"
+ },
+ {
+  "addr": "0x10035f94",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80270100",
+  "name": "tk_cre_mtx",
+  "evidence": "S",
+  "note": "svc #6 0x80270100 fn 0x27 argc 1: правило −6 (офиц. 0x802d0100)"
+ },
+ {
+  "addr": "0x10035fb8",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80220100",
+  "name": "tk_cre_sem",
+  "evidence": "S",
+  "note": "svc #6 0x80220100 fn 0x22 argc 1: правило −6 (офиц. 0x80280100)"
+ },
+ {
+  "addr": "0x10035fdc",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80010100",
+  "name": "tk_cre_tsk",
+  "evidence": "S",
+  "note": "svc #6 0x80010100 fn 0x01 argc 1: = офиц."
+ },
+ {
+  "addr": "0x10036000",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80430200",
+  "name": "tk_def_int",
+  "evidence": "S",
+  "note": "svc #6 0x80430200 fn 0x43 argc 2: правило −6 (офиц. 0x80490200)"
+ },
+ {
+  "addr": "0x10036024",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80540100",
+  "name": "tk_del_cyc",
+  "evidence": "S",
+  "note": "svc #6 0x80540100 fn 0x54 argc 1: правило −6 (офиц. 0x805a0100)"
+ },
+ {
+  "addr": "0x10036048",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80020100",
+  "name": "tk_del_tsk",
+  "evidence": "S",
+  "note": "svc #6 0x80020100 fn 0x02 argc 1: = офиц."
+ },
+ {
+  "addr": "0x1003606c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80070000",
+  "name": "tk_dis_dsp",
+  "evidence": "S",
+  "note": "svc #6 0x80070000 fn 0x07 argc 0: = офиц."
+ },
+ {
+  "addr": "0x10036090",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10036090_tk_dly_tsk",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10036094 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10036094",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80520100",
+  "name": "tk_dly_tsk",
+  "evidence": "S",
+  "note": "svc #6 0x80520100 fn 0x52 argc 1: правило −6 (офиц. 0x80580100)"
+ },
+ {
+  "addr": "0x100360b8",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_100360b8_tk_ena_dsp",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x100360bc (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x100360bc",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80080000",
+  "name": "tk_ena_dsp",
+  "evidence": "S",
+  "note": "svc #6 0x80080000 fn 0x08 argc 0: = офиц."
+ },
+ {
+  "addr": "0x100360e0",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_100360e0_tk_ext_tsk",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x100360e4 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x100360e4",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80040000",
+  "name": "tk_ext_tsk",
+  "evidence": "S",
+  "note": "svc #6 0x80040000 fn 0x04 argc 0: = офиц."
+ },
+ {
+  "addr": "0x10036108",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x807d0300",
+  "name": "tk_get_cfn",
+  "evidence": "S",
+  "note": "fn 0x7d: (имя SYSCONF \"TMax*Id\", INT *val, max 3) у всех 10 вызовов"
+ },
+ {
+  "addr": "0x1003612c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x804c0300",
+  "name": "tk_get_mpf",
+  "evidence": "S",
+  "note": "svc #6 0x804c0300 fn 0x4c argc 3: правило −6 (офиц. 0x80520300)"
+ },
+ {
+  "addr": "0x10036150",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80470400",
+  "name": "tk_get_mpl",
+  "evidence": "S",
+  "note": "svc #6 0x80470400 fn 0x47 argc 4: правило −6 (офиц. 0x804d0400)"
+ },
+ {
+  "addr": "0x10036174",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80510100",
+  "name": "tk_get_otm",
+  "evidence": "S",
+  "note": "svc #6 0x80510100 fn 0x51 argc 1: правило −6 (офиц. 0x80570100)"
+ },
+ {
+  "addr": "0x10036198",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10036198_tk_get_tid",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x1003619c (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x1003619c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x800d0000",
+  "name": "tk_get_tid",
+  "evidence": "S",
+  "note": "svc #6 0x800d0000 fn 0x0d argc 0: = офиц."
+ },
+ {
+  "addr": "0x100361c0",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80500100",
+  "name": "tk_get_tim",
+  "evidence": "S",
+  "note": "svc #6 0x80500100 fn 0x50 argc 1: правило −6 (офиц. 0x80560100)"
+ },
+ {
+  "addr": "0x100361e4",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_100361e4_tk_loc_mtx",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x100361e8 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x100361e8",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80290200",
+  "name": "tk_loc_mtx",
+  "evidence": "S",
+  "note": "svc #6 0x80290200 fn 0x29 argc 2: правило −6 (офиц. 0x802f0200)"
+ },
+ {
+  "addr": "0x1003620c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80350300",
+  "name": "tk_rcv_mbx",
+  "evidence": "S",
+  "note": "svc #6 0x80350300 fn 0x35 argc 3: правило −6 (офиц. 0x803b0300)"
+ },
+ {
+  "addr": "0x10036230",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80360200",
+  "name": "tk_ref_mbx",
+  "evidence": "S",
+  "note": "svc #6 0x80360200 fn 0x36 argc 2: правило −6 (офиц. 0x803c0200)"
+ },
+ {
+  "addr": "0x10036254",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x804e0200",
+  "name": "tk_ref_mpf",
+  "evidence": "S",
+  "note": "svc #6 0x804e0200 fn 0x4e argc 2: правило −6 (офиц. 0x80540200)"
+ },
+ {
+  "addr": "0x10036278",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80490200",
+  "name": "tk_ref_mpl",
+  "evidence": "S",
+  "note": "svc #6 0x80490200 fn 0x49 argc 2: правило −6 (офиц. 0x804f0200)"
+ },
+ {
+  "addr": "0x1003629c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x805e0100",
+  "name": "tk_ref_sys",
+  "evidence": "S",
+  "note": "svc #6 0x805e0100 fn 0x5e argc 1: правило −6 (офиц. 0x80640100)"
+ },
+ {
+  "addr": "0x100362c0",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80170200",
+  "name": "tk_ref_tsk",
+  "evidence": "S",
+  "note": "fn 0x17: T_RTSK-буфер 0x30..0x34 у всех 4 вызовов (гипотеза A)"
+ },
+ {
+  "addr": "0x100362e4",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_100362e4_tk_rel_mpf",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x100362e8 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x100362e8",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x804d0200",
+  "name": "tk_rel_mpf",
+  "evidence": "S",
+  "note": "svc #6 0x804d0200 fn 0x4d argc 2: правило −6 (офиц. 0x80530200)"
+ },
+ {
+  "addr": "0x1003630c",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_1003630c_tk_rel_mpl",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10036310 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10036310",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80480200",
+  "name": "tk_rel_mpl",
+  "evidence": "S",
+  "note": "svc #6 0x80480200 fn 0x48 argc 2: правило −6 (офиц. 0x804e0200)"
+ },
+ {
+  "addr": "0x10036334",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10036334_tk_set_flg",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10036338 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10036338",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x802e0200",
+  "name": "tk_set_flg",
+  "evidence": "S",
+  "note": "svc #6 0x802e0200 fn 0x2e argc 2: правило −6 (офиц. 0x80340200)"
+ },
+ {
+  "addr": "0x1003635c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x804f0100",
+  "name": "tk_set_tim",
+  "evidence": "S",
+  "note": "svc #6 0x804f0100 fn 0x4f argc 1: правило −6 (офиц. 0x80550100)"
+ },
+ {
+  "addr": "0x10036380",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10036380_tk_sig_sem",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10036384 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10036384",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80240200",
+  "name": "tk_sig_sem",
+  "evidence": "S",
+  "note": "svc #6 0x80240200 fn 0x24 argc 2: правило −6 (офиц. 0x802a0200)"
+ },
+ {
+  "addr": "0x100363a8",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x801b0100",
+  "name": "tk_slp_tsk",
+  "evidence": "S",
+  "note": "svc #6 0x801b0100 fn 0x1b argc 1: правило −6 (офиц. 0x80210100)"
+ },
+ {
+  "addr": "0x100363cc",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_100363cc_tk_snd_mbx",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x100363d0 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x100363d0",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80340200",
+  "name": "tk_snd_mbx",
+  "evidence": "S",
+  "note": "svc #6 0x80340200 fn 0x34 argc 2: правило −6 (офиц. 0x803a0200)"
+ },
+ {
+  "addr": "0x100363f4",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x805a0200",
+  "name": "tk_sta_alm",
+  "evidence": "S",
+  "note": "svc #6 0x805a0200 fn 0x5a argc 2: правило −6 (офиц. 0x80600200)"
+ },
+ {
+  "addr": "0x10036418",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10036418_tk_sta_cyc",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x1003641c (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x1003641c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80550100",
+  "name": "tk_sta_cyc",
+  "evidence": "S",
+  "note": "svc #6 0x80550100 fn 0x55 argc 1: правило −6 (офиц. 0x805b0100)"
+ },
+ {
+  "addr": "0x10036440",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10036440_tk_sta_tsk",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10036444 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10036444",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80030200",
+  "name": "tk_sta_tsk",
+  "evidence": "S",
+  "note": "svc #6 0x80030200 fn 0x03 argc 2: = офиц."
+ },
+ {
+  "addr": "0x10036468",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10036468_tk_stp_alm",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x1003646c (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x1003646c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x805b0100",
+  "name": "tk_stp_alm",
+  "evidence": "S",
+  "note": "svc #6 0x805b0100 fn 0x5b argc 1: правило −6 (офиц. 0x80610100)"
+ },
+ {
+  "addr": "0x10036490",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10036490_tk_stp_cyc",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x10036494 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x10036494",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80560100",
+  "name": "tk_stp_cyc",
+  "evidence": "S",
+  "note": "svc #6 0x80560100 fn 0x56 argc 1: правило −6 (офиц. 0x805c0100)"
+ },
+ {
+  "addr": "0x100364b8",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80060100",
+  "name": "tk_ter_tsk",
+  "evidence": "S",
+  "note": "svc #6 0x80060100 fn 0x06 argc 1: = офиц."
+ },
+ {
+  "addr": "0x100364dc",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_100364dc_tk_unl_mtx",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x100364e0 (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x100364e0",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x802a0100",
+  "name": "tk_unl_mtx",
+  "evidence": "S",
+  "note": "svc #6 0x802a0100 fn 0x2a argc 1: правило −6 (офиц. 0x80300100)"
+ },
+ {
+  "addr": "0x10036504",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80300500",
+  "name": "tk_wai_flg",
+  "evidence": "S",
+  "note": "svc #6 0x80300500 fn 0x30 argc 5: правило −6 (офиц. 0x80360500)"
+ },
+ {
+  "addr": "0x10036528",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "thunk_10036528_tk_wai_sem",
+  "evidence": "S",
+  "note": "Thumb `bx pc; nop` -> ARM 0x1003652c (вызов из Thumb через b.w)"
+ },
+ {
+  "addr": "0x1003652c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80250300",
+  "name": "tk_wai_sem",
+  "evidence": "S",
+  "note": "svc #6 0x80250300 fn 0x25 argc 3: правило −6 (офиц. 0x802b0300)"
+ },
+ {
+  "addr": "0x10036550",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x801c0100",
+  "name": "tk_wup_tsk",
+  "evidence": "S",
+  "note": "svc #6 0x801c0100 fn 0x1c argc 1: правило −6 (офиц. 0x80220100)"
+ },
+ {
+  "addr": "0x10052180",
+  "mode": "arm",
+  "svc": 4,
+  "code": "0x00000000",
+  "name": "tm_monitor",
+  "evidence": "S",
+  "note": "svc #4 ip=0"
+ },
+ {
+  "addr": "0x10052194",
+  "mode": "arm",
+  "svc": 4,
+  "code": "0x00000002",
+  "name": "tm_putchar",
+  "evidence": "S",
+  "note": "svc #4 ip=2"
+ },
+ {
+  "addr": "0x100521a8",
+  "mode": "arm",
+  "svc": 4,
+  "code": "0x00000004",
+  "name": "tm_putstring",
+  "evidence": "S",
+  "note": "svc #4 ip=4"
+ },
+ {
+  "addr": "0x100521bc",
+  "mode": "arm",
+  "svc": 4,
+  "code": "0x00000009",
+  "name": "tm_exit",
+  "evidence": "S",
+  "note": "svc #4 ip=9"
+ },
+ {
+  "addr": "0x100521d0",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x00210301",
+  "name": "console_out",
+  "evidence": "S",
+  "note": "CONSIO_SVC(1) fn 0x21 argc 3 = офиц. CONSIO_CONSOLE_OUT_FN"
+ },
+ {
+  "addr": "0x100521f4",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80370100",
+  "name": "tk_cre_mbf",
+  "evidence": "S",
+  "note": "svc #6 0x80370100 fn 0x37 argc 1: правило −6 (офиц. 0x803d0100)"
+ },
+ {
+  "addr": "0x10052218",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80380100",
+  "name": "tk_del_mbf",
+  "evidence": "S",
+  "note": "svc #6 0x80380100 fn 0x38 argc 1: правило −6 (офиц. 0x803e0100)"
+ },
+ {
+  "addr": "0x1005223c",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80050000",
+  "name": "tk_exd_tsk",
+  "evidence": "S",
+  "note": "svc #6 0x80050000 fn 0x05 argc 0: = офиц."
+ },
+ {
+  "addr": "0x10052260",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x803a0300",
+  "name": "tk_rcv_mbf",
+  "evidence": "S",
+  "note": "svc #6 0x803a0300 fn 0x3a argc 3: правило −6 (офиц. 0x80400300)"
+ },
+ {
+  "addr": "0x10052284",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x803b0200",
+  "name": "tk_ref_mbf",
+  "evidence": "S",
+  "note": "svc #6 0x803b0200 fn 0x3b argc 2: правило −6 (офиц. 0x80410200)"
+ },
+ {
+  "addr": "0x100522a8",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80390400",
+  "name": "tk_snd_mbf",
+  "evidence": "S",
+  "note": "svc #6 0x80390400 fn 0x39 argc 4: правило −6 (офиц. 0x803f0400)"
+ },
+ {
+  "addr": "0x10052b68",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x80230100",
+  "name": "tk_del_sem",
+  "evidence": "S",
+  "note": "svc #6 0x80230100 fn 0x23 argc 1: правило −6 (офиц. 0x80290100)"
+ },
+ {
+  "addr": "0x10052efc",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x10000109",
+  "name": "_GetKernelCommonArea",
+  "evidence": "S",
+  "note": "SYSTEM_SVC(9) fn 0x1000 argc 1 = офиц."
+ },
+ {
+  "addr": "0x10052f20",
+  "mode": "arm",
+  "svc": 6,
+  "code": "0x802d0100",
+  "name": "tk_del_flg",
+  "evidence": "S",
+  "note": "svc #6 0x802d0100 fn 0x2d argc 1: правило −6 (офиц. 0x80330100)"
+ },
+ {
+  "addr": "0x10173136",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_create",
+  "evidence": "S",
+  "note": "клей Nikon (obj, iflgptn, fifo, name): T_CFLG{0, TA_WMUL|(fifo==1?TFIFO:TPRI)|TA_ONAME?, iflgptn, -, name@+0x10} -> tk_cre_flg, obj->id"
+ },
+ {
+  "addr": "0x10173180",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_set",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn) -> tk_set_flg(obj->id, ptn); камерный хук S27 [U]"
+ },
+ {
+  "addr": "0x10173186",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_clr",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn) -> tk_clr_flg(obj->id, ~ptn): сбросить биты ptn"
+ },
+ {
+  "addr": "0x1017318e",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_wait_or",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn, p_flgptn) TWF_ORW, TMO_FEVR; return 1"
+ },
+ {
+  "addr": "0x101731ac",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_wait_or_clr",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn, p_flgptn) TWF_ORW|TWF_BITCLR, TMO_FEVR; return 1"
+ },
+ {
+  "addr": "0x101731ca",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_twait_or",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn, p_flgptn, tmout) TWF_ORW; return ercd==E_OK"
+ },
+ {
+  "addr": "0x101731ea",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_twait_or_clr",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn, p_flgptn, tmout) TWF_ORW|TWF_BITCLR; return ercd==E_OK"
+ },
+ {
+  "addr": "0x1017320a",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_wait_and",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn, p_flgptn) TWF_ANDW, TMO_FEVR; return 1"
+ },
+ {
+  "addr": "0x10173228",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_wait_and_clr",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn, p_flgptn) TWF_ANDW|TWF_BITCLR, TMO_FEVR; return 1"
+ },
+ {
+  "addr": "0x10173246",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_twait_and",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn, p_flgptn, tmout) TWF_ANDW; return ercd==E_OK"
+ },
+ {
+  "addr": "0x10173266",
+  "mode": "thumb",
+  "svc": null,
+  "code": null,
+  "name": "nk_evf_twait_and_clr",
+  "evidence": "S",
+  "note": "клей Nikon (obj, ptn, p_flgptn, tmout) TWF_ANDW|TWF_BITCLR; return ercd==E_OK"
+ }
+]

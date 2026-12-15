@@ -1,0 +1,4 @@
+# Thumb. S13. Sensor window (TG 0x20061234..) configuration chain
+0x1011b451 sensor_cfg_parent
+0x1011b74d sensor_mode_record_copy
+0x1011b9c9 sensor_cfg_case

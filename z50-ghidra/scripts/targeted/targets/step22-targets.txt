@@ -1,0 +1,11 @@
+# OPEN-GATE step 22: FrontEnd op-4/5 instant-answer path, mode-0xb start, S13.
+0x10143629 frontend_op_handler
+0x10143a45 frontend_op4_wrapper
+0x10143a85 frontend_op5_wrapper
+0x100758e5 frontend_request_api
+0x100758ed frontend_request2_api
+0x1007590d frontend_request_send
+0x10147b4d capture_service_lv_start
+0x1013ae4f service_queue_loop
+0x101fb351 capture_mode_transition
+0x101fb53d capture_mode_executor

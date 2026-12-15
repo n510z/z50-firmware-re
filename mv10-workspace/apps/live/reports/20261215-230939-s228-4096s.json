@@ -1,0 +1,647 @@
+{
+ "kind": "z50_live_take",
+ "profile": "c2b-2688-2656-4096x2304-s26-i2-p670-x3-s228",
+ "label": "s228-4096s",
+ "time": "2026-12-15T23:09:07",
+ "steps": {
+  "before_split": [
+   {
+    "mode": 25,
+    "service": 9,
+    "prep": 0,
+    "ready": 3,
+    "rec": 0,
+    "lock": 0,
+    "error": 0,
+    "sequence": 286,
+    "ms": 15
+   },
+   {
+    "mode": 25,
+    "service": 9,
+    "prep": 0,
+    "ready": 3,
+    "rec": 0,
+    "lock": 0,
+    "error": 0,
+    "sequence": 288,
+    "ms": 140
+   }
+  ],
+  "d0a0_before": 1,
+  "d0a0": 1,
+  "start": "0x2001",
+  "stop": "0x2001",
+  "revert_to_stop_ms": 31.0,
+  "adjacent_stop": true,
+  "disarm_ack_to_stop_ms": 0.0,
+  "split_stop": true,
+  "preview_return": [
+   {
+    "mode": 25,
+    "service": 9,
+    "prep": 0,
+    "ready": 1,
+    "rec": 0,
+    "lock": 0,
+    "error": 0,
+    "sequence": 2,
+    "ms": 16
+   },
+   {
+    "mode": 25,
+    "service": 9,
+    "prep": 0,
+    "ready": 1,
+    "rec": 0,
+    "lock": 0,
+    "error": 0,
+    "sequence": 4,
+    "ms": 109
+   },
+   {
+    "mode": 25,
+    "service": 9,
+    "prep": 0,
+    "ready": 3,
+    "rec": 0,
+    "lock": 0,
+    "error": 0,
+    "sequence": 7,
+    "ms": 234
+   },
+   {
+    "mode": 25,
+    "service": 9,
+    "prep": 0,
+    "ready": 3,
+    "rec": 0,
+    "lock": 0,
+    "error": 0,
+    "sequence": 10,
+    "ms": 344
+   }
+  ],
+  "revert": "words restored, PRM1 disarmed, journal closed after STOP"
+ },
+ "snaps": {
+  "preview": {
+   "line_count": [
+    "0x0",
+    "0x0",
+    "0x294",
+    "0x0"
+   ],
+   "out_cfg": [
+    "0x0",
+    "0x0",
+    "0x578",
+    "0x31a",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "frame": [
+    "0x0",
+    "0x2",
+    "0x5780000",
+    "0x31a0000",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x2",
+    "0x200040",
+    "0x0",
+    "0x0",
+    "0x197db0"
+   ],
+   "horizontal": [
+    "0x57815e0",
+    "0xc0810",
+    "0xec40000",
+    "0x5780000"
+   ],
+   "vertical": [
+    "0x0",
+    "0x31a",
+    "0x13f0",
+    "0x25ed",
+    "0x4000",
+    "0x2030",
+    "0x20013",
+    "0x4ab0009"
+   ],
+   "out_channel": [
+    "0x0",
+    "0x0",
+    "0x840",
+    "0x0",
+    "0x0",
+    "0x1",
+    "0x1",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x1",
+    "0x0",
+    "0x3",
+    "0x0",
+    "0x82800000",
+    "0x839a8000",
+    "0x84b50000",
+    "0x85cf8000",
+    "0x82800000",
+    "0x839a8000",
+    "0x84b50000",
+    "0x85cf8000",
+    "0x3",
+    "0x0",
+    "0x82800000",
+    "0x82999600"
+   ],
+   "isp_status": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp0_size": [
+    "0x5",
+    "0x0",
+    "0x578031a",
+    "0x0"
+   ],
+   "imp0_tiles": [
+    "0x0",
+    "0x1d1f",
+    "0x0",
+    "0x2",
+    "0x28",
+    "0x300",
+    "0x0",
+    "0x2c8"
+   ],
+   "imp0_lines": [
+    "0x31a02c8"
+   ],
+   "imp0_rect": [
+    "0x6030e",
+    "0x1",
+    "0x0",
+    "0x5700004"
+   ],
+   "imp1_size": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp1_tiles": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp1_lines": [
+    "0x0"
+   ],
+   "imp1_rect": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp_service": [
+    "0x0",
+    "0x0",
+    "0xc1801cec",
+    "0xc1801cf4",
+    "0x1402",
+    "0x1402",
+    "0x1",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0xc1801cec",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0xffffffff",
+    "0x100ac14f",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0xc1801d04"
+   ],
+   "imp_state": [
+    "0x0",
+    "0x11e14549",
+    "0x100e13f1",
+    "0x147"
+   ],
+   "imp0_out": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0xb1a32000",
+    "0xb1b3bc20",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp1_out": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "prm_head": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ]
+  },
+  "after": {
+   "line_count": [
+    "0x0",
+    "0x0",
+    "0x240",
+    "0x0"
+   ],
+   "out_cfg": [
+    "0x0",
+    "0x0",
+    "0x578",
+    "0x31a",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "frame": [
+    "0x0",
+    "0x2",
+    "0x5780000",
+    "0x31a0000",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x2",
+    "0x200040",
+    "0x0",
+    "0x0",
+    "0x197db0"
+   ],
+   "horizontal": [
+    "0x57815e0",
+    "0xc0810",
+    "0xec40000",
+    "0x5780000"
+   ],
+   "vertical": [
+    "0x0",
+    "0x31a",
+    "0x13f0",
+    "0x25ed",
+    "0x4000",
+    "0x2040",
+    "0x20013",
+    "0x4ab0009"
+   ],
+   "out_channel": [
+    "0x0",
+    "0x0",
+    "0x840",
+    "0x0",
+    "0x0",
+    "0x1",
+    "0x1",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x1",
+    "0x1",
+    "0x0",
+    "0x3",
+    "0x0",
+    "0x82800000",
+    "0x839a8000",
+    "0x84b50000",
+    "0x85cf8000",
+    "0x82800000",
+    "0x839a8000",
+    "0x84b50000",
+    "0x85cf8000",
+    "0x3",
+    "0x3",
+    "0x85cf8000",
+    "0x85e91600"
+   ],
+   "isp_status": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp0_size": [
+    "0x5",
+    "0x0",
+    "0x578031a",
+    "0x0"
+   ],
+   "imp0_tiles": [
+    "0x0",
+    "0x1d1f",
+    "0x0",
+    "0x2",
+    "0x28",
+    "0x300",
+    "0x0",
+    "0x2c8"
+   ],
+   "imp0_lines": [
+    "0x2ee02c8"
+   ],
+   "imp0_rect": [
+    "0x6030e",
+    "0x1",
+    "0x0",
+    "0x5700004"
+   ],
+   "imp1_size": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp1_tiles": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp1_lines": [
+    "0x0"
+   ],
+   "imp1_rect": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp_service": [
+    "0x0",
+    "0x0",
+    "0xc1801cec",
+    "0xc1801cf4",
+    "0x1402",
+    "0x1402",
+    "0x1",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0xc1801cec",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0xffffffff",
+    "0x100ac14f",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0xc1801d04"
+   ],
+   "imp_state": [
+    "0x0",
+    "0x11e14549",
+    "0x100e13f1",
+    "0x147"
+   ],
+   "imp0_out": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0xb0364000",
+    "0xb046dc20",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "imp1_out": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ],
+   "prm_head": [
+    "0x0",
+    "0xf",
+    "0xfa01770",
+    "0xa80",
+    "0x0",
+    "0x537",
+    "0x1",
+    "0x24",
+    "0x2a0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+   ]
+  }
+ },
+ "identity": {
+  "version": 148,
+  "movie_gate": 1
+ },
+ "applied": {
+  "name": "c2b-2688-2656-4096x2304-s26-i2-p670-x3-s228",
+  "flags": 15,
+  "armed": true,
+  "journal": [
+   {
+    "kind": "lit",
+    "addr": 269633452,
+    "old": 13608000,
+    "new": 16128000,
+    "note": "resizer frame bytes 0x101247AC"
+   },
+   {
+    "kind": "ram",
+    "addr": 3247417428,
+    "old": 2268,
+    "new": 2688,
+    "note": "ISP row 5 input H"
+   },
+   {
+    "kind": "ram",
+    "addr": 3247417444,
+    "old": 2236,
+    "new": 2656,
+    "note": "ISP row 5 crop H"
+   },
+   {
+    "kind": "ram",
+    "addr": 3247417452,
+    "old": 2236,
+    "new": 2656,
+    "note": "ISP row 5 out H"
+   },
+   {
+    "kind": "ram",
+    "addr": 3247417432,
+    "old": 6,
+    "new": 3,
+    "note": "ISP row 5 offX"
+   },
+   {
+    "kind": "ram",
+    "addr": 3247417440,
+    "old": 3976,
+    "new": 3988,
+    "note": "ISP row 5 crop W"
+   },
+   {
+    "kind": "ram",
+    "addr": 3247417448,
+    "old": 3976,
+    "new": 3988,
+    "note": "ISP row 5 out W"
+   },
+   {
+    "kind": "lit",
+    "addr": 269627544,
+    "old": 288789532,
+    "new": 3493389372,
+    "note": "geometry table literal 0x10123098"
+   },
+   {
+    "kind": "lit",
+    "addr": 269636616,
+    "old": 288789532,
+    "new": 3493389372,
+    "note": "geometry table literal 0x10125408"
+   },
+   {
+    "kind": "lit",
+    "addr": 269640932,
+    "old": 288789532,
+    "new": 3493389372,
+    "note": "geometry table literal 0x101264e4"
+   },
+   {
+    "kind": "lit",
+    "addr": 271137108,
+    "old": 12441600,
+    "new": 4242635776,
+    "note": "encoder ref step 0x10293954"
+   },
+   {
+    "kind": "lit",
+    "addr": 269638732,
+    "old": 288788612,
+    "new": 3493390336,
+    "note": "Guard pyramid"
+   },
+   {
+    "kind": "lit",
+    "addr": 269639784,
+    "old": 288788612,
+    "new": 3493390336,
+    "note": "Guard pyramid"
+   }
+  ],
+  "time": "2026-12-15T23:09:09",
+  "split_stop": true
+ },
+ "during": {
+  "coded": [
+   4096,
+   2304
+  ],
+  "refs": [
+   "0xf5553400",
+   "0xf236b000",
+   "0x0",
+   "0xdf9800"
+  ]
+ },
+ "hits_before_stop": {
+  "magic": "0x314d5250",
+  "flags": "0xf",
+  "t1": 1333,
+  "t2": 1,
+  "size": 36,
+  "buffer": 671,
+  "tiles": 0,
+  "unit": 0,
+  "imp_rect": 0,
+  "quarter": 0
+ },
+ "hits": {
+  "magic": "0x0",
+  "flags": "0xf",
+  "t1": 1335,
+  "t2": 1,
+  "size": 36,
+  "buffer": 672,
+  "tiles": 0,
+  "unit": 0,
+  "imp_rect": 0,
+  "quarter": 0
+ }
+}

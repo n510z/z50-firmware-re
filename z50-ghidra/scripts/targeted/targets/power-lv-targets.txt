@@ -1,0 +1,9 @@
+# Power-state +0x60 (APPCTL 0x04000000 request) handlers, stock Z50 C2.60. State numbers per OPEN-GATE step 16.
+0x1006ada1 ps1_m60
+0x1006bc87 ps2_m60
+0x1006a9f3 ps3_m60
+0x1006b17b ps4_m60
+0x1006b8f1 ps5_m60
+0x1006a10f ps6_m60
+0x1006ab55 ps7_m60
+0x1005d4e1 appctl_event_switch

@@ -1,0 +1,4 @@
+# OPEN-GATE step 25b: fixed-pool table users (the 0x11369b48 table with PREPRO config).
+0x1012180d fixed_pool_manager_1012180c
+0x10122197 fixed_pool_user_10122196
+0x10123485 fixed_pool_user_10123484

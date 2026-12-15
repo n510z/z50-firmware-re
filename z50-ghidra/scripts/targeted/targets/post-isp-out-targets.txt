@@ -1,0 +1,5 @@
+# All entries are Thumb. S13. Output-size readers of table 0x113695a0..
+0x101234bd out_geom_e
+0x101238fd out_geom_f
+0x10124347 out_geom_g
+0x101271c5 out_geom_h

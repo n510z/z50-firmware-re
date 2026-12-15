@@ -1,0 +1,332 @@
+
+EX 80002b4
+080002b4 bl       #0x80002f8
+080002b8 ldr.w    r8, [pc, #0x2c]
+080002bc ldr.w    sb, [pc, #0x2c]
+080002c0 ldr.w    sl, [pc, #0x2c]
+080002c4 sub.w    sl, sl, sb
+080002c8 ldr      r0, [r8], #4
+080002cc str      r0, [sb], #4
+080002d0 subs.w   sl, sl, #4
+080002d4 bne      #0x80002c8
+080002d6 ldr.w    r8, [pc, #0x1c]
+080002da ldr.w    sb, [pc, #0x10]
+080002de str.w    sb, [r8]
+080002e2 b.w      #0x80001e0
+080002e6 movs     r0, r0
+080002e8 movs     r0, r0
+080002ea lsrs     r0, r0, #0x20
+080002ec movs     r0, r0
+080002ee movs     r0, #0
+080002f0 lsls     r4, r0, #7
+080002f2 movs     r0, #0
+080002f4 stc      p0, c14, [r8, #-0]
+080002f8 mov      r4, lr
+080002fa bl       #0x8000f88
+080002fe bx       r4
+08000300 movw     ip, #0xd091
+08000304 movt     ip, #0x2003
+08000308 bx       ip
+0800030a movw     ip, #0xd0c5
+0800030e movt     ip, #0x2003
+08000312 bx       ip
+08000314 ldr      r1, [pc, #0x1cc]
+08000316 push     {r3, lr}
+08000318 ldr      r0, [r1]
+0800031a orr      r0, r0, #0x100
+0800031e str      r0, [r1]
+08000320 ldr      r0, [r1]
+08000322 and      r0, r0, #0x100
+08000326 str      r0, [sp]
+08000328 ldr      r0, [pc, #0x1b8]
+0800032a subs     r0, #0x14
+0800032c ldr      r2, [r0]
+0800032e orr      r2, r2, #0x200000
+08000332 str      r2, [r0]
+08000334 ldr      r2, [r0]
+08000336 and      r2, r2, #0x200000
+0800033a str      r2, [sp]
+0800033c ldr      r2, [r0]
+0800033e orr      r2, r2, #0x400000
+08000342 str      r2, [r0]
+08000344 ldr      r2, [r0]
+08000346 and      r2, r2, #0x400000
+0800034a str      r2, [sp]
+0800034c ldr      r2, [r0]
+0800034e orr      r2, r2, #1
+08000352 str      r2, [r0]
+08000354 ldr      r2, [r0]
+08000356 and      r2, r2, #1
+0800035a str      r2, [sp]
+0800035c ldr      r2, [r0]
+0800035e orr      r2, r2, #2
+08000362 str      r2, [r0]
+08000364 ldr      r2, [r0]
+08000366 and      r2, r2, #2
+0800036a str      r2, [sp]
+0800036c ldr      r2, [r0]
+0800036e orr      r2, r2, #4
+08000372 str      r2, [r0]
+
+EX 8020000
+08020000 push     {r0, r1, r2, r3, r4, lr}
+08020002 bl       #0x804081c
+08020006 bl       #0x802041e
+0802000a pop      {r0, r1, r2, r3, r4, pc}
+0802000c push     {r4, lr}
+0802000e pop      {r4, pc}
+08020010 ldr.w    sp, [pc, #0xc]
+08020014 bl       #0x8020000
+08020018 bl       #0x803e7c8
+0802001c bl       #0x80205c6
+08020020 lsrs     r0, r1, #0x10
+08020022 movs     r0, #0
+08020024 push     {r0, r1}
+08020026 bl       #0x802000c
+0802002a pop      {r0, r1}
+0802002c bl       #0x803cb44
+08020030 tst.w    lr, #4
+08020034 ite      eq
+
+Literal 40023800 at 804134c; preceding code is a candidate
+0804131c movs     r0, #0
+0804131e ands     r1, r0
+08041320 movs     r3, #0xff
+08041322 ands     r1, r0
+08041324 cmp      r4, #0
+08041326 ands     r1, r0
+08041328 ldr      r3, [pc, #0x3fc]
+0804132a ands     r1, r0
+0804132c str      r0, [r0, r0]
+0804132e ands     r1, r0
+08041330 strh     r7, [r7, r7]
+08041332 ands     r1, r0
+08041334 str      r0, [r0]
+08041336 ands     r1, r0
+08041338 str      r7, [r7, #0x3c]
+0804133a ands     r1, r0
+0804133c movs     r0, r0
+0804133e ands     r2, r0
+08041340 subs     r7, r7, #7
+08041342 ands     r2, r0
+08041344 adds     r0, #0
+08041346 ands     r2, r0
+08041348 adds     r3, #0xff
+0804134a ands     r2, r0
+
+Literal 40023c00 at 8000ad0; preceding code is a candidate
+08000aa0 bic      r0, r0, #0xe000
+08000aa4 orr.w    r0, r0, r1, lsl #3
+08000aa8 str      r0, [r7]
+08000aaa bl       #0x8000b40
+08000aae ldr      r1, [r7]
+08000ab0 movs     r2, #0xf0
+08000ab2 rbit     r2, r2
+08000ab6 and      r1, r1, #0xf0
+08000aba clz      r2, r2
+08000abe lsrs     r1, r2
+08000ac0 ldr      r2, [pc, #0x14]
+08000ac2 ldrb     r1, [r2, r1]
+08000ac4 lsrs     r0, r1
+08000ac6 ldr      r1, [pc, #0x14]
+08000ac8 str      r0, [r1]
+08000aca movs     r0, #0
+08000acc b        #0x8000a58
+08000ace movs     r0, r0
+
+Literal 40023c00 at 8000f84; preceding code is a candidate
+08000f54 str      r0, [r0, r6]
+08000f56 str      r1, [r0]
+08000f58 ldr      r1, [r0]
+08000f5a bic      r1, r1, #0x1000
+08000f5e str      r1, [r0]
+08000f60 ldr      r1, [r0]
+08000f62 orr      r1, r1, #0x800
+08000f66 str      r1, [r0]
+08000f68 ldr      r1, [r0]
+08000f6a bic      r1, r1, #0x800
+08000f6e str      r1, [r0]
+08000f70 ldr      r1, [r0]
+08000f72 orr      r1, r1, #0x200
+08000f76 str      r1, [r0]
+08000f78 ldr      r1, [r0]
+08000f7a orr      r1, r1, #0x400
+08000f7e str      r1, [r0]
+08000f80 pop      {r4, pc}
+08000f82 movs     r0, r0
+
+Literal 40023c00 at 8001e90; preceding code is a candidate
+08001e60 ldr      r1, [r0]
+08001e62 orr      r1, r1, #0x200
+08001e66 str      r1, [r0]
+08001e68 ldr      r1, [r0]
+08001e6a lsls     r1, r1, #0x15
+08001e6c bpl      #0x8001e8e
+08001e6e ldr      r1, [r0]
+08001e70 bic      r1, r1, #0x400
+08001e74 str      r1, [r0]
+08001e76 ldr      r1, [r0]
+08001e78 orr      r1, r1, #0x1000
+08001e7c str      r1, [r0]
+08001e7e ldr      r1, [r0]
+08001e80 bic      r1, r1, #0x1000
+08001e84 str      r1, [r0]
+08001e86 ldr      r1, [r0]
+08001e88 orr      r1, r1, #0x400
+08001e8c str      r1, [r0]
+08001e8e bx       lr
+
+Literal 40023c00 at 8002048; preceding code is a candidate
+08002018 str      r0, [r1]
+0800201a ldr      r0, [r1]
+0800201c orr      r0, r0, #0x800
+08002020 str      r0, [r1]
+08002022 ldr      r0, [r1]
+08002024 bic      r0, r0, #0x800
+08002028 str      r0, [r1]
+0800202a ldr      r0, [r1]
+0800202c orr      r0, r0, #0x200
+08002030 str      r0, [r1]
+08002032 ldr      r0, [r1]
+08002034 orr      r0, r0, #0x400
+08002038 str      r0, [r1]
+0800203a bl       #0x8002518
+0800203e add      sp, #0x1c
+08002040 mov      r0, r4
+08002042 pop      {r4, r5, r6, r7, pc}
+08002044 subs     r6, #0xf0
+08002046 movs     r0, #1
+
+Literal 40020000 at 80027b0; preceding code is a candidate
+08002780 bpl      #0x8002784
+08002782 orrs     r4, r3
+08002784 str      r4, [r5]
+08002786 ldr.w    r4, [lr]
+0800278a mov      r5, lr
+0800278c ldr      r6, [r1, #4]
+0800278e bics     r4, r3
+08002790 lsls     r6, r6, #0xa
+08002792 bpl      #0x8002796
+08002794 orrs     r4, r3
+08002796 str      r4, [r5]
+08002798 adds     r2, r2, #1
+0800279a cmp      r2, #0x10
+0800279c blo.w    #0x8002636
+080027a0 pop.w    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
+080027a4 subs     r4, #0
+080027a6 ands     r1, r0
+080027a8 subs     r0, #0x44
+080027aa ands     r2, r0
+080027ac adds     r0, #0
+080027ae ands     r1, r0
+
+Literal 40020000 at 80367ac; preceding code is a candidate
+0803677c lsrs     r0, r1, #4
+0803677e lsrs     r1, r0, #8
+08036780 strb     r1, [r2]
+08036782 strb     r0, [r2, #1]
+08036784 movs     r1, #2
+08036786 mov      r0, r2
+08036788 bl       #0x8036ab4
+0803678c bl       #0x80367bc
+08036790 b        #0x803673e
+08036792 movs     r0, r0
+08036794 adr      r0, #0x10
+08036796 movs     r0, #3
+08036798 stm      r0!, {r2, r3, r4, r6, r7}
+0803679a movs     r0, #1
+0803679c adds     r7, #0
+0803679e lsrs     r0, r0, #0x20
+080367a0 lsrs     r4, r0, #0x1b
+080367a2 movs     r0, #1
+080367a4 adc      r0, r0, #0
+080367a8 lsrs     r0, r0, #0x20
+080367aa ands     r2, r0
+
+Literal 40020000 at 8036aa4; preceding code is a candidate
+08036a74 bne      #0x80369b0
+08036a76 movs     r0, #0x20
+08036a78 strb.w   r0, [r4, #0x3a]
+08036a7c movs     r0, #0
+08036a7e strb.w   r0, [r4, #0x38]
+08036a82 mov      r5, r0
+08036a84 b        #0x8036964
+08036a86 ubfx     r1, r0, #0, #9
+08036a8a strh     r1, [r6], #2
+08036a8e b        #0x8036a70
+08036a90 movs     r0, #1
+08036a92 pop.w    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
+08036a96 movs     r0, #0xc8
+08036a98 bl       #0x80368c4
+08036a9c movs     r0, #0
+08036a9e b        #0x8036a92
+08036aa0 movw     r0, #0x4200
+
+Literal 40020000 at 80375c0; preceding code is a candidate
+08037590 bics     r1, r6
+08037592 str      r1, [r0]
+08037594 adds     r0, r0, #4
+08037596 ldr      r1, [r0]
+08037598 bics     r1, r6
+0803759a str      r1, [r0]
+0803759c adds     r0, r0, #4
+0803759e ldr      r1, [r0]
+080375a0 bics     r1, r6
+080375a2 str      r1, [r0]
+080375a4 adds     r0, r0, #4
+080375a6 ldr      r1, [r0]
+080375a8 bics     r1, r6
+080375aa str      r1, [r0]
+080375ac mov      r0, r3
+080375ae bl       #0x80001d2
+080375b2 adds     r5, r5, #1
+080375b4 cmp      r5, #0x10
+080375b6 blo      #0x80374d6
+080375b8 pop.w    {r4, r5, r6, r7, r8, sb, sl, fp, ip, pc}
+080375bc adds     r0, #0
+080375be ands     r1, r0
+
+Literal 40020000 at 8037784; preceding code is a candidate
+08037754 ldr      r2, [pc, #0x20]
+08037756 adds     r2, #0xc
+08037758 ldr      r0, [r2]
+0803775a ldr      r3, [r5, #4]
+0803775c bics     r0, r7
+0803775e lsls     r3, r3, #0xa
+08037760 bpl      #0x8037764
+08037762 orrs     r0, r7
+08037764 str      r0, [r2]
+08037766 mov      r0, r1
+08037768 bl       #0x80001d2
+0803776c adds     r6, r6, #1
+0803776e cmp      r6, #0x10
+08037770 blo.w    #0x80375fa
+08037774 pop.w    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
+08037778 subs     r4, #0
+0803777a ands     r1, r0
+0803777c subs     r0, #0x44
+0803777e ands     r2, r0
+08037780 adds     r0, #0
+08037782 ands     r1, r0
+
+Literal 40020000 at 8039a6c; preceding code is a candidate
+08039a3c str      r4, [sp, #8]
+08039a3e mov      r0, sb
+08039a40 bl       #0x80375e0
+08039a44 movs     r0, #0x1f
+08039a46 strd     r0, r5, [sp]
+08039a4a mov      r1, sp
+08039a4c str      r4, [sp, #8]
+08039a4e ldr      r0, [pc, #0x1c]
+08039a50 bl       #0x80375e0
+08039a54 add      sp, #0x14
+08039a56 pop.w    {r4, r5, r6, r7, r8, sb, sl, fp, pc}
+08039a5a movs     r0, r0
+08039a5c lsrs     r0, r0, #0x20
+08039a5e ands     r2, r0
+08039a60 asrs     r0, r0, #0x20
+08039a62 ands     r2, r0
+08039a64 lsls     r0, r0, #0x10
+08039a66 ands     r2, r0
+08039a68 lsrs     r0, r0, #0x10
+08039a6a ands     r2, r0

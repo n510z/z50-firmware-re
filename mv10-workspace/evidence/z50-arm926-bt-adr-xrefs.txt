@@ -1,0 +1,21 @@
+# PC-relative string refs in ARM926 blob (runtime base 0xC1000000)
+AllocChannel() localCid                  str 0xc1078b84  ref 0xc107887e  Thumb ADR
+AllocChannel() localCid                  str 0xc1078b84  ref 0xc10789ca  Thumb ADR
+BTE_TYPE_BASE_L2CAP                      str 0xc1048a4c  ref 0xc10489e8  Thumb ADR
+CAM_GATTC_NOTIFY_UPDATE                  str 0xc102cfa8  ref 0xc102ce20  Thumb ADR
+CAM_GATTC_NOTIFY_UPDATE                  str 0xc1092230  ref 0xc1091f3c  Thumb ADR
+CAM_Inquiry(%d, %d) return               str 0xc101c348  ref 0xc101bfaa  Thumb ADR
+CAM_LE_SCAN_REPORT                       str 0xc102cec8  ref 0xc102cdf8  Thumb ADR
+CAM_LE_SCAN_REPORT                       str 0xc109213c  ref 0xc1091f14  Thumb ADR
+CAM_SPPREAD_ACCEPT                       str 0xc10253c0  ref 0xc10250a8  Thumb ADR
+CAM_SPPREAD_ACCEPT                       str 0xc109269c  ref 0xc10923d6  Thumb ADR
+L2Cap_FreeChannel(                       str 0xc1078b30  ref 0xc1078774  Thumb ADR
+ODR_CONN_PSM_UNSUPP                      str 0xc103f7bc  ref 0xc103f49e  Thumb ADR
+PSM Registered %04x.                     str 0xc10714a0  ref 0xc107116c  Thumb ADR
+PSM Registered %04x.                     str 0xc1076fc4  ref 0xc1076c60  Thumb ADR
+Pairing OK                               str 0xc101de10  ref 0xc101db2a  Thumb ADR
+Pairing Request status                   str 0xc105bb74  ref 0xc105b8be  Thumb ADR
+SDP_Query() returned                     str 0xc1057cb4  ref 0xc1057988  Thumb ADR
+SPP_CONNECT rcvd.                        str 0xc102325c  ref 0xc102303e  Thumb ADR
+SPP_Open                                 str 0xc105819c  ref 0xc1057fe2  Thumb ADR
+service available on RFCOMM channel      str 0xc1058174  ref 0xc1057fde  Thumb ADR

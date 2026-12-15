@@ -1,0 +1,3 @@
+# Thumb. S13. Sensor request type
+0x1011e0cd sensor_request_type
+0x1010d051 sensor_request_build

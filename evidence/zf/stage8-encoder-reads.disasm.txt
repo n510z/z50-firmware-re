@@ -1,0 +1,211 @@
+
+CALL 102ab398 -> 102bf616; context may start mid-instruction
+102ab380 cmp      r3, #1
+102ab382 beq      #0x102ab3c2
+102ab384 cbz      r1, #0x102ab3d0
+102ab386 movw     r4, #0x47c
+102ab38a ldr      r1, [r6, #4]
+102ab38c mov      r0, r4
+102ab38e bl       #0x102bf612
+102ab392 movs     r7, #1
+102ab394 mov      r0, r4
+102ab396 mov      r1, sp
+102ab398 bl       #0x102bf616
+102ab39c ldr      r0, [sp]
+102ab39e tst      r0, r7
+102ab3a0 bne      #0x102ab394
+102ab3a2 ldr      r1, [r6]
+102ab3a4 mov      r0, r5
+102ab3a6 pop.w    {r3, r4, r5, r6, r7, lr}
+102ab3aa b.w      #0x102bf612
+102ab3ae movw     r5, #0x494
+102ab3b2 b        #0x102ab37e
+
+CALL 102bf420 -> 102bf616; context may start mid-instruction
+102bf408 sxth     r0, r6
+102bf40a asrs     r2, r4, #1
+102bf40c ldrb     r0, [r4, #0x19]
+102bf40e stm      r1!, {r7}
+102bf410 push     {r3, r4, r5, lr}
+102bf412 mov      r4, r0
+102bf414 movw     r5, #0x4f0
+102bf418 movs     r0, #0
+102bf41a mov      r1, sp
+102bf41c str      r0, [sp]
+102bf41e mov      r0, r5
+102bf420 bl       #0x102bf616
+102bf424 ldr      r0, [sp]
+102bf426 cbz      r4, #0x102bf434
+102bf428 and      r1, r0, #7
+102bf42c mov      r0, r5
+102bf42e bl       #0x102bf612
+102bf432 pop      {r3, r4, r5, pc}
+102bf434 orr      r1, r0, #8
+102bf438 b        #0x102bf42c
+102bf43a push     {r3, r4, r5, lr}
+
+CALL 102bf44a -> 102bf616; context may start mid-instruction
+102bf432 pop      {r3, r4, r5, pc}
+102bf434 orr      r1, r0, #8
+102bf438 b        #0x102bf42c
+102bf43a push     {r3, r4, r5, lr}
+102bf43c mov      r4, r0
+102bf43e movw     r5, #0x4f0
+102bf442 movs     r0, #0
+102bf444 mov      r1, sp
+102bf446 str      r0, [sp]
+102bf448 mov      r0, r5
+102bf44a bl       #0x102bf616
+102bf44e ldr      r0, [sp]
+102bf450 cbz      r4, #0x102bf45e
+102bf452 and      r1, r0, #0xd
+102bf456 mov      r0, r5
+102bf458 bl       #0x102bf612
+102bf45c pop      {r3, r4, r5, pc}
+102bf45e orr      r1, r0, #2
+102bf462 b        #0x102bf456
+102bf464 push     {r3, r4, r5, lr}
+
+CALL 102bf474 -> 102bf616; context may start mid-instruction
+102bf45c pop      {r3, r4, r5, pc}
+102bf45e orr      r1, r0, #2
+102bf462 b        #0x102bf456
+102bf464 push     {r3, r4, r5, lr}
+102bf466 mov      r4, r0
+102bf468 movw     r5, #0x4f0
+102bf46c movs     r0, #0
+102bf46e mov      r1, sp
+102bf470 str      r0, [sp]
+102bf472 mov      r0, r5
+102bf474 bl       #0x102bf616
+102bf478 ldr      r0, [sp]
+102bf47a cbz      r4, #0x102bf488
+102bf47c and      r1, r0, #0xe
+102bf480 mov      r0, r5
+102bf482 bl       #0x102bf612
+102bf486 pop      {r3, r4, r5, pc}
+102bf488 orr      r1, r0, #1
+102bf48c b        #0x102bf480
+102bf48e push     {r3, r4, r5, lr}
+
+CALL 102bf49e -> 102bf616; context may start mid-instruction
+102bf486 pop      {r3, r4, r5, pc}
+102bf488 orr      r1, r0, #1
+102bf48c b        #0x102bf480
+102bf48e push     {r3, r4, r5, lr}
+102bf490 mov      r4, r0
+102bf492 movw     r5, #0x4f0
+102bf496 movs     r0, #0
+102bf498 mov      r1, sp
+102bf49a str      r0, [sp]
+102bf49c mov      r0, r5
+102bf49e bl       #0x102bf616
+102bf4a2 ldr      r0, [sp]
+102bf4a4 cbz      r4, #0x102bf4b2
+102bf4a6 and      r1, r0, #0xb
+102bf4aa mov      r0, r5
+102bf4ac bl       #0x102bf612
+102bf4b0 pop      {r3, r4, r5, pc}
+102bf4b2 orr      r1, r0, #4
+102bf4b6 b        #0x102bf4aa
+102bf4b8 mov      r1, r0
+
+CALL 102bf4be -> 102bf616; context may start mid-instruction
+102bf4a6 and      r1, r0, #0xb
+102bf4aa mov      r0, r5
+102bf4ac bl       #0x102bf612
+102bf4b0 pop      {r3, r4, r5, pc}
+102bf4b2 orr      r1, r0, #4
+102bf4b6 b        #0x102bf4aa
+102bf4b8 mov      r1, r0
+102bf4ba movw     r0, #0x4f0
+102bf4be b.w      #0x102bf616
+102bf4c2 movs     r0, r0
+102bf4c4 movs     r0, #0
+102bf4c6 push     {r4, lr}
+102bf4c8 bl       #0x102bf628
+102bf4cc ldr      r0, [pc, #0x12c]
+102bf4ce ldr      r0, [r0]
+102bf4d0 bl       #0x102bf608
+102bf4d4 movs     r1, #0
+102bf4d6 strb.w   r1, [r0, #0x30]
+
+CALL 102bf5be -> 102bf616; context may start mid-instruction
+102bf5a6 lsls     r2, r0, #4
+102bf5a8 add      r0, sp, #4
+102bf5aa bl       #0x102ce4d8
+102bf5ae ldrd     r0, r1, [sp, #4]
+102bf5b2 strd     r0, r1, [r4, #0x10]
+102bf5b6 movw     r4, #0x4fc
+102bf5ba mov      r1, sp
+102bf5bc mov      r0, r4
+102bf5be bl       #0x102bf616
+102bf5c2 ldr      r0, [sp]
+102bf5c4 orr      r1, r0, #0x1000
+102bf5c8 mov      r0, r4
+102bf5ca bl       #0x102bf612
+102bf5ce mov      r1, sp
+102bf5d0 mov      r0, r4
+102bf5d2 bl       #0x102bf616
+102bf5d6 ldr      r0, [sp]
+102bf5d8 lsls     r0, r0, #0x10
+
+CALL 102bf5d2 -> 102bf616; context may start mid-instruction
+102bf5ba mov      r1, sp
+102bf5bc mov      r0, r4
+102bf5be bl       #0x102bf616
+102bf5c2 ldr      r0, [sp]
+102bf5c4 orr      r1, r0, #0x1000
+102bf5c8 mov      r0, r4
+102bf5ca bl       #0x102bf612
+102bf5ce mov      r1, sp
+102bf5d0 mov      r0, r4
+102bf5d2 bl       #0x102bf616
+102bf5d6 ldr      r0, [sp]
+102bf5d8 lsls     r0, r0, #0x10
+102bf5da bpl      #0x102bf5ce
+102bf5dc bl       #0x102bf530
+102bf5e0 movs     r0, #1
+102bf5e2 bl       #0x102bf410
+102bf5e6 movs     r0, #1
+102bf5e8 bl       #0x102bf43a
+102bf5ec movs     r0, #1
+
+CALL 104ed5c6 -> 102bf616; context may start mid-instruction
+104ed5ae cmp      r3, #1
+104ed5b0 beq      #0x104ed5f0
+104ed5b2 cbz      r1, #0x104ed5fe
+104ed5b4 movw     r4, #0x47c
+104ed5b8 ldr      r1, [r6, #4]
+104ed5ba mov      r0, r4
+104ed5bc bl       #0x102bf612
+104ed5c0 movs     r7, #1
+104ed5c2 mov      r0, r4
+104ed5c4 mov      r1, sp
+104ed5c6 bl       #0x102bf616
+104ed5ca ldr      r0, [sp]
+104ed5cc tst      r0, r7
+104ed5ce bne      #0x104ed5c2
+104ed5d0 ldr      r1, [r6]
+104ed5d2 mov      r0, r5
+104ed5d4 pop.w    {r3, r4, r5, r6, r7, lr}
+104ed5d8 b.w      #0x102bf612
+104ed5dc movw     r5, #0x494
+104ed5e0 b        #0x104ed5ac
+
+CALL 102bf616 -> 102bed0a; context may start mid-instruction
+102bf5fe asrs     r2, r4, #1
+102bf600 mrc2     p0, #5, r0, c0, c15, #0
+102bf604 b.w      #0x102bed7e
+102bf608 b.w      #0x102bedb8
+102bf60c b.w      #0x102beddc
+102bf610 bx       lr
+102bf612 b.w      #0x102bed04
+102bf616 b.w      #0x102bed0a
+102bf61a b.w      #0x102bede4
+102bf61e mov      r3, r1
+102bf620 mov      r1, r0
+102bf622 mov      r0, r3
+102bf624 b.w      #0x102bede4
+102bf628 b.w      #0x102bede8
+102bf62c b.w      #0x102bedfe

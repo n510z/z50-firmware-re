@@ -1,0 +1,22 @@
+
+CALL 1011a6da -> 1018d37a; context may start mid-instruction
+1011a6c2 ldr      r0, [r0]
+1011a6c4 b.w      #0x1018ca8c
+1011a6c8 ldr      r1, [pc, #0xb4]
+1011a6ca adds     r1, #0x24
+1011a6cc ldr.w    r0, [r1, r0, lsl #2]
+1011a6d0 ldr      r0, [r0, #0x54]
+1011a6d2 bx       lr
+1011a6d4 mov      r1, r0
+1011a6d6 ldr      r0, [pc, #0xb0]
+1011a6d8 ldr      r0, [r0]
+1011a6da b.w      #0x1018d37a
+1011a6de cmp      r0, #0
+1011a6e0 push     {r4, lr}
+1011a6e2 beq      #0x1011a6f6
+1011a6e4 ldr      r4, [pc, #0xa0]
+1011a6e6 ldr      r0, [r4]
+1011a6e8 bl       #0x1018c7a8
+1011a6ec ldr      r0, [r4]
+1011a6ee pop.w    {r4, lr}
+1011a6f2 b.w      #0x1018c7fa

@@ -1,0 +1,10 @@
+# OPEN-GATE step 22b: op-4 completion gate and completion continuation, S13.
+0x101432ff frontend_completion_check
+0x1013f481 op4_completion_continuation
+0x1013bfcd frontend_vtable_caller
+0x100758e5 frontend_request_store
+0x100758ed frontend_request_queue
+0x10142fe9 frontend_check_10142fe8
+0x1007734b frontend_1007734a
+0x1013b5ff service_enqueue_1013b5fe
+0x10142343 frontend_10142342

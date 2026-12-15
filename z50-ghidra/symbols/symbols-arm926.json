@@ -1,0 +1,3701 @@
+{
+ "schema": "как symbols.json; адреса ARM926 (линк 0xc1000000). docs/ARM926-RU.md §8. S — по строке/литералу; H — по поведению и симметрии с главным CPU (0x1030b25c..0x1030b57a, драйвер 0x101bc19e..0x101bc434).",
+ "symbols": {
+  "0xc1017fd8": {
+   "name": "Arm926_Assert",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "(cond, file, line); строки 'Assertion Error (No.%02d)', 'File=\"%s\"'"
+  },
+  "0xc10179f8": {
+   "name": "IpcuDrv_Init",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IpcuDriver.c:0x15e; дескрипторы ресурсов 0x152..0x154 (блоки IPCU 0x04250000, 0x24061000, 0x2c041000), прерывания"
+  },
+  "0xc1017acc": {
+   "name": "IpcuDrv_DispatchPending",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "биты 0..0x13 слова состояния -> вызов обработчиков прерываний"
+  },
+  "0xc1017b16": {
+   "name": "IpcuDrv_AcquireMailbox",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "ищет свободный ящик 0..7 (занятость — слово +0x900), захват записью 1<<src в рег.0 и чтением назад"
+  },
+  "0xc1017ba6": {
+   "name": "IpcuDrv_ReleaseMailbox",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.0 := 0"
+  },
+  "0xc1017bca": {
+   "name": "IpcuDrv_SetMode",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.1 := mode&7 (0 — с подтверждением, 4 — асинхронно)"
+  },
+  "0xc1017be8": {
+   "name": "IpcuDrv_SetDest",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.4 := маска каналов-получателей"
+  },
+  "0xc1017c04": {
+   "name": "IpcuDrv_WriteReg8",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.8 (вероятно, сброс маски получателей)"
+  },
+  "0xc1017c20": {
+   "name": "IpcuDrv_WriteReg9",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.9"
+  },
+  "0xc1017c58": {
+   "name": "IpcuDrv_WriteData",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.0x10..0x18 — до 9 слов данных"
+  },
+  "0xc1017cd8": {
+   "name": "IpcuDrv_ReadData",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "чтение рег.0x10..0x18"
+  },
+  "0xc1017e0e": {
+   "name": "IpcuDrv_Send",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.2 := 1"
+  },
+  "0xc1017e28": {
+   "name": "IpcuDrv_GetSource",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "младший бит рег.0 (< 16) -> номер отправителя"
+  },
+  "0xc1017e6a": {
+   "name": "IpcuDrv_AckSet",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.5 := 1<<канал"
+  },
+  "0xc1017ea0": {
+   "name": "IpcuDrv_AckReply",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.0xc := 1<<канал (только для синхронного запроса)"
+  },
+  "0xc1017ed6": {
+   "name": "IpcuDrv_ReadAckStatus",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "чтение рег.0xe"
+  },
+  "0xc1017efc": {
+   "name": "IpcuDrv_ClearAck",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "рег.0xd := маска"
+  },
+  "0xc1017f1a": {
+   "name": "IpcuDrv_SetHandler",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "обработчик прерывания блока"
+  },
+  "0xc1017f32": {
+   "name": "IpcuDrv_RegAddr",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "(desc, idx<0x19) -> адрес регистра ящика: база ящика + idx*4"
+  },
+  "0xc1018114": {
+   "name": "IpcuQueue_Init",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "кольцо (buf, item_size, count)"
+  },
+  "0xc1018132": {
+   "name": "IpcuQueue_Put",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": ""
+  },
+  "0xc10181bc": {
+   "name": "IpcuQueue_Remove",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": ""
+  },
+  "0xc1018224": {
+   "name": "IpcuQueue_First",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": ""
+  },
+  "0xc1018248": {
+   "name": "IpcuQueue_Next",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": ""
+  },
+  "0xc101861a": {
+   "name": "Arm926IpcuService_CreateObjects",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "флаги 'AM926EFS'/'AM926EFR', семафоры 'AM926SR0'..'7' — те же имена у главного CPU 0x1030b25c"
+  },
+  "0xc1018690": {
+   "name": "Arm926IpcuService_Isr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "'Arm926IpcuService.c'; канал 8 — синхр. запрос, 9 — асинхр., 0xa — ответ, 0xb/0xc — подтверждения; главный CPU 0x1030b29e"
+  },
+  "0xc10187f8": {
+   "name": "Arm926IpcuService_Init",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "ресурс 0x152, очереди 8 каналов; главный CPU 0x1030b330 (ресурс 0x153)"
+  },
+  "0xc1018842": {
+   "name": "Arm926IpcuService_StartServers",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "8 задач-серверов"
+  },
+  "0xc1018860": {
+   "name": "Arm926IpcuService_Kick",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "set_flg(AM926EFS, 0x100)"
+  },
+  "0xc101886e": {
+   "name": "Arm926IpcuService_RegisterHandler",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "(service 0..7, fn); главный CPU 0x1030b382"
+  },
+  "0xc1018876": {
+   "name": "Arm926IpcuService_Call",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "(service, cmd, arg[4], sync) -> результат; главный CPU 0x1030b402"
+  },
+  "0xc1018994": {
+   "name": "Arm926IpcuService_WaitKick",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "ждёт бит 0x100 флага"
+  },
+  "0xc10189ac": {
+   "name": "CArm926IpcuService_SendToTheOther",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "строка-имя 'CArm926IpcuService_SendToTheOther'; главный CPU 0x1030b38c"
+  },
+  "0xc1018a50": {
+   "name": "Cam_Log",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "variadic: форматирует в буфер 0x60 и выводит; префиксы '[WAR]'/'[ERR]'/'Cam'"
+  },
+  "0xc10efef8": {
+   "name": "BcmFw_GetBtPatch",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "-> (0xc110cfb4 .hcd BCM4345C0, 0xfe45)"
+  },
+  "0xc10f2500": {
+   "name": "BcmFw_GetWlanImage",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "режим 1 -> STA 0xc111ce9c/0x84c91, 2 -> APSTA 0xc11a1b30/0x852e6, 3 -> внешний буфер"
+  },
+  "0xc1018ba0": {
+   "name": "Ipcu_Svc0_SystemHandler",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): сервис 0: cmd0 запуск (0xc1093e3a + Kick), cmd1 отладочная команда (0xc1001214), cmd2 0xc104068a.., cmd3 прерывание 0xd7 вкл/выкл"
+  },
+  "0xc1018db8": {
+   "name": "Ipcu_Svc2_CamApiDispatch",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): сервис 2: таблица 0xc123fdb4[cmd < 0x73] — API камеры (app/cam_api)"
+  },
+  "0xc101a46c": {
+   "name": "Ipcu_Svc6_QueueBlockingOp",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): сервис 6 cmd 3,5,6,7,8,0xf (accept/send/sendto/recv/recvfrom/select): в очередь рабочей задачи, ответ — сервис 5 cmd 2..7"
+  },
+  "0xc1019c5e": {
+   "name": "DataSvc_OpenListen",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): сервис 4 cmd0: socket(2,1,0), setsockopt(SOL_SOCKET,4,1), bind(порт), listen(8)"
+  },
+  "0xc10195ac": {
+   "name": "DataSvc_CloseSession",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): закрыть сеанс, сообщить главному CPU: сервис 4 cmd1"
+  },
+  "0xc1019642": {
+   "name": "DataSvc_SendTask",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): задача сеанса: просит данные у главного CPU (сервис 4 cmd4), шлёт в сокет, итог — сервис 4 cmd3"
+  },
+  "0xc1018c42": {
+   "name": "Ipcu_LogToMain",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): строка лога -> главный CPU, сервис 0 cmd0"
+  },
+  "0xc1018c6c": {
+   "name": "Ipcu_NotifyMain_Svc0Cmd1",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): уведомление главному CPU, сервис 0 cmd1 (без аргументов)"
+  },
+  "0xc1018df6": {
+   "name": "CamApi_EventToMain",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): событие API камеры -> главный CPU, сервис 2 cmd0 (event, p1, p2)"
+  },
+  "0xc1019396": {
+   "name": "Ipcu2_Cmd61_CAM_WifiGetStatus",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8.2): сервис 2 cmd 0x61 = CAM_WifiGetStatus, вызов откладывается в очередь IPCU (заглушка 0xc101938c)"
+  },
+  "0xc1018c06": {
+   "name": "CameraApi_IpcuInit",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): регистрирует сервисы 0..7 и запускает Arm926IpcuService"
+  },
+  "0xc1018c26": {
+   "name": "CameraApi_IpcuStart",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): StartServers + задачи CameraApi"
+  },
+  "0xc1018b68": {
+   "name": "CameraApi_Init",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): "
+  },
+  "0xc1018cf2": {
+   "name": "CameraApi_RegisterSvc1",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): сервис 1: консольный ввод от главного CPU -> оболочка 0xc10bf9ce"
+  },
+  "0xc1018cc4": {
+   "name": "CameraApi_RegisterSvc3",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): "
+  },
+  "0xc1018dde": {
+   "name": "CameraApi_RegisterSvc2",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): "
+  },
+  "0xc1019bd0": {
+   "name": "CameraApi_RegisterSvc4to7",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): сервисы 4..7: таблицы 0xc123ffbc, 0xc123ff9c, 0xc123ffd4, 0xc123ff88"
+  },
+  "0xc1019b0a": {
+   "name": "Throughput_Command",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): консольная команда 'throughput' (Start/Stop Throughput)"
+  },
+  "0xc101948c": {
+   "name": "FormatBitrate",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): '%u.%02u Mbps' / 'Kbps' / 'bps'"
+  },
+  "0xc10b0a82": {
+   "name": "so_socket",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): [S] сервис 6 cmd0; DataSvc_OpenListen зовёт (2,1,0)"
+  },
+  "0xc10b0b7a": {
+   "name": "so_bind",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): [S] cmd1; (s, sockaddr_in, 0x10)"
+  },
+  "0xc10b0bf8": {
+   "name": "so_listen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): [S] cmd2; (s, 8)"
+  },
+  "0xc10b0c42": {
+   "name": "so_accept",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd3 через очередь, сервис 5 cmd2; (s, *addr, *len)"
+  },
+  "0xc10b0d80": {
+   "name": "so_connect",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd4; (s, addr, len)"
+  },
+  "0xc10b0e48": {
+   "name": "so_send",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): [S] cmd5 через очередь, сервис 5 cmd3; цикл отправки DataSvc_SendTask (s, buf, len, flags)"
+  },
+  "0xc10b0ee0": {
+   "name": "so_sendto",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd6 через очередь, сервис 5 cmd4; 6 аргументов"
+  },
+  "0xc10b101e": {
+   "name": "so_recv",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd7 через очередь, сервис 5 cmd5"
+  },
+  "0xc10b107c": {
+   "name": "so_recvfrom",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd8 через очередь, сервис 5 cmd6; 6 аргументов"
+  },
+  "0xc10b118c": {
+   "name": "so_close",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd9; 22 вызывающих"
+  },
+  "0xc10b1250": {
+   "name": "so_shutdown",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd 0xa (по порядку BSD)"
+  },
+  "0xc10b16e8": {
+   "name": "so_setsockopt",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): [S] cmd 0xb; (s, 0xffff=SOL_SOCKET, opt, *val, len)"
+  },
+  "0xc10b12fa": {
+   "name": "so_getsockopt",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd 0xc; (s, level, opt, *val, *len)"
+  },
+  "0xc10b19ec": {
+   "name": "so_getsockname",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd 0xd; (s, *addr, *len)"
+  },
+  "0xc10b1a94": {
+   "name": "so_getpeername",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd 0xe; (s, *addr, *len)"
+  },
+  "0xc10b2622": {
+   "name": "so_select",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd 0xf через очередь, сервис 5 cmd7; 5 аргументов"
+  },
+  "0xc10b26d2": {
+   "name": "so_fd_set",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd 0x10 (fd, set)"
+  },
+  "0xc10b245e": {
+   "name": "so_fd_clr",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd 0x11 (fd, set)"
+  },
+  "0xc10b225a": {
+   "name": "so_fd_isset",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd 0x12, возвращает значение"
+  },
+  "0xc10b26fa": {
+   "name": "so_fd_zero",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): cmd 0x13 (set), 16 байт"
+  },
+  "0xc10d6854": {
+   "name": "mdns_RegisterService",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): сервис 5 cmd0 (net/mdns_responder)"
+  },
+  "0xc10d6ad6": {
+   "name": "mdns_DeregisterService",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): сервис 5 cmd1"
+  },
+  "0xc10bb1a0": {
+   "name": "dhcpd_GetLeases",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "manual",
+   "note": "IPCU (docs/ARM926-RU.md §8): сервис 7 cmd0; формат '%03d.%03d.%03d.%03d %02x:...'"
+  },
+  "0xc10f5462": {
+   "name": "wfaSendBitrateData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_tg.c:wfaSendBitrateData; общих строк 7"
+  },
+  "0xc10fd384": {
+   "name": "wfa_dut_init",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/dut/wfa_dut_init.c:wfa_dut_init; общих строк 6"
+  },
+  "0xc10f6258": {
+   "name": "wfaSetDUTPwrMgmt",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_wmmps.c:wfaSetDUTPwrMgmt; общих строк 4"
+  },
+  "0xc10ffa98": {
+   "name": "reporter_printstats",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/src/ReportDefault.c:reporter_printstats; общих строк 4"
+  },
+  "0xc10ffbd4": {
+   "name": "reporter_multistats",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/src/ReportDefault.c:reporter_multistats; общих строк 4"
+  },
+  "0xc10f4598": {
+   "name": "wfaTGSendPing",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_tg.c:wfaTGSendPing; общих строк 3"
+  },
+  "0xc10f4e4e": {
+   "name": "wfaSendLongFile",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_tg.c:wfaSendLongFile; общих строк 3"
+  },
+  "0xc10fe9d2": {
+   "name": "wfaStaP2pStartGrpFormation",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaP2pStartGrpFormation; общих строк 3"
+  },
+  "0xc10f468e": {
+   "name": "wfaTGStopPing",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_tg.c:wfaTGStopPing; общих строк 2"
+  },
+  "0xc10f4730": {
+   "name": "wfaTGConfig",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_tg.c:wfaTGConfig; общих строк 2"
+  },
+  "0xc10f4d80": {
+   "name": "wfaTxSleepTime",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_tg.c:wfaTxSleepTime; общих строк 2"
+  },
+  "0xc10f5de0": {
+   "name": "WfaStaResetAll",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_wmmps.c:WfaStaResetAll; общих строк 2"
+  },
+  "0xc10fe90e": {
+   "name": "wfaStaGetP2pDevAddress",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaGetP2pDevAddress; общих строк 2"
+  },
+  "0xc10fe99e": {
+   "name": "wfaStaStartAutoGo",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaStartAutoGo; общих строк 2"
+  },
+  "0xc10fee14": {
+   "name": "wfaStaGetPsk",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaGetPsk; общих строк 2"
+  },
+  "0xc10fee7c": {
+   "name": "wfaStaGetP2pIpConfig",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaGetP2pIpConfig; общих строк 2"
+  },
+  "0xc10e7430": {
+   "name": "tmout_stop_send",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_thr.c:tmout_stop_send; общих строк 1"
+  },
+  "0xc10e7536": {
+   "name": "wfaSentStatsResp",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_thr.c:wfaSentStatsResp; общих строк 1"
+  },
+  "0xc10e761e": {
+   "name": "sender",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_thr.c:sender; общих строк 1"
+  },
+  "0xc10e7672": {
+   "name": "WfaStaSndHello",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_thr.c:WfaStaSndHello; общих строк 1"
+  },
+  "0xc10f2e26": {
+   "name": "Settings_ParseCommandLine",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/src/Settings.cpp:Settings_ParseCommandLine; общих строк 1"
+  },
+  "0xc10f405c": {
+   "name": "thread_release_nonterm",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/compat/Thread.c:thread_release_nonterm; общих строк 1"
+  },
+  "0xc10f523a": {
+   "name": "wfaSendShortFile",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_tg.c:wfaSendShortFile; общих строк 1"
+  },
+  "0xc10f5908": {
+   "name": "wfaCreateUDPSock",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_sock.c:wfaCreateUDPSock; общих строк 1"
+  },
+  "0xc10f5cf4": {
+   "name": "create_apts_msg",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_wmmps.c:create_apts_msg; общих строк 1"
+  },
+  "0xc10f5d82": {
+   "name": "receiver",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_wmmps.c:receiver; общих строк 1"
+  },
+  "0xc10f6358": {
+   "name": "wfaDecodeTLV",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_tlv.c:wfaDecodeTLV; общих строк 1"
+  },
+  "0xc10faf72": {
+   "name": "Client_write_UDP_FIN",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/src/Client.cpp:Client::write_UDP_FIN; общих строк 1"
+  },
+  "0xc10fb00a": {
+   "name": "Client_Run",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/src/Client.cpp:Client::Run; общих строк 1"
+  },
+  "0xc10fc416": {
+   "name": "reporter_print",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/src/Reporter.c:reporter_print; общих строк 1"
+  },
+  "0xc10fcb90": {
+   "name": "Server_write_UDP_AckFIN",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/src/Server.cpp:Server::write_UDP_AckFIN; общих строк 1"
+  },
+  "0xc10fcf62": {
+   "name": "SockAddr_get_in_addr",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/src/SocketAddr.c:SockAddr_get_in_addr; общих строк 1"
+  },
+  "0xc10fd2cc": {
+   "name": "iperf_warn",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/compat/error.c:warn; общих строк 1"
+  },
+  "0xc10fd2dc": {
+   "name": "warn_errno",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "iperf-2.0.2/compat/error.c:warn_errno; общих строк 1"
+  },
+  "0xc10fdbe4": {
+   "name": "wfaStaGetMacAddress",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaGetMacAddress; общих строк 1"
+  },
+  "0xc10fdd7a": {
+   "name": "wfaStaSetEapTLS",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaSetEapTLS; общих строк 1"
+  },
+  "0xc10fe4e8": {
+   "name": "wfaStaSetSystime",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaSetSystime; общих строк 1"
+  },
+  "0xc10fe51a": {
+   "name": "wfaStaPresetParams",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaPresetParams; общих строк 1"
+  },
+  "0xc10fe946": {
+   "name": "wfaStaSetP2p",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaSetP2p; общих строк 1"
+  },
+  "0xc10fe972": {
+   "name": "wfaStaP2pConnect",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaP2pConnect; общих строк 1"
+  },
+  "0xc10fea0e": {
+   "name": "wfaStaP2pDissolve",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaP2pDissolve; общих строк 1"
+  },
+  "0xc10fea3a": {
+   "name": "wfaStaSendP2pInvReq",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaSendP2pInvReq; общих строк 1"
+  },
+  "0xc10fea66": {
+   "name": "wfaStaAcceptP2pInvReq",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaAcceptP2pInvReq; общих строк 1"
+  },
+  "0xc10fea92": {
+   "name": "wfaStaSendP2pProvDisReq",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaSendP2pProvDisReq; общих строк 1"
+  },
+  "0xc10feabe": {
+   "name": "wfaStaSetWpsPbc",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaSetWpsPbc; общих строк 1"
+  },
+  "0xc10feaea": {
+   "name": "wfaStaWpsReadPin",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaWpsReadPin; общих строк 1"
+  },
+  "0xc10feb1e": {
+   "name": "wfaStaWpsReadLabel",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaWpsReadLabel; общих строк 1"
+  },
+  "0xc10fede8": {
+   "name": "wfaStaWpsEnterPin",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaWpsEnterPin; общих строк 1"
+  },
+  "0xc10fee50": {
+   "name": "wfaStaP2pReset",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaP2pReset; общих строк 1"
+  },
+  "0xc10feedc": {
+   "name": "wfaStaSendServiceDiscoveryReq",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaSendServiceDiscoveryReq; общих строк 1"
+  },
+  "0xc10fef2e": {
+   "name": "wfaStaSetSleepReq",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaSetSleepReq; общих строк 1"
+  },
+  "0xc10fef58": {
+   "name": "wfaStaSetOpportunisticPsReq",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaSetOpportunisticPsReq; общих строк 1"
+  },
+  "0xc10fef82": {
+   "name": "wfaStaAddArpTableEntry",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaAddArpTableEntry; общих строк 1"
+  },
+  "0xc10fefae": {
+   "name": "wfaStaBlockICMPResponse",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaBlockICMPResponse; общих строк 1"
+  },
+  "0xc10ff022": {
+   "name": "wfaStaStartWfdConnection",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaStartWfdConnection; общих строк 1"
+  },
+  "0xc10ff078": {
+   "name": "wfaStaConnectGoStartWfd",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaConnectGoStartWfd; общих строк 1"
+  },
+  "0xc10ff0a4": {
+   "name": "wfaStaGenerateEvent",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaGenerateEvent; общих строк 1"
+  },
+  "0xc10ff0d0": {
+   "name": "wfaStaReinvokeWfdSession",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaReinvokeWfdSession; общих строк 1"
+  },
+  "0xc10ff0fc": {
+   "name": "wfaStaGetParameter",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaGetParameter; общих строк 1"
+  },
+  "0xc10ff128": {
+   "name": "wfaStaNfcAction",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaNfcAction; общих строк 1"
+  },
+  "0xc10ff154": {
+   "name": "wfaStaExecAction",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaExecAction; общих строк 1"
+  },
+  "0xc10ff180": {
+   "name": "wfaStaInvokeCommand",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaInvokeCommand; общих строк 1"
+  },
+  "0xc10ff1ac": {
+   "name": "wfaStaManageService",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaManageService; общих строк 1"
+  },
+  "0xc10ff4c8": {
+   "name": "wfaStaGetEvents",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaGetEvents; общих строк 1"
+  },
+  "0xc10ff4f4": {
+   "name": "wfaStaGetEventDetails",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "source-match",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStaGetEventDetails; общих строк 1"
+  },
+  "0xc10f453c": {
+   "name": "findStreamProfile",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "wfa-dut/lib/wfa_tg.c:findStreamProfile; вызываемый #2 из wfaSendBitrateData"
+  },
+  "0xc10f4554": {
+   "name": "findTGProfile",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "wfa-dut/lib/wfa_tg.c:findTGProfile; вызываемый #1 из wfaSendBitrateData"
+  },
+  "0xc10f544c": {
+   "name": "wfaSleepMilsec",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "wfa-dut/lib/wfa_tg.c:wfaSleepMilsec; вызываемый #5 из wfaSendBitrateData"
+  },
+  "0xc10f5acc": {
+   "name": "wfaTrafficSendTo",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "wfa-dut/lib/wfa_sock.c:wfaTrafficSendTo; вызываемый #4 из wfaSendBitrateData"
+  },
+  "0xc10f5c3c": {
+   "name": "wfa_itime_diff",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "wfa-dut/lib/wfa_miscs.c:wfa_itime_diff; вызываемый #6 из wfaSendBitrateData"
+  },
+  "0xc10f5c68": {
+   "name": "int2BuffBigEndian",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "wfa-dut/lib/wfa_miscs.c:int2BuffBigEndian; вызываемый #3 из wfaSendBitrateData"
+  },
+  "0xc10f6338": {
+   "name": "wfaEncodeTLV",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "wfa-dut/lib/wfa_tlv.c:wfaEncodeTLV; вызываемый #7 из wfaSendBitrateData"
+  },
+  "0xc10fb350": {
+   "name": "Listener_McastJoin",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "iperf-2.0.2/src/Listener.cpp:Listener::McastJoin; единственный вызывающий SockAddr_get_in_addr"
+  },
+  "0xc10fc394": {
+   "name": "PrintMSS",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "iperf-2.0.2/src/Reporter.c:PrintMSS; вызываемый #1 из reporter_print"
+  },
+  "0xc10fd138": {
+   "name": "byte_snprintf",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "iperf-2.0.2/src/stdio.c:byte_snprintf; вызываемый #1 из reporter_printstats"
+  },
+  "0xc10fe868": {
+   "name": "wfaStopPing",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "wfa-dut/lib/wfa_cs.c:wfaStopPing; вызываемый #2 из wfaTGStopPing"
+  },
+  "0xc10fffd2": {
+   "name": "getsock_tcp_mss",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "callgraph",
+   "note": "iperf-2.0.2/src/sockets.c:getsock_tcp_mss; вызываемый #1 из PrintMSS"
+  },
+  "0xc101938c": {
+   "name": "Ipcu2_Cmd61_Deferred",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "отложенный вызов CAM_WifiGetStatus(arg0) из очереди IPCU"
+  },
+  "0xc103fe60": {
+   "name": "BtGattDb_SetDatabase",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x1f; признаки порядок таблицы (build/cam-api.md)"
+  },
+  "0xc104bda2": {
+   "name": "CAM_iAPClose",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x56; признаки L (build/cam-api.md)"
+  },
+  "0xc104c7a0": {
+   "name": "CAM_GetDDBPtr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x16; признаки L (build/cam-api.md)"
+  },
+  "0xc104cf58": {
+   "name": "CAM_iAPConfig",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x53; признаки L (build/cam-api.md)"
+  },
+  "0xc104cf96": {
+   "name": "CAM_iAPInfo",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x54; признаки L (build/cam-api.md)"
+  },
+  "0xc104d04e": {
+   "name": "CAM_iAPOpen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x55; признаки L (build/cam-api.md)"
+  },
+  "0xc104d17c": {
+   "name": "CAM_iAPRead",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x57; признаки L (build/cam-api.md)"
+  },
+  "0xc104d1d0": {
+   "name": "CAM_iAPWrite",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x58; признаки L (build/cam-api.md)"
+  },
+  "0xc104d224": {
+   "name": "CAM_iAPTest",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x59; признаки L (build/cam-api.md)"
+  },
+  "0xc104d280": {
+   "name": "CAM_iAPRequestAppLaunch",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x5a; признаки L (build/cam-api.md)"
+  },
+  "0xc104df38": {
+   "name": "CAM_GetBtLibVersion",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x20; признаки порядок таблицы (build/cam-api.md)"
+  },
+  "0xc1093344": {
+   "name": "CAM_SppOpen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x21; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093376": {
+   "name": "CAM_SppRespond",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x22; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc10933a2": {
+   "name": "CAM_SppClose",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x23; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc10933ca": {
+   "name": "CAM_SppRead",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x24; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc10933fe": {
+   "name": "CAM_SppWrite",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x25; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093432": {
+   "name": "CAM_SppModem",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x26; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093478": {
+   "name": "CAM_WpsRegInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x6a; признаки C (build/cam-api.md)"
+  },
+  "0xc10934a4": {
+   "name": "CAM_WpsRegDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x6b; признаки C (build/cam-api.md)"
+  },
+  "0xc10934cc": {
+   "name": "CAM_WpsRegStart",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x6c; признаки C (build/cam-api.md)"
+  },
+  "0xc1093504": {
+   "name": "CAM_WpsRegCancel",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x6d; признаки C (build/cam-api.md)"
+  },
+  "0xc1093520": {
+   "name": "CAM_WpsEnlInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x6e; признаки C (build/cam-api.md)"
+  },
+  "0xc1093550": {
+   "name": "CAM_WpsEnlDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x6f; признаки C (build/cam-api.md)"
+  },
+  "0xc1093578": {
+   "name": "CAM_WpsEnlStart",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x70; признаки C (build/cam-api.md)"
+  },
+  "0xc10935ac": {
+   "name": "CAM_WpsEnlCancel",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x71; признаки C (build/cam-api.md)"
+  },
+  "0xc10935ce": {
+   "name": "CAM_WpsEnlCreatePinCode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x72; признаки C (build/cam-api.md)"
+  },
+  "0xc1093614": {
+   "name": "CAM_LeInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x33; признаки L+C (build/cam-api.md)"
+  },
+  "0xc109362c": {
+   "name": "CAM_LeDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x34; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093640": {
+   "name": "CAM_LeSetRandomAddress",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x35; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093660": {
+   "name": "CAM_LeGetAdvertTxPower",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x36; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093680": {
+   "name": "CAM_LeStartScanning",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x37; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093694": {
+   "name": "CAM_LeStopScanning",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x38; признаки L+C (build/cam-api.md)"
+  },
+  "0xc10936a8": {
+   "name": "CAM_LeSetVendorAdvertisingData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x39; признаки L+C (build/cam-api.md)"
+  },
+  "0xc10936d6": {
+   "name": "CAM_LeSetAdvertData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x3a; признаки C (build/cam-api.md)"
+  },
+  "0xc1093704": {
+   "name": "CAM_LeSetScanRspData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x3b; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093732": {
+   "name": "CAM_LeSetAdvertParms",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x3c; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093752": {
+   "name": "CAM_LeStartAdvertising",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x3d; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093766": {
+   "name": "CAM_LeStopAdvertising",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x3e; признаки L+C (build/cam-api.md)"
+  },
+  "0xc109377a": {
+   "name": "CAM_LeExtractUuid",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x3f; признаки L (build/cam-api.md)"
+  },
+  "0xc10937b4": {
+   "name": "CAM_LeExtractBtDevAddr",
+   "kind": "func",
+   "evidence": "H",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x40; признаки порядок таблицы (build/cam-api.md)"
+  },
+  "0xc10937e0": {
+   "name": "CAM_LeExtractDeviceName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x41; признаки L (build/cam-api.md)"
+  },
+  "0xc10938f0": {
+   "name": "CAM_FtpServerOpen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x27; признаки C (build/cam-api.md)"
+  },
+  "0xc1093904": {
+   "name": "CAM_FtpServerClose",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x28; признаки C (build/cam-api.md)"
+  },
+  "0xc1093918": {
+   "name": "CAM_FtpServerRespond",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x29; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093930": {
+   "name": "CAM_FtpServerAbort",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x2a; признаки C (build/cam-api.md)"
+  },
+  "0xc1093944": {
+   "name": "CAM_FtpConnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x2b; признаки C (build/cam-api.md)"
+  },
+  "0xc1093964": {
+   "name": "CAM_FtpDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x2c; признаки C (build/cam-api.md)"
+  },
+  "0xc1093978": {
+   "name": "CAM_FtpSetFolder",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x2d; признаки L+C (build/cam-api.md)"
+  },
+  "0xc10939b6": {
+   "name": "CAM_FtpGetFolderListing",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x2e; признаки C (build/cam-api.md)"
+  },
+  "0xc10939ca": {
+   "name": "CAM_FtpWrite",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x2f; признаки L+C (build/cam-api.md)"
+  },
+  "0xc10939f6": {
+   "name": "CAM_FtpRead",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x30; признаки C (build/cam-api.md)"
+  },
+  "0xc1093a1e": {
+   "name": "CAM_FtpPullObject",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x31; признаки C (build/cam-api.md)"
+  },
+  "0xc1093a4a": {
+   "name": "CAM_FtpPushObject",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x32; признаки C (build/cam-api.md)"
+  },
+  "0xc1093a7a": {
+   "name": "CAM_GattcConnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x42; признаки L (build/cam-api.md)"
+  },
+  "0xc1093aa6": {
+   "name": "CAM_GattcDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x43; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093aca": {
+   "name": "CAM_GattcDiscoverService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x44; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093b08": {
+   "name": "CAM_GattcDiscoverCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x45; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093b4e": {
+   "name": "CAM_GattcReadCharacteristicValue",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x46; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093b7a": {
+   "name": "CAM_GattcWriteCharacteristicValue",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x47; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093bb2": {
+   "name": "CAM_GattcSetNotify",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x48; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093be2": {
+   "name": "CAM_GattsRegister",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x49; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093c06": {
+   "name": "CAM_GattsUnregister",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x4a; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093c2a": {
+   "name": "CAM_GattsInitService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x4b; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093c62": {
+   "name": "CAM_GattsAddCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x4c; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093c96": {
+   "name": "CAM_GattsDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x4d; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093cba": {
+   "name": "CAM_GattsReadCharacteristicResponse",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x4e; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093cfc": {
+   "name": "CAM_GattsWriteCharacteristicResponse",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x4f; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093d2c": {
+   "name": "CAM_GattsNotifyCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x50; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093d64": {
+   "name": "CAM_GattsIndicateCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x51; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093d9c": {
+   "name": "CAM_GattsSetDeviceInfoService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x52; признаки L+C (build/cam-api.md)"
+  },
+  "0xc1093ddc": {
+   "name": "CAM_CameraApiInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "тест: bl + лог CAM_CameraApiInit() return=%d (0xc101b1d0)"
+  },
+  "0xc1093e3a": {
+   "name": "CAM_CameraApiDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "тест: bl + лог CAM_CameraApiDeinit() (0xc101b2dc)"
+  },
+  "0xc1093e5e": {
+   "name": "CAM_Init",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x00; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093e90": {
+   "name": "CAM_Deinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x01; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093ea4": {
+   "name": "CAM_GetLocalAddr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x02; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093ec0": {
+   "name": "CAM_SetLocalCOD",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x03; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093ed4": {
+   "name": "CAM_SetLocalName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x04; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093efe": {
+   "name": "CAM_GetLocalName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x05; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093f1a": {
+   "name": "CAM_SetAccessMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x06; признаки T+C (build/cam-api.md)"
+  },
+  "0xc1093f2e": {
+   "name": "CAM_SetConnMasterRole",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x07; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093f42": {
+   "name": "CAM_SetSecurity",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x08; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093f56": {
+   "name": "CAM_SetDebugMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x09; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093f6a": {
+   "name": "CAM_SetPin",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x0a; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093f86": {
+   "name": "CAM_SspConfirm",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x0b; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093fa2": {
+   "name": "CAM_SspPassKey",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x0c; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093fd4": {
+   "name": "CAM_ExtractAddr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x0d; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1093ff4": {
+   "name": "CAM_Inquiry",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x0e; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1094008": {
+   "name": "CAM_CancelInquiry",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x0f; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc109401c": {
+   "name": "CAM_GetRemoteName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x10; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1094038": {
+   "name": "CAM_CancelGetRemoteName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x11; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc109404c": {
+   "name": "CAM_GetRSSI",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x12; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1094068": {
+   "name": "CAM_QuerySDP",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x13; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1094084": {
+   "name": "CAM_CancelQuery",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x14; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1094098": {
+   "name": "CAM_SaveDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x15; признаки C (build/cam-api.md)"
+  },
+  "0xc10940ac": {
+   "name": "CAM_SetDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x17; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc10940e2": {
+   "name": "CAM_QueryDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x18; признаки T+C (build/cam-api.md)"
+  },
+  "0xc1094106": {
+   "name": "CAM_EnumDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x19; признаки T+C (build/cam-api.md)"
+  },
+  "0xc1094122": {
+   "name": "CAM_DeleteDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x1a; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1094136": {
+   "name": "CAM_ReqSniff",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x1b; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1094156": {
+   "name": "CAM_ReqUnsniff",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x1c; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc1094172": {
+   "name": "CAM_EnterSleepMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x1d; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc109419c": {
+   "name": "CAM_LeaveSleepMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x1e; признаки L+T+C (build/cam-api.md)"
+  },
+  "0xc10941bc": {
+   "name": "CAM_WifiInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x5b; признаки C (build/cam-api.md)"
+  },
+  "0xc10941e8": {
+   "name": "CAM_WifiDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x5c; признаки C (build/cam-api.md)"
+  },
+  "0xc109421c": {
+   "name": "CAM_WifiSoftApStart",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x5d; признаки C (build/cam-api.md)"
+  },
+  "0xc1094254": {
+   "name": "CAM_WifiSoftApStop",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x5e; признаки C (build/cam-api.md)"
+  },
+  "0xc1094274": {
+   "name": "CAM_WifiSoftApDeauth",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x5f; признаки C (build/cam-api.md)"
+  },
+  "0xc10942c8": {
+   "name": "CAM_WifiPrintLog",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x60; признаки C (build/cam-api.md)"
+  },
+  "0xc10942fc": {
+   "name": "CAM_WifiGetStatus",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x61; признаки C (build/cam-api.md)"
+  },
+  "0xc1094338": {
+   "name": "CAM_WifiGetVersion",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x62; признаки C (build/cam-api.md)"
+  },
+  "0xc109437c": {
+   "name": "CAM_WifiGetMac",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x63; признаки C (build/cam-api.md)"
+  },
+  "0xc10943b8": {
+   "name": "CAM_WifiSetCountryCode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x64; признаки C (build/cam-api.md)"
+  },
+  "0xc10943f2": {
+   "name": "CAM_WifiGetChannelList",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x65; признаки C (build/cam-api.md)"
+  },
+  "0xc109442e": {
+   "name": "CAM_WifiScan",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x66; признаки C (build/cam-api.md)"
+  },
+  "0xc1094474": {
+   "name": "CAM_WifiConnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x67; признаки C (build/cam-api.md)"
+  },
+  "0xc10944ae": {
+   "name": "CAM_WifiDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x68; признаки C (build/cam-api.md)"
+  },
+  "0xc10944d6": {
+   "name": "CAM_WifiNetifUp",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "IPCU сервис 2 cmd 0x69; признаки C (build/cam-api.md)"
+  },
+  "0xc109451c": {
+   "name": "CamCore_WpsRegInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x6a: сообщение стеку класс/подкод 0x1c/0x01"
+  },
+  "0xc1094542": {
+   "name": "CamCore_WpsRegDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x6b: сообщение стеку класс/подкод 0x1c/0x02"
+  },
+  "0xc1094564": {
+   "name": "CamCore_WpsRegStart",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x6c: сообщение стеку класс/подкод 0x1c/0x03"
+  },
+  "0xc109458e": {
+   "name": "CamCore_WpsRegCancel",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x6d: сообщение стеку класс/подкод 0x1c/0x04"
+  },
+  "0xc10945b0": {
+   "name": "CamCore_WpsEnlInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x6e: сообщение стеку класс/подкод 0x1c/0x05"
+  },
+  "0xc10945d6": {
+   "name": "CamCore_WpsEnlDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x6f: сообщение стеку класс/подкод 0x1c/0x06"
+  },
+  "0xc10945f8": {
+   "name": "CamCore_WpsEnlStart",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x70: сообщение стеку класс/подкод 0x1c/0x07"
+  },
+  "0xc1094622": {
+   "name": "CamCore_WpsEnlCancel",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x71: сообщение стеку класс/подкод 0x1c/0x08"
+  },
+  "0xc1094644": {
+   "name": "CamCore_WpsEnlCreatePinCode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x72: сообщение стеку класс/подкод 0x1c/0x09"
+  },
+  "0xc109466e": {
+   "name": "CamCore_LeInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x33: сообщение стеку класс/подкод 0x0a/0x01"
+  },
+  "0xc1094698": {
+   "name": "CamCore_LeDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x34: сообщение стеку класс/подкод 0x0a/0x02"
+  },
+  "0xc10946c2": {
+   "name": "CamCore_LeSetRandomAddress",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x35: сообщение стеку класс/подкод 0x0a/0x03"
+  },
+  "0xc10946fc": {
+   "name": "CamCore_LeGetAdvertTxPower",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x36: сообщение стеку класс/подкод 0x0a/0x04"
+  },
+  "0xc1094732": {
+   "name": "CamCore_LeStartScanning",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x37: сообщение стеку класс/подкод 0x0a/0x05"
+  },
+  "0xc109475c": {
+   "name": "CamCore_LeStopScanning",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x38: сообщение стеку класс/подкод 0x0a/0x06"
+  },
+  "0xc1094786": {
+   "name": "CamCore_LeSetVendorAdvertisingData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x39: сообщение стеку класс/подкод 0x0a/0x07"
+  },
+  "0xc10947d4": {
+   "name": "CamCore_LeSetAdvertData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x3a: сообщение стеку класс/подкод 0x0a/0x08"
+  },
+  "0xc1094820": {
+   "name": "CamCore_LeSetScanRspData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x3b: сообщение стеку класс/подкод 0x0a/0x09"
+  },
+  "0xc109486c": {
+   "name": "CamCore_LeSetAdvertParms",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x3c: сообщение стеку класс/подкод 0x0a/0x0a"
+  },
+  "0xc10948a4": {
+   "name": "CamCore_LeStartAdvertising",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x3d: сообщение стеку класс/подкод 0x0a/0x0b"
+  },
+  "0xc10948ce": {
+   "name": "CamCore_LeStopAdvertising",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x3e: сообщение стеку класс/подкод 0x0a/0x0c"
+  },
+  "0xc10948f8": {
+   "name": "CamCore_FtpServerOpen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x27: сообщение стеку класс/подкод 0x07/0x01"
+  },
+  "0xc1094922": {
+   "name": "CamCore_FtpServerClose",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x28: сообщение стеку класс/подкод 0x07/0x02"
+  },
+  "0xc109494c": {
+   "name": "CamCore_FtpServerRespond",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x29: сообщение стеку класс/подкод 0x07/0x03"
+  },
+  "0xc109497a": {
+   "name": "CamCore_FtpServerAbort",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x2a: сообщение стеку класс/подкод 0x07/0x04"
+  },
+  "0xc10949a4": {
+   "name": "CamCore_FtpConnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x2b: сообщение стеку класс/подкод 0x07/0x05"
+  },
+  "0xc10949de": {
+   "name": "CamCore_FtpDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x2c: сообщение стеку класс/подкод 0x07/0x06"
+  },
+  "0xc1094a08": {
+   "name": "CamCore_FtpSetFolder",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x2d: сообщение стеку класс/подкод 0x07/0x07"
+  },
+  "0xc1094a5e": {
+   "name": "CamCore_FtpGetFolderListing",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x2e: сообщение стеку класс/подкод 0x07/0x08"
+  },
+  "0xc1094a88": {
+   "name": "CamCore_FtpWrite",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x2f: сообщение стеку класс/подкод 0x07/0x09"
+  },
+  "0xc1094adc": {
+   "name": "CamCore_FtpRead",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x30: сообщение стеку класс/подкод 0x07/0x0a"
+  },
+  "0xc1094b0e": {
+   "name": "CamCore_FtpPullObject",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x31: сообщение стеку класс/подкод 0x07/0x0b"
+  },
+  "0xc1094b5e": {
+   "name": "CamCore_FtpPushObject",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x32: сообщение стеку класс/подкод 0x07/0x0c"
+  },
+  "0xc1094c04": {
+   "name": "CamCore_GattcDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x43: сообщение стеку класс/подкод 0x0d/0x02"
+  },
+  "0xc1094c32": {
+   "name": "CamCore_GattcDiscoverService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x44: сообщение стеку класс/подкод 0x0d/0x03"
+  },
+  "0xc1094c74": {
+   "name": "CamCore_GattcDiscoverCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x45: сообщение стеку класс/подкод 0x0d/0x04"
+  },
+  "0xc1094cc6": {
+   "name": "CamCore_GattcReadCharacteristicValue",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x46: сообщение стеку класс/подкод 0x0d/0x05"
+  },
+  "0xc1094d02": {
+   "name": "CamCore_GattcWriteCharacteristicValue",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x47: сообщение стеку класс/подкод 0x0d/0x06"
+  },
+  "0xc1094d6a": {
+   "name": "CamCore_GattcSetNotify",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x48: сообщение стеку класс/подкод 0x0d/0x07"
+  },
+  "0xc1094daa": {
+   "name": "CamCore_GattsRegister",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x49: сообщение стеку класс/подкод 0x0f/0x01"
+  },
+  "0xc1094dd8": {
+   "name": "CamCore_GattsUnregister",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x4a: сообщение стеку класс/подкод 0x0f/0x02"
+  },
+  "0xc1094e06": {
+   "name": "CamCore_GattsInitService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x4b: сообщение стеку класс/подкод 0x0f/0x03"
+  },
+  "0xc1094e4e": {
+   "name": "CamCore_GattsDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x4d: сообщение стеку класс/подкод 0x0f/0x06"
+  },
+  "0xc1094e7c": {
+   "name": "CamCore_GattsAddCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x4c: сообщение стеку класс/подкод 0x0f/0x04"
+  },
+  "0xc1094f4e": {
+   "name": "CamCore_GattsReadCharacteristicResponse",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x4e: сообщение стеку класс/подкод 0x0f/0x05"
+  },
+  "0xc1094fb0": {
+   "name": "CamCore_GattsWriteCharacteristicResponse",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x4f: сообщение стеку класс/подкод 0x0f/0x07"
+  },
+  "0xc1094fe6": {
+   "name": "CamCore_GattsNotifyCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x50: сообщение стеку класс/подкод 0x0f/0x08"
+  },
+  "0xc1095044": {
+   "name": "CamCore_GattsIndicateCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x51: сообщение стеку класс/подкод 0x0f/0x09"
+  },
+  "0xc10950a2": {
+   "name": "CamCore_GattsSetDeviceInfoService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x52: сообщение стеку класс/подкод 0x0f/0x0a"
+  },
+  "0xc109515e": {
+   "name": "CamCore_Init",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x00: сообщение стеку класс/подкод 0x01/0x02"
+  },
+  "0xc1095190": {
+   "name": "CamCore_Deinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x01: сообщение стеку класс/подкод 0x01/0x03"
+  },
+  "0xc10951ba": {
+   "name": "CamCore_GetLocalAddr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x02: сообщение стеку класс/подкод 0x01/0x04"
+  },
+  "0xc10951e8": {
+   "name": "CamCore_SetLocalCOD",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x03: сообщение стеку класс/подкод 0x01/0x05"
+  },
+  "0xc1095216": {
+   "name": "CamCore_SetLocalName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x04: сообщение стеку класс/подкод 0x01/0x06"
+  },
+  "0xc109524e": {
+   "name": "CamCore_GetLocalName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x05: сообщение стеку класс/подкод 0x01/0x07"
+  },
+  "0xc109527c": {
+   "name": "CamCore_SetAccessMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x06: сообщение стеку класс/подкод 0x01/0x08"
+  },
+  "0xc10952aa": {
+   "name": "CamCore_SetConnMasterRole",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x07: сообщение стеку класс/подкод 0x01/0x09"
+  },
+  "0xc10952d8": {
+   "name": "CamCore_SetSecurity",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x08: сообщение стеку класс/подкод 0x01/0x0a"
+  },
+  "0xc109530a": {
+   "name": "CamCore_SetDebugMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x09: сообщение стеку класс/подкод 0x01/0x0b"
+  },
+  "0xc1095338": {
+   "name": "CamCore_SetPin",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x0a: сообщение стеку класс/подкод 0x01/0x0c"
+  },
+  "0xc1095398": {
+   "name": "CamCore_SspConfirm",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x0b: сообщение стеку класс/подкод 0x01/0x0d"
+  },
+  "0xc10953ca": {
+   "name": "CamCore_SspPassKey",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x0c: сообщение стеку класс/подкод 0x01/0x0e"
+  },
+  "0xc1095422": {
+   "name": "CamCore_ExtractAddr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x0d: сообщение стеку класс/подкод 0x01/0x0f"
+  },
+  "0xc1095454": {
+   "name": "CamCore_Inquiry",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x0e: сообщение стеку класс/подкод 0x01/0x10"
+  },
+  "0xc1095486": {
+   "name": "CamCore_CancelInquiry",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x0f: сообщение стеку класс/подкод 0x01/0x11"
+  },
+  "0xc10954b0": {
+   "name": "CamCore_GetRemoteName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x10: сообщение стеку класс/подкод 0x01/0x12"
+  },
+  "0xc10954de": {
+   "name": "CamCore_CancelGetRemoteName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x11: сообщение стеку класс/подкод 0x01/0x13"
+  },
+  "0xc1095508": {
+   "name": "CamCore_GetRSSI",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x12: сообщение стеку класс/подкод 0x01/0x14"
+  },
+  "0xc109553c": {
+   "name": "CamCore_QuerySDP",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x13: сообщение стеку класс/подкод 0x01/0x15"
+  },
+  "0xc109556a": {
+   "name": "CamCore_CancelQuery",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x14: сообщение стеку класс/подкод 0x01/0x16"
+  },
+  "0xc1095594": {
+   "name": "CamCore_SaveDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x15: сообщение стеку класс/подкод 0x01/0x18"
+  },
+  "0xc10955be": {
+   "name": "CamCore_SetDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x17: сообщение стеку класс/подкод 0x01/0x19"
+  },
+  "0xc10955f4": {
+   "name": "CamCore_QueryDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x18: сообщение стеку класс/подкод 0x01/0x1a"
+  },
+  "0xc109562a": {
+   "name": "CamCore_EnumDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x19: сообщение стеку класс/подкод 0x01/0x1b"
+  },
+  "0xc1095660": {
+   "name": "CamCore_DeleteDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x1a: сообщение стеку класс/подкод 0x01/0x1c"
+  },
+  "0xc109569c": {
+   "name": "CamCore_ReqSniff",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x1b: сообщение стеку класс/подкод 0x01/0x1d"
+  },
+  "0xc10956dc": {
+   "name": "CamCore_ReqUnsniff",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x1c: сообщение стеку класс/подкод 0x01/0x1e"
+  },
+  "0xc109570a": {
+   "name": "CamCore_EnterSleepMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x1d: сообщение стеку класс/подкод 0x01/0x1f"
+  },
+  "0xc109573c": {
+   "name": "CamCore_LeaveSleepMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x1e: сообщение стеку класс/подкод 0x01/0x20"
+  },
+  "0xc1095784": {
+   "name": "CamCore_WifiInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x5b: сообщение стеку класс/подкод 0x19/0x01"
+  },
+  "0xc10957aa": {
+   "name": "CamCore_WifiDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x5c: сообщение стеку класс/подкод 0x19/0x02"
+  },
+  "0xc10957cc": {
+   "name": "CamCore_WifiSoftApStart",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x5d: сообщение стеку класс/подкод 0x19/0x03"
+  },
+  "0xc10957f2": {
+   "name": "CamCore_WifiSoftApStop",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x5e: сообщение стеку класс/подкод 0x19/0x04"
+  },
+  "0xc1095814": {
+   "name": "CamCore_WifiSoftApDeauth",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x5f: сообщение стеку класс/подкод 0x19/0x05"
+  },
+  "0xc1095836": {
+   "name": "CamCore_WifiSoftApChannelSwitch",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро: класс 0x19 подкод 6 = CAM_WIFISOFTAPCHANNELSWITCH_ACCEPT 0x7005; номера IPCU нет"
+  },
+  "0xc1095870": {
+   "name": "CamCore_WifiPrintLog",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x60: сообщение стеку класс/подкод 0x19/0x07"
+  },
+  "0xc1095892": {
+   "name": "CamCore_WifiGetStatus",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x61: сообщение стеку класс/подкод 0x19/0x08"
+  },
+  "0xc10958b8": {
+   "name": "CamCore_WifiGetVersion",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x62: сообщение стеку класс/подкод 0x19/0x09"
+  },
+  "0xc10958e2": {
+   "name": "CamCore_WifiGetMac",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x63: сообщение стеку класс/подкод 0x19/0x0a"
+  },
+  "0xc1095908": {
+   "name": "CamCore_WifiSetCountryCode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x64: сообщение стеку класс/подкод 0x19/0x0b"
+  },
+  "0xc109593e": {
+   "name": "CamCore_WifiGetChannelList",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x65: сообщение стеку класс/подкод 0x19/0x0c"
+  },
+  "0xc1095964": {
+   "name": "CamCore_WifiScan",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x66: сообщение стеку класс/подкод 0x19/0x0d"
+  },
+  "0xc109598a": {
+   "name": "CamCore_WifiConnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x67: сообщение стеку класс/подкод 0x19/0x0e"
+  },
+  "0xc10959b0": {
+   "name": "CamCore_WifiDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x68: сообщение стеку класс/подкод 0x19/0x0f"
+  },
+  "0xc10959d2": {
+   "name": "CamCore_WifiNetifUp",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x69: сообщение стеку класс/подкод 0x19/0x10"
+  },
+  "0xc10959f8": {
+   "name": "CamCore_SppOpen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x21: сообщение стеку класс/подкод 0x04/0x01"
+  },
+  "0xc1095a46": {
+   "name": "CamCore_SppRespond",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x22: сообщение стеку класс/подкод 0x04/0x02"
+  },
+  "0xc1095a78": {
+   "name": "CamCore_SppClose",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x23: сообщение стеку класс/подкод 0x04/0x03"
+  },
+  "0xc1095aa6": {
+   "name": "CamCore_SppRead",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x24: сообщение стеку класс/подкод 0x04/0x04"
+  },
+  "0xc1095ada": {
+   "name": "CamCore_SppWrite",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x25: сообщение стеку класс/подкод 0x04/0x05"
+  },
+  "0xc1095b1c": {
+   "name": "CamCore_SppModem",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "cam-api",
+   "note": "ядро cmd 0x26: сообщение стеку класс/подкод 0x04/0x06"
+  },
+  "0xc1018e46": {
+   "name": "Ipcu2_Cmd00_CAM_Init",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018e56": {
+   "name": "Ipcu2_Cmd01_CAM_Deinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018e5e": {
+   "name": "Ipcu2_Cmd02_CAM_GetLocalAddr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018e68": {
+   "name": "Ipcu2_Cmd03_CAM_SetLocalCOD",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018e72": {
+   "name": "Ipcu2_Cmd04_CAM_SetLocalName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018e7c": {
+   "name": "Ipcu2_Cmd05_CAM_GetLocalName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018e86": {
+   "name": "Ipcu2_Cmd06_CAM_SetAccessMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018e90": {
+   "name": "Ipcu2_Cmd07_CAM_SetConnMasterRole",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018e9a": {
+   "name": "Ipcu2_Cmd08_CAM_SetSecurity",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018ea8": {
+   "name": "Ipcu2_Cmd09_CAM_SetDebugMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018eb2": {
+   "name": "Ipcu2_Cmd0a_CAM_SetPin",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018ec0": {
+   "name": "Ipcu2_Cmd0b_CAM_SspConfirm",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018ece": {
+   "name": "Ipcu2_Cmd0c_CAM_SspPassKey",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018edc": {
+   "name": "Ipcu2_Cmd0d_CAM_ExtractAddr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018eea": {
+   "name": "Ipcu2_Cmd0e_CAM_Inquiry",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018ef8": {
+   "name": "Ipcu2_Cmd0f_CAM_CancelInquiry",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f00": {
+   "name": "Ipcu2_Cmd10_CAM_GetRemoteName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f0a": {
+   "name": "Ipcu2_Cmd11_CAM_CancelGetRemoteName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f12": {
+   "name": "Ipcu2_Cmd12_CAM_GetRSSI",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f1c": {
+   "name": "Ipcu2_Cmd13_CAM_QuerySDP",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f26": {
+   "name": "Ipcu2_Cmd14_CAM_CancelQuery",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f2e": {
+   "name": "Ipcu2_Cmd15_CAM_SaveDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f36": {
+   "name": "Ipcu2_Cmd16_CAM_GetDDBPtr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f50": {
+   "name": "Ipcu2_Cmd17_CAM_SetDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f60": {
+   "name": "Ipcu2_Cmd18_CAM_QueryDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f70": {
+   "name": "Ipcu2_Cmd19_CAM_EnumDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f84": {
+   "name": "Ipcu2_Cmd1a_CAM_DeleteDDB",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f8e": {
+   "name": "Ipcu2_Cmd1b_CAM_ReqSniff",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018f9c": {
+   "name": "Ipcu2_Cmd1c_CAM_ReqUnsniff",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018fa6": {
+   "name": "Ipcu2_Cmd1d_CAM_EnterSleepMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018fb4": {
+   "name": "Ipcu2_Cmd1e_CAM_LeaveSleepMode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018fbc": {
+   "name": "Ipcu2_Cmd1f_BtGattDb_SetDatabase",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018fc8": {
+   "name": "Ipcu2_Cmd20_CAM_GetBtLibVersion",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018fd0": {
+   "name": "Ipcu2_Cmd21_CAM_SppOpen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018fe2": {
+   "name": "Ipcu2_Cmd22_CAM_SppRespond",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018ff4": {
+   "name": "Ipcu2_Cmd23_CAM_SppClose",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019002": {
+   "name": "Ipcu2_Cmd24_CAM_SppRead",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019016": {
+   "name": "Ipcu2_Cmd25_CAM_SppWrite",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101902a": {
+   "name": "Ipcu2_Cmd26_CAM_SppModem",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101903c": {
+   "name": "Ipcu2_Cmd27_CAM_FtpServerOpen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019044": {
+   "name": "Ipcu2_Cmd28_CAM_FtpServerClose",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101904c": {
+   "name": "Ipcu2_Cmd29_CAM_FtpServerRespond",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019056": {
+   "name": "Ipcu2_Cmd2a_CAM_FtpServerAbort",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101905e": {
+   "name": "Ipcu2_Cmd2b_CAM_FtpConnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019068": {
+   "name": "Ipcu2_Cmd2c_CAM_FtpDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019070": {
+   "name": "Ipcu2_Cmd2d_CAM_FtpSetFolder",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101907e": {
+   "name": "Ipcu2_Cmd2e_CAM_FtpGetFolderListing",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019086": {
+   "name": "Ipcu2_Cmd2f_CAM_FtpWrite",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019096": {
+   "name": "Ipcu2_Cmd30_CAM_FtpRead",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10190a4": {
+   "name": "Ipcu2_Cmd31_CAM_FtpPullObject",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10190ae": {
+   "name": "Ipcu2_Cmd32_CAM_FtpPushObject",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10190bc": {
+   "name": "Ipcu2_Cmd33_CAM_LeInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10190c6": {
+   "name": "Ipcu2_Cmd34_CAM_LeDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10190ce": {
+   "name": "Ipcu2_Cmd35_CAM_LeSetRandomAddress",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10190d8": {
+   "name": "Ipcu2_Cmd36_CAM_LeGetAdvertTxPower",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10190e2": {
+   "name": "Ipcu2_Cmd37_CAM_LeStartScanning",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10190ea": {
+   "name": "Ipcu2_Cmd38_CAM_LeStopScanning",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10190f2": {
+   "name": "Ipcu2_Cmd39_CAM_LeSetVendorAdvertisingData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019138": {
+   "name": "Ipcu2_Cmd3a_CAM_LeSetAdvertData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019146": {
+   "name": "Ipcu2_Cmd3b_CAM_LeSetScanRspData",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019154": {
+   "name": "Ipcu2_Cmd3c_CAM_LeSetAdvertParms",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101915e": {
+   "name": "Ipcu2_Cmd3d_CAM_LeStartAdvertising",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019166": {
+   "name": "Ipcu2_Cmd3e_CAM_LeStopAdvertising",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101916e": {
+   "name": "Ipcu2_Cmd3f_CAM_LeExtractUuid",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101917e": {
+   "name": "Ipcu2_Cmd40_CAM_LeExtractBtDevAddr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101918c": {
+   "name": "Ipcu2_Cmd41_CAM_LeExtractDeviceName",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101919c": {
+   "name": "Ipcu2_Cmd42_CAM_GattcConnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10191ae": {
+   "name": "Ipcu2_Cmd43_CAM_GattcDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10191bc": {
+   "name": "Ipcu2_Cmd44_CAM_GattcDiscoverService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10191d0": {
+   "name": "Ipcu2_Cmd45_CAM_GattcDiscoverCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10191e6": {
+   "name": "Ipcu2_Cmd46_CAM_GattcReadCharacteristicValue",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10191f8": {
+   "name": "Ipcu2_Cmd47_CAM_GattcWriteCharacteristicValue",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019212": {
+   "name": "Ipcu2_Cmd48_CAM_GattcSetNotify",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019226": {
+   "name": "Ipcu2_Cmd49_CAM_GattsRegister",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019234": {
+   "name": "Ipcu2_Cmd4a_CAM_GattsUnregister",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019242": {
+   "name": "Ipcu2_Cmd4b_CAM_GattsInitService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101925c": {
+   "name": "Ipcu2_Cmd4c_CAM_GattsAddCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019274": {
+   "name": "Ipcu2_Cmd4d_CAM_GattsDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019282": {
+   "name": "Ipcu2_Cmd4e_CAM_GattsReadCharacteristicResponse",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10192a0": {
+   "name": "Ipcu2_Cmd4f_CAM_GattsWriteCharacteristicResponse",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10192b4": {
+   "name": "Ipcu2_Cmd50_CAM_GattsNotifyCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10192ce": {
+   "name": "Ipcu2_Cmd51_CAM_GattsIndicateCharacteristic",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10192e8": {
+   "name": "Ipcu2_Cmd52_CAM_GattsSetDeviceInfoService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10192f2": {
+   "name": "Ipcu2_Cmd53_CAM_iAPConfig",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10192fc": {
+   "name": "Ipcu2_Cmd54_CAM_iAPInfo",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019306": {
+   "name": "Ipcu2_Cmd55_CAM_iAPOpen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019310": {
+   "name": "Ipcu2_Cmd56_CAM_iAPClose",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019318": {
+   "name": "Ipcu2_Cmd57_CAM_iAPRead",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019326": {
+   "name": "Ipcu2_Cmd58_CAM_iAPWrite",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019334": {
+   "name": "Ipcu2_Cmd59_CAM_iAPTest",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101933c": {
+   "name": "Ipcu2_Cmd5a_CAM_iAPRequestAppLaunch",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101934a": {
+   "name": "Ipcu2_Cmd5b_CAM_WifiInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019354": {
+   "name": "Ipcu2_Cmd5c_CAM_WifiDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101935c": {
+   "name": "Ipcu2_Cmd5d_CAM_WifiSoftApStart",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019374": {
+   "name": "Ipcu2_Cmd5e_CAM_WifiSoftApStop",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101937c": {
+   "name": "Ipcu2_Cmd5f_CAM_WifiSoftApDeauth",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019384": {
+   "name": "Ipcu2_Cmd60_CAM_WifiPrintLog",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10193ca": {
+   "name": "Ipcu2_Cmd62_CAM_WifiGetVersion",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10193d8": {
+   "name": "Ipcu2_Cmd63_CAM_WifiGetMac",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10193e2": {
+   "name": "Ipcu2_Cmd64_CAM_WifiSetCountryCode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10193f0": {
+   "name": "Ipcu2_Cmd65_CAM_WifiGetChannelList",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc10193fa": {
+   "name": "Ipcu2_Cmd66_CAM_WifiScan",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019404": {
+   "name": "Ipcu2_Cmd67_CAM_WifiConnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101940e": {
+   "name": "Ipcu2_Cmd68_CAM_WifiDisconnect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019416": {
+   "name": "Ipcu2_Cmd69_CAM_WifiNetifUp",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019420": {
+   "name": "Ipcu2_Cmd6a_CAM_WpsRegInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101942a": {
+   "name": "Ipcu2_Cmd6b_CAM_WpsRegDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019432": {
+   "name": "Ipcu2_Cmd6c_CAM_WpsRegStart",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019440": {
+   "name": "Ipcu2_Cmd6d_CAM_WpsRegCancel",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019448": {
+   "name": "Ipcu2_Cmd6e_CAM_WpsEnlInit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019452": {
+   "name": "Ipcu2_Cmd6f_CAM_WpsEnlDeinit",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101945a": {
+   "name": "Ipcu2_Cmd70_CAM_WpsEnlStart",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019468": {
+   "name": "Ipcu2_Cmd71_CAM_WpsEnlCancel",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019470": {
+   "name": "Ipcu2_Cmd72_CAM_WpsEnlCreatePinCode",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019de0": {
+   "name": "Ipcu4_Cmd01_DataSvc_CloseSession",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019e64": {
+   "name": "Ipcu4_Cmd02_DataSvc_CloseSession",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019e7a": {
+   "name": "Ipcu4_Cmd03_DataSvc_CloseSession",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019ec6": {
+   "name": "Ipcu4_Cmd04_so_recv",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019f10": {
+   "name": "Ipcu4_Cmd05_IpcuQueue_Put",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019f88": {
+   "name": "Ipcu5_Cmd00_mdns_RegisterService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019fe4": {
+   "name": "Ipcu5_Cmd01_mdns_DeregisterService",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a10c": {
+   "name": "Ipcu5_Cmd02_so_accept",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a136": {
+   "name": "Ipcu5_Cmd03_so_send",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a160": {
+   "name": "Ipcu5_Cmd04_so_sendto",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a198": {
+   "name": "Ipcu5_Cmd05_so_recv",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a200": {
+   "name": "Ipcu5_Cmd06_so_recvfrom",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a236": {
+   "name": "Ipcu5_Cmd07_so_select",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a000": {
+   "name": "Ipcu6_Cmd00_so_socket",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a00a": {
+   "name": "Ipcu6_Cmd01_so_bind",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a014": {
+   "name": "Ipcu6_Cmd02_so_listen",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a01e": {
+   "name": "Ipcu6_Cmd03_Ipcu_Svc6_QueueBlockingOp",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a02c": {
+   "name": "Ipcu6_Cmd04_so_connect",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a036": {
+   "name": "Ipcu6_Cmd05_Ipcu_Svc6_QueueBlockingOp",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a044": {
+   "name": "Ipcu6_Cmd06_Ipcu_Svc6_QueueBlockingOp",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a052": {
+   "name": "Ipcu6_Cmd07_Ipcu_Svc6_QueueBlockingOp",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a060": {
+   "name": "Ipcu6_Cmd08_Ipcu_Svc6_QueueBlockingOp",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a06e": {
+   "name": "Ipcu6_Cmd09_so_close",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a078": {
+   "name": "Ipcu6_Cmd0a_so_shutdown",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a082": {
+   "name": "Ipcu6_Cmd0b_so_setsockopt",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a096": {
+   "name": "Ipcu6_Cmd0c_so_getsockopt",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a0a8": {
+   "name": "Ipcu6_Cmd0d_so_getsockname",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a0b2": {
+   "name": "Ipcu6_Cmd0e_so_getpeername",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a0bc": {
+   "name": "Ipcu6_Cmd0f_Ipcu_Svc6_QueueBlockingOp",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a0ca": {
+   "name": "Ipcu6_Cmd10_so_fd_set",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a0d6": {
+   "name": "Ipcu6_Cmd11_so_fd_clr",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a0e2": {
+   "name": "Ipcu6_Cmd12_so_fd_isset",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a0ec": {
+   "name": "Ipcu6_Cmd13_so_fd_zero",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc101a2f4": {
+   "name": "Ipcu7_Cmd00_dhcpd_GetLeases",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018cd4": {
+   "name": "Ipcu_Svc1_ConsoleHandler",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1018c98": {
+   "name": "Ipcu_Svc3_Handler",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019bc6": {
+   "name": "Ipcu_Svc4_Dispatch",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019bbc": {
+   "name": "Ipcu_Svc5_Dispatch",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019bb2": {
+   "name": "Ipcu_Svc6_Dispatch",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  },
+  "0xc1019ba8": {
+   "name": "Ipcu_Svc7_Dispatch",
+   "kind": "func",
+   "evidence": "S",
+   "origin": "ipcu-table",
+   "note": "обёртка команды IPCU по таблице сервиса (docs/ARM926-RU.md §8.1)"
+  }
+ }
+}

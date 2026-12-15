@@ -1,0 +1,6 @@
+0x1007b1c7 capture_packet
+0x100d26c9 isp_configuration
+0x1010160b readout_selector
+0x10174ebd statistics_mode_selector
+0x10276b43 encoder_buffer_layout
+0x10276bed encoder_parameters

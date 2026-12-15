@@ -1,0 +1,720 @@
+{
+ "schema": 1,
+ "base": "0x10020000",
+ "image": "Z50 C2.60 decoded EG, sha256 57e834fa...",
+ "comment": [
+  "Карта модулей: адресные диапазоны -> каталоги дерева reconstruction.",
+  "Приоритет разрешения: micro_ranges (точные зоны из верифицированных сессий)",
+  "затем prefixes (модули связаны линкером в непрерывные области).",
+  "Неизвестные префиксы -> modules/gen/<0xXXXX> (честная генерика)."
+ ],
+ "micro_ranges": [
+  {
+   "lo": "0x10268000",
+   "hi": "0x1026a000",
+   "module": "services/hdmi",
+   "why": "блок 0x2016: INT132/133 dispatcher 0x10268fd2, ISR 0x10268efc, tk_def_int-паттерн 0x102690b8, transfer engine 0x102693b4/0x10268eaa [S/Q S111]"
+  },
+  {
+   "lo": "0x10173000",
+   "hi": "0x10173300",
+   "module": "kernel/tk-glue",
+   "why": "клей флагов Nikon nk_evf_* 0x10173136..0x10173284 (nk_evf_set 0x10173180 [U], nk_evf_twait_or 0x101731ca)"
+  },
+  {
+   "lo": "0x10110000",
+   "hi": "0x10112000",
+   "module": "drivers/imp",
+   "why": "IMP reset 0x10110c30, init 0x1011093a/0x10110dea"
+  },
+  {
+   "lo": "0x10115000",
+   "hi": "0x10117000",
+   "module": "drivers/videopipe",
+   "why": "писатели T1 0x10115578, T2 0x10115704, RAW 0x101159d8, конфиг 0x10115254, статистика"
+  },
+  {
+   "lo": "0x10124000",
+   "hi": "0x10125000",
+   "module": "drivers/videopipe",
+   "why": "дескриптор G+0x24: 0x101244aa/0x10124616/0x101245da, размер 0x1012464a"
+  },
+  {
+   "lo": "0x10125000",
+   "hi": "0x10128000",
+   "module": "services/capture",
+   "why": "post-ISP геометрия: crop 0x10125248, буферы 0x10126074, вход кодера 0x101271c4"
+  },
+  {
+   "lo": "0x100d9000",
+   "hi": "0x100da000",
+   "module": "drivers/tg",
+   "why": "TG-писатель 0x100d97bc/0x100d97be (строки 0x2006123c)"
+  },
+  {
+   "lo": "0x100e1000",
+   "hi": "0x100e3000",
+   "module": "services/imp",
+   "why": "IMP job service: setup 0x100e215c, acquire 0x100e211a, config 0x100e19f2, run 0x100e1718"
+  },
+  {
+   "lo": "0x100e3800",
+   "hi": "0x100e4000",
+   "module": "core/runtime-stubs",
+   "why": "runtime-стабы диспетчеров 0x100e3f36/0x100e3f44/0x100e3fbe/0x100e3e2a..."
+  },
+  {
+   "lo": "0x100e4700",
+   "hi": "0x100e4900",
+   "module": "drivers/sensor",
+   "why": "sensor glue 0x100e4866"
+  },
+  {
+   "lo": "0x100e4c00",
+   "hi": "0x100e4f00",
+   "module": "core/buffers",
+   "why": "реестр аллокатора буферов 0x100e4dcc (таблица 0x100e4db6, +id*0x68)"
+  },
+  {
+   "lo": "0x10069000",
+   "hi": "0x1006a000",
+   "module": "drivers/sensor",
+   "why": "serial ch8 FIFO-наполнитель 0x1006990c (ctx +0x28/+0x2c/+0x30/+0x1c)"
+  },
+  {
+   "lo": "0x1010d000",
+   "hi": "0x1010e000",
+   "module": "drivers/sensor",
+   "why": "вход цепочки запроса режима сенсора 0x1010d050"
+  },
+  {
+   "lo": "0x1011b000",
+   "hi": "0x1011c000",
+   "module": "drivers/sensor",
+   "why": "0x1011b69a селектор blob2, 0x1011b74c копия 0x50 из драйвер-блоба, 0x1011b8e6 колонка"
+  },
+  {
+   "lo": "0x1011e000",
+   "hi": "0x1011f000",
+   "module": "drivers/sensor",
+   "why": "0x1011e0cc request-type сборщик (msg[0..5])"
+  },
+  {
+   "lo": "0x102e3000",
+   "hi": "0x102e3988",
+   "module": "lib/fileapi",
+   "why": "FAT/SD file API: путь 0x102e3642, open 0x102e3646, close 0x102e36d2; [2026-11-09] сужено: с 0x102e3988 — services/wdc"
+  },
+  {
+   "lo": "0x10292000",
+   "hi": "0x10293000",
+   "module": "lib/fileapi",
+   "why": "write 0x102924fa(h,buf,len,&n)"
+  },
+  {
+   "lo": "0x102f8000",
+   "hi": "0x102f9000",
+   "module": "boot/registrar",
+   "why": "boot registrar 0x102f8904, селектор групп 0x102f8a18 [S/Q v10]"
+  },
+  {
+   "lo": "0x10328000",
+   "hi": "0x10329000",
+   "module": "services/ptp",
+   "why": "PTP sub-command таблица-хендлеры 0x10328538/0x10328568/0x10328582, указатель 0x10328598"
+  },
+  {
+   "lo": "0x10347000",
+   "hi": "0x10348000",
+   "module": "services/ptp",
+   "why": "PTP lookup 0x10347d70, 0x94FF-сессия 0x10347c1c/0x10347bbc"
+  },
+  {
+   "lo": "0x10419000",
+   "hi": "0x1041a000",
+   "module": "services/ptp",
+   "why": "PTP транспорт: отправка 0x104198fc, приём 0x10419810, максимум 0x10419824, ответ 0x1041998a"
+  },
+  {
+   "lo": "0x102c2000",
+   "hi": "0x102c3000",
+   "module": "services/muxer",
+   "why": "MOV-муксер: avc1-писатели 0x102c23c4/0x102c2506, colr 0x102c2700, setter 0x102c237c"
+  },
+  {
+   "lo": "0x10293000",
+   "hi": "0x10294000",
+   "module": "services/movie",
+   "why": "H.264 ctor caller 0x10293602"
+  },
+  {
+   "lo": "0x10297000",
+   "hi": "0x10298000",
+   "module": "services/movie",
+   "why": "movie-сервис 0x10297662 (+0xa0)/0x102977b0 (+0xb2)"
+  },
+  {
+   "lo": "0x100bc000",
+   "hi": "0x100bd000",
+   "module": "services/imp",
+   "why": "тайлы: 0x100bc20a (desc{+0 type,+4 W}, dual, overlap 40)"
+  },
+  {
+   "lo": "0x100ac000",
+   "hi": "0x100ad000",
+   "module": "services/capture",
+   "why": "dual-IMP условие 0x100ac084 (cfg+0xcc)"
+  },
+  {
+   "lo": "0x1014c000",
+   "hi": "0x1014d000",
+   "module": "services/movie",
+   "why": "качество: 0x1014cdb6 (0x151c, 4K-принуждение), 0x1014cdfa"
+  },
+  {
+   "lo": "0x10168000",
+   "hi": "0x10169000",
+   "module": "services/display",
+   "why": "прямоугольники LV FUN_101681f4, callers 0x101683c5/0x101683f1 [К S105/S106]"
+  },
+  {
+   "lo": "0x101d9000",
+   "hi": "0x101da000",
+   "module": "drivers/gpio",
+   "why": "power-GPIO биты 17/13: FUN_101d9250/0x101d9288"
+  },
+  {
+   "lo": "0x101e5000",
+   "hi": "0x101e6000",
+   "module": "services/kept-data",
+   "why": "KeptData 0x101e500e/0x101e50dc (open-gate-symbols.json)"
+  },
+  {
+   "lo": "0x10172200",
+   "hi": "0x10172400",
+   "module": "lib/heap",
+   "why": "malloc 0x10172348, free 0x1017235a, malloc-core 0x101723ee"
+  },
+  {
+   "lo": "0x10172c00",
+   "hi": "0x10173100",
+   "module": "kernel/tk-glue",
+   "why": "stock-хелпер tk_cre_tsk 0x10172c6a, string/setting хелперы"
+  },
+  {
+   "lo": "0x10172f00",
+   "hi": "0x10173060",
+   "module": "lib/libc",
+   "why": "memcpy 0x10172fb4, memset 0x10173018"
+  },
+  {
+   "lo": "0x10172400",
+   "hi": "0x10172500",
+   "module": "core/settings",
+   "why": "setting-accessor 0x10172412(id)"
+  },
+  {
+   "lo": "0x101db000",
+   "hi": "0x101db100",
+   "module": "lib/cache",
+   "why": "clean 0x101db010, invalidate 0x101db04c, clean+invalidate 0x101db080"
+  },
+  {
+   "lo": "0x10235000",
+   "hi": "0x10237000",
+   "module": "core/dispatch",
+   "why": "серверные диспатчеры сообщений (0x102695b6 семейство уходит сюда через stab)"
+  },
+  {
+   "lo": "0x100c7000",
+   "hi": "0x100c8000",
+   "module": "drivers/rawblk",
+   "why": "вызов RAW-писателя 0x101159d8 собирается в 0x100c7aea [S/Q S36]"
+  },
+  {
+   "lo": "0x100c9000",
+   "hi": "0x100ca000",
+   "module": "services/capture",
+   "why": "диспетчер ступеней ресайза 0x100c9254(msg{type,area})"
+  },
+  {
+   "lo": "0x10100000",
+   "hi": "0x10101000",
+   "module": "drivers/videopipe",
+   "why": "T1/T2 выбор 0x10100efa/0x10100f24 (таблицы 0x1136e4dc/0x1136e564)"
+  },
+  {
+   "lo": "0x10079000",
+   "hi": "0x1007a000",
+   "module": "services/capture",
+   "why": "FSM: 0x100793a1 диспетчер, FUN_100799be (0x419000c на 4->5)"
+  },
+  {
+   "lo": "0x1007e000",
+   "hi": "0x1007f000",
+   "module": "services/capture",
+   "why": "FUN_1007e50a (событие 2)"
+  },
+  {
+   "lo": "0x100c7500",
+   "hi": "0x100c7600",
+   "module": "services/capture",
+   "why": "отложенный стоп 0x100c7568 (0xc261dd58)"
+  },
+  {
+   "lo": "0x10116000",
+   "hi": "0x10117000",
+   "module": "services/capture",
+   "why": "0x101165e0 диспетчер 0x41082800"
+  },
+  {
+   "lo": "0x100e4000",
+   "hi": "0x100e4400",
+   "module": "services/imp",
+   "why": "callback-и IMP: 0x100e167f/0x100e159f running, 0x100e1443/0x100e13f1 idle, error 0x100e17e4"
+  },
+  {
+   "lo": "0x102ce000",
+   "hi": "0x102cf000",
+   "module": "services/muxer",
+   "why": "veneer 0x102ce68e/0x102ce692, getter 0x102ce52e"
+  },
+  {
+   "lo": "0x10236000",
+   "hi": "0x10236000",
+   "module": "core/dispatch",
+   "why": "placeholder (не используется)"
+  },
+  {
+   "lo": "0x102e3988",
+   "hi": "0x102ec800",
+   "module": "services/wdc",
+   "why": "Wdc*: WdcBleCtrl.c/WdcBtcCtrl.c/WdcCtrl.c (строки 0x102e4a58/0x102e7208/0x102e7fa8) + Wi-Fi; границы — по связям с Arm926Cam_*/Wdc* (ARM926-RU §8.3) [H]"
+  },
+  {
+   "lo": "0x102b377a",
+   "hi": "0x102b6898",
+   "module": "services/lifeshare",
+   "why": "LifeShareService.c (строки 0x102b3984/0x102b5690), до Std.c 0x102b6898 [H-граница]"
+  },
+  {
+   "lo": "0x102c6a16",
+   "hi": "0x102ce000",
+   "module": "services/lifeshare",
+   "why": "LifeShareBle/Btc/PairingManager/Ptp/SendMark/Wifi.c (строки 0x102c6c2c…0x102cac60) [H-граница]"
+  },
+  {
+   "lo": "0x102cf000",
+   "hi": "0x102d0000",
+   "module": "services/lifeshare",
+   "why": "продолжение LifeShare* после вставки services/muxer 0x102ce000 [H]"
+  },
+  {
+   "lo": "0x102f73c8",
+   "hi": "0x102f8000",
+   "module": "services/lifeshare",
+   "why": "LifeShareBleAuthentication.c/LifeShareBleConnection.c (строки 0x102f7594…0x102f7cf8) [H-граница]"
+  }
+ ],
+ "prefixes": {
+  "0x1002": {
+   "module": "kernel/core",
+   "desc": "старт образа, ядро T-Kernel, объекты ядра"
+  },
+  "0x1003": {
+   "module": "kernel/syscalls",
+   "desc": "syscall-обёртки tk_* (svc-интерфейс)"
+  },
+  "0x1004": {
+   "module": "kernel/core",
+   "desc": "продолжение ядра"
+  },
+  "0x1005": {
+   "module": "kernel/syscalls",
+   "desc": "syscall-обёртки (tk_exd_tsk 0x1005223c, tk_chg_slt 0x10035e70...)"
+  },
+  "0x1006": {
+   "module": "services/state",
+   "desc": "ReleaseStateControl, SyscExternalAccessor, kept-data регистрация"
+  },
+  "0x1007": {
+   "module": "services/capture",
+   "desc": "FrontEndService, capture FSM, beep/memo audio"
+  },
+  "0x1008": {
+   "module": "services/capture",
+   "desc": "SbCommandBuiltInSb, вспомогательные"
+  },
+  "0x1009": {
+   "module": "modules/gen/0x1009",
+   "desc": "не верифицировано"
+  },
+  "0x100a": {
+   "module": "services/capture",
+   "desc": "0x100abef8 geometry reader, 0x100ac084 dual-IMP условие"
+  },
+  "0x100b": {
+   "module": "services/capture",
+   "desc": "0x100b17c0 reader"
+  },
+  "0x100c": {
+   "module": "services/capture",
+   "desc": "capture-диспетчер, dispatch ступеней, RAW-вызовы"
+  },
+  "0x100d": {
+   "module": "drivers/tg",
+   "desc": "TG-конфиг + SettingDataService (10 шт)"
+  },
+  "0x100e": {
+   "module": "core/runtime",
+   "desc": "runtime-стабы, IMP-сервис, sensor glue, буферы (см. micro_ranges)"
+  },
+  "0x100f": {
+   "module": "drivers/shutter",
+   "desc": "ShutterControl"
+  },
+  "0x1010": {
+   "module": "drivers/sensor",
+   "desc": "запрос режима сенсора + SettingDataService"
+  },
+  "0x1011": {
+   "module": "drivers/videopipe",
+   "desc": "TG/RAW/ресайзер-писатели, IMP init, sensor chain (см. micro_ranges)"
+  },
+  "0x1012": {
+   "module": "modules/gen/0x1012",
+   "desc": "не верифицировано"
+  },
+  "0x1013": {
+   "module": "drivers/lens",
+   "desc": "LensSeqSelector"
+  },
+  "0x1014": {
+   "module": "services/movie",
+   "desc": "CaptureCapability, качество/4K-принуждение"
+  },
+  "0x1015": {
+   "module": "services/videopipe",
+   "desc": "capture-конвейер (202 thunks), CaptureStateControlService"
+  },
+  "0x1016": {
+   "module": "services/capture-info",
+   "desc": "CaptureInformationService x39, LensInfo"
+  },
+  "0x1017": {
+   "module": "lib",
+   "desc": "обёртки ядра/libc (см. micro_ranges), DataServiceApi"
+  },
+  "0x1018": {
+   "module": "services/settings",
+   "desc": "SettingDataService"
+  },
+  "0x1019": {
+   "module": "modules/gen/0x1019",
+   "desc": "не верифицировано"
+  },
+  "0x101a": {
+   "module": "services/settings",
+   "desc": "SettingDataService"
+  },
+  "0x101b": {
+   "module": "services/system",
+   "desc": "FirmwareManagement, SettingDataService, ImageInfoService"
+  },
+  "0x101c": {
+   "module": "services/audio",
+   "desc": "FirmwareChkLib, AudioApplicationServiceMovieRec"
+  },
+  "0x101d": {
+   "module": "drivers/gpio",
+   "desc": "GPIO/power"
+  },
+  "0x101e": {
+   "module": "services/settings",
+   "desc": "KeptData, PictureControlService, CaptureSequenceService"
+  },
+  "0x101f": {
+   "module": "services/capture",
+   "desc": "модуль 101f — capture-сервис, LV-блокер (StartLV 0x3)"
+  },
+  "0x1020": {
+   "module": "services/capture",
+   "desc": "CaptureStateControlService x18, IscControlService"
+  },
+  "0x1021": {
+   "module": "services/clock",
+   "desc": "TimeAndLocationService, BodyVrCmdSvc"
+  },
+  "0x1022": {
+   "module": "modules/gen/0x1022",
+   "desc": "нет функций"
+  },
+  "0x1023": {
+   "module": "modules/gen/0x1023",
+   "desc": "нет функций"
+  },
+  "0x1024": {
+   "module": "services/storage",
+   "desc": "caseD (диспетчеры), файловые операции"
+  },
+  "0x1025": {
+   "module": "services/hdmi",
+   "desc": "0x2016 сервис (HDMI/EDID) + MovieRecordApplicationService"
+  },
+  "0x1026": {
+   "module": "services/hdmi",
+   "desc": "0x2016 сервис (см. micro_ranges 0x10268) + DCF/Автосценарии"
+  },
+  "0x1027": {
+   "module": "services/storage",
+   "desc": "StorageEyeFi, DcfRecordDirInfo, AutomaticOperationScript"
+  },
+  "0x1028": {
+   "module": "services/storage",
+   "desc": "LinkageFile, RebuildInfo, WriteStillImage, DcfUsedDirNumbers"
+  },
+  "0x1029": {
+   "module": "services/movie",
+   "desc": "movie-сервис, StillImageTagService, WriteMovieTag (см. micro_ranges)"
+  },
+  "0x102a": {
+   "module": "lib/efiutils",
+   "desc": "LinkedList, Uefi, NetworkApplicationServiceUsbBatteryCharge"
+  },
+  "0x102b": {
+   "module": "lib/efiutils",
+   "desc": "String, DevicePathUtilities, Unaligned, IptcData, LifeShareService"
+  },
+  "0x102c": {
+   "module": "services/muxer",
+   "desc": "MOV-муксер (см. micro_ranges) + LifeSharePairingManager"
+  },
+  "0x102d": {
+   "module": "services/lifeshare",
+   "desc": "PcWifiData, LifeShareSendList"
+  },
+  "0x102e": {
+   "module": "lib/fileapi",
+   "desc": "FAT/SD file API + WdcBleCtrl (см. micro_ranges)"
+  },
+  "0x102f": {
+   "module": "boot",
+   "desc": "boot registrar (см. micro_ranges) + LifeShareBleConnection"
+  },
+  "0x1030": {
+   "module": "services/storage",
+   "desc": "WtWrapData, StorageCardFormatNotify"
+  },
+  "0x1031": {
+   "module": "modules/gen/0x1031",
+   "desc": "thunk-кластер"
+  },
+  "0x1032": {
+   "module": "services/ptp",
+   "desc": "PTP-хендлеры (см. micro_ranges)"
+  },
+  "0x1033": {
+   "module": "modules/gen/0x1033",
+   "desc": "thunk-кластер"
+  },
+  "0x1034": {
+   "module": "services/ptp",
+   "desc": "PTP-операции"
+  },
+  "0x1035": {
+   "module": "services/ptp",
+   "desc": "PtpShutterSpeed"
+  },
+  "0x1036": {
+   "module": "services/ptp",
+   "desc": "PtpPropertyBase + StorageCardFormatNotify"
+  },
+  "0x1037": {
+   "module": "services/display",
+   "desc": "DispInfoExternalAccessor"
+  },
+  "0x1038": {
+   "module": "services/playback",
+   "desc": "PlaybackApplicationServiceDataService, DcfStorageInfo"
+  },
+  "0x1039": {
+   "module": "services/playback",
+   "desc": "MoviePlayApplicationServiceMain"
+  },
+  "0x103b": {
+   "module": "modules/gen/0x103b",
+   "desc": "thunk-кластер"
+  },
+  "0x103c": {
+   "module": "modules/gen/0x103c",
+   "desc": "thunk-кластер"
+  },
+  "0x103e": {
+   "module": "services/display",
+   "desc": "DispInfoExternalAccessor x7"
+  },
+  "0x103f": {
+   "module": "modules/gen/0x103f",
+   "desc": "thunk-кластер"
+  },
+  "0x1040": {
+   "module": "modules/gen/0x1040",
+   "desc": "thunk-кластер"
+  },
+  "0x1041": {
+   "module": "services/ptp",
+   "desc": "PTP-транспорт (см. micro_ranges), SettingDataService"
+  },
+  "0x1042": {
+   "module": "modules/gen/0x1042",
+   "desc": "thunk-кластер"
+  },
+  "0x1045": {
+   "module": "services/display",
+   "desc": "AccessoryStateService, DisplayInformationService"
+  },
+  "0x1046": {
+   "module": "services/ui",
+   "desc": "caseD-диспетчеры"
+  },
+  "0x1048": {
+   "module": "modules/gen/0x1048",
+   "desc": "thunk-кластер"
+  },
+  "0x1049": {
+   "module": "modules/gen/0x1049",
+   "desc": "thunk-кластер"
+  },
+  "0x104a": {
+   "module": "modules/gen/0x104a",
+   "desc": "thunk-кластер"
+  },
+  "0x104b": {
+   "module": "services/playback",
+   "desc": "MoviePlayApplicationService"
+  },
+  "0x104c": {
+   "module": "modules/gen/0x104c",
+   "desc": "thunk-кластер"
+  },
+  "0x104d": {
+   "module": "services/network",
+   "desc": "NetworkApplicationService x19, LinkageFileService"
+  },
+  "0x104e": {
+   "module": "modules/gen/0x104e",
+   "desc": "thunk-кластер"
+  },
+  "0x104f": {
+   "module": "modules/gen/0x104f",
+   "desc": "thunk-кластер"
+  },
+  "0x1050": {
+   "module": "modules/gen/0x1050",
+   "desc": "thunk-кластер"
+  },
+  "0x1051": {
+   "module": "modules/gen/0x1051",
+   "desc": "thunk-кластер"
+  },
+  "0x1052": {
+   "module": "modules/gen/0x1052",
+   "desc": "thunk-кластер"
+  },
+  "0x1053": {
+   "module": "services/ui",
+   "desc": "AutomaticOperationCommand, PtpUsbBatteryChargeHistory"
+  },
+  "0x1054": {
+   "module": "modules/gen/0x1054",
+   "desc": "thunk-кластер"
+  },
+  "0x1055": {
+   "module": "services/ui",
+   "desc": "UI-кластер 105x"
+  },
+  "0x119e": {
+   "module": "drivers/sd",
+   "desc": "SdDriver x11, ExsTopDriver — низкоуровневые драйверы"
+  },
+  "0x119f": {
+   "module": "drivers/soc",
+   "desc": "драйверный кластер"
+  },
+  "0x11a0": {
+   "module": "drivers/soc",
+   "desc": "IpcuDriver, I2cDriver, CgnDriver, aic, UartDriver"
+  },
+  "0x11a1": {
+   "module": "drivers/soc",
+   "desc": "aic x9 — контроллер прерываний/таймеры"
+  },
+  "0x11a2": {
+   "module": "drivers/soc",
+   "desc": "драйверный кластер"
+  },
+  "0x11a3": {
+   "module": "drivers/soc",
+   "desc": "драйверный кластер"
+  },
+  "0x11a4": {
+   "module": "drivers/soc",
+   "desc": "драйверный кластер"
+  },
+  "0x11a5": {
+   "module": "drivers/soc",
+   "desc": "драйверный кластер"
+  },
+  "0x11a6": {
+   "module": "drivers/soc",
+   "desc": "драйверный кластер"
+  },
+  "0x11a7": {
+   "module": "drivers/soc",
+   "desc": "драйверный кластер"
+  },
+  "0x11a8": {
+   "module": "drivers/soc",
+   "desc": "драйверный кластер"
+  },
+  "0x11aa": {
+   "module": "wireless/api",
+   "desc": "wlanapi x4"
+  },
+  "0x11ab": {
+   "module": "wireless/rbn",
+   "desc": "RBN x16"
+  },
+  "0x11ac": {
+   "module": "wireless/core",
+   "desc": "caseD"
+  },
+  "0x11ad": {
+   "module": "wireless/core",
+   "desc": "wfa, Thread"
+  },
+  "0x11ae": {
+   "module": "wireless/app",
+   "desc": "app, wfa, Client, Listener, Server"
+  },
+  "0x11af": {
+   "module": "wireless/core",
+   "desc": "switch8"
+  }
+ },
+ "gen_prefixes_dir": "modules/gen",
+ "data_regions": [
+  {
+   "lo": "0x10560000",
+   "hi": "0x119e0000",
+   "module": "data/tables",
+   "desc": "константные таблицы: ресайзер T1/T2/T3 0x1136e4dc/0x1136e564/0x1136e828, пулы 0x1136a958, маски юнитов 0x11368a68, размеры 0x1136b184/0x1136b1ac, post-ISP 0x113691e0-80, PTP ops 0x11387fe0, суб-команды 0x1138a154, режимы кодера 0x106459cc, шаблоны муксера 0x10645906/0x10645969, таблица сенсора 0x119a9f2e, DeviceInfo 0x11df7140+"
+  },
+  {
+   "lo": "0x11c00000",
+   "hi": "0x11e10000",
+   "module": "data/strings",
+   "desc": "строки/шаблоны (dhcp, wireless, EDID...)"
+  }
+ ]
+}

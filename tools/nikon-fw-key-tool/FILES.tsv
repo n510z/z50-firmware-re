@@ -1,0 +1,7 @@
+path	bytes	date	first comment	non-stdlib imports	flags
+decrypt_firmware.py	9995	2026-11-05	Reject an existing output unless replacement is explicitly enabled.	numpy	
+extract_key.py	15017	2026-11-05	Known-sufficient coverage of all 256 T3 padding blocks; used in error hints.	numpy	
+repack_firmware.py	15325	2026-11-05	Repack a legacy Nikon image with updated CRCs and header digest.		
+solve_signature_e7.py	8296	2026-11-05	Recover the eight-byte header-digest key for legacy Z 8 / Z 9 images.		
+tests/test_validation.py	11351	2026-11-05	Small synthetic containers; no firmware images or recovered keys required.	decrypt_firmware, repack_firmware	
+LICENSE	35823	2026-11-05	GNU General Public License version 3 - the license text of the original project.		

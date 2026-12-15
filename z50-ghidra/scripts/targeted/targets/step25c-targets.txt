@@ -1,0 +1,3 @@
+# OPEN-GATE step 25c: the real-capture-config branch of func_0x10142fe8.
+0x10149779 real_config_branch_10149778
+0x10142f5d light_config_branch_10142f5c

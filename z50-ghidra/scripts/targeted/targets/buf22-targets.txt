@@ -1,0 +1,3 @@
+# Thumb. S13. Buffer builders 0x22/0x24 (mode-dependent, derived from ISP output)
+0x10125b51 buf22_builder
+0x10125ddb buf24_builder

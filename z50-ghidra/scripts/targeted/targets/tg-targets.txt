@@ -1,0 +1,28 @@
+# EXPEED 6 capture timing / sequence block (0x20060000-0x20064000) users, stock Z50 C2.60.
+# Z7 C3.80 analogues per WonderLantern z7-qemu: sequence 100ce030..154, pointer groups 1010c6c4..7ce.
+0x100e4871 tg_program_100e4870
+0x100d8919 tg_set_100d8918
+0x100d8931 tg_set_100d8930
+0x100d8949 tg_set_100d8948
+0x100d8965 tg_set_100d8964
+0x100d8981 tg_set_100d8980
+0x100d8999 tg_set_100d8998
+0x100d89d9 tg_set_100d89d8
+0x100d89e9 tg_set_100d89e8
+0x100d8a05 tg_set_100d8a04
+0x100d8a27 tg_set_100d8a26
+0x100d8a5d tg_set_100d8a5c
+0x100d8b83 tg_set_100d8b82
+0x100d8c5d tg_set_100d8c5c
+0x100d8d39 tg_set_100d8d38
+0x100d8f15 tg_set_100d8f14
+0x100d8f33 tg_set_100d8f32
+0x100d9005 tg_set_100d9004
+0x100d9195 tg_set_100d9194
+0x100d91b9 tg_set_100d91b8
+0x100d91f3 tg_set_100d91f2
+0x100d921d tg_set_100d921c
+0x100d9225 tg_set_100d9224
+0x100d922f tg_set_100d922e
+0x100d9239 tg_set_100d9238
+0x101093f5 tg_caller_101093f4

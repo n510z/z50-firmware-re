@@ -1,0 +1,15 @@
+BTSCAN v2
+arm926 stack flag=0x00000000
+pending code=0x0000FFFF
+handlers registered
+name buffer pointer=0xCBFC7100
+call BluetoothService start (classic)
+start ret=0x00000001
+arm926 stack flag=0x00000000
+call CAM_Inquiry
+inquiry ret=0x00000002
+TIMEOUT, events=0x00000000
+devices=0x00000000
+last code=0x00000000
+last p1=0x00000000
+last p2=0x00000000

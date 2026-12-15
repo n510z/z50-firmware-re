@@ -1,0 +1,3 @@
+# OPEN-GATE step 23c: full functions containing mode sub-state byte+1 writers.
+0x101fb087 mode_helper_101fb086
+0x101fef51 mode_helper_101fef50

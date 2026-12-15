@@ -1,0 +1,11 @@
+# OPEN-GATE step 22c: PREPRO crash path and resource-buffer manager init.
+0x100c6f4d prepro_buffer_alloc_caller
+0x101276eb resource_alloc_wrapper
+0x101222e3 resource_manager_check
+0x101218f1 memory_manager_user_101218f0
+0x10121489 memory_manager_user_10121488
+0x10121ee9 memory_manager_user_10121ee8
+0x10124bbd memory_manager_user_10124bbc
+0x100e4dcc memory_pool_alloc
+0x100e50d0 memory_pool_alloc_inner
+0x100e4e79 memory_pool_free

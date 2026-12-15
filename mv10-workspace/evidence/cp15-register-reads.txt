@@ -1,0 +1,6 @@
+== eg1630_026000.bi.payload
+ ARM-mode MRC p15: MPIDR(0, 0, 0, 5):745, SCTLR(0, 1, 0, 0):6, ACTLR(0, 1, 0, 1):1, CPACR(0, 1, 0, 2):2, TTBR0(0, 2, 0, 0):1, CNTFRQ(0, 14, 0, 0):1, CCSIDR(1, 0, 0, 0):5, CLIDR(1, 0, 0, 1):3, CBAR(4, 15, 0, 0):2
+ Thumb MRC p15: MPIDR(0, 0, 0, 5):48, SCTLR(0, 1, 0, 0):4, TTBR0(0, 2, 0, 0):2, PMCR(0, 9, 12, 0):2
+== eg1620_038000.bi.payload
+ ARM-mode MRC p15: MPIDR(0, 0, 0, 5):745, SCTLR(0, 1, 0, 0):6, ACTLR(0, 1, 0, 1):1, CPACR(0, 1, 0, 2):2, TTBR0(0, 2, 0, 0):1, CNTFRQ(0, 14, 0, 0):1, CCSIDR(1, 0, 0, 0):5, CLIDR(1, 0, 0, 1):3, CBAR(4, 15, 0, 0):2
+ Thumb MRC p15: MPIDR(0, 0, 0, 5):48, SCTLR(0, 1, 0, 0):4, TTBR0(0, 2, 0, 0):2, PMCR(0, 9, 12, 0):2

@@ -1,0 +1,2 @@
+# Thumb. S13. buffer 0x22 geometry helper
+0x10125aa5 buf22_geometry

@@ -1,0 +1,14 @@
+0x1052d221 storage_lifecycle_create
+0x1052d27f storage_lifecycle_init
+0x1052d2ab storage_lifecycle_start
+0x1026b8d9 storage_event_task_create
+0x1026b93b storage_event_callbacks
+0x1026b0fb sd_presence_poll
+0x10252c7b sd_backend_presence
+0x10252a79 sd_backend_attach
+0x1033053f external_input_read
+0x10330309 external_input_irq
+0x10249769 filesystem_task_create
+0x1024a79d filesystem_init
+0x1024a891 filesystem_start
+0x10252379 storage_worker
