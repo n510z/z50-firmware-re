@@ -1,6 +1,6 @@
 # 08. Зонд железа HWPROBE и вопрос о Linux
 
-Дата: 2026-11-14. Классы доказательств — как в `../DEV-GUIDE-RU.md`.
+Дата: 2026-11-14. Классы доказательств — как в [`../DEV-GUIDE-RU.md`](../DEV-GUIDE-RU.md).
 Зонд запущен на камере 2026-11-14, результаты — в разделе 7; отчёт: `../evidence/camera/HWPROBE-1-2026-11-14.TXT`.
 
 ## 1. Что это
@@ -10,10 +10,10 @@
 
 | Файл | Что |
 |---|---|
-| `../apps/hwprobe/hwprobe.c` | исходник |
-| `../apps/build_hwprobe.py` | сборка: `python -B build_hwprobe.py` |
+| [`../apps/hwprobe/hwprobe.c`](../apps/hwprobe/hwprobe.c) | исходник |
+| [`../apps/build_hwprobe.py`](../apps/build_hwprobe.py) | сборка: `python -B build_hwprobe.py` |
 | `../apps/out/hwprobe/SNAKE.NKA` | готовый файл для карты |
-| `../apps/test_hwprobe.py` | стенд Unicorn |
+| [`../apps/test_hwprobe.py`](../apps/test_hwprobe.py) | стенд Unicorn |
 
 По USB то же самое снять нельзя: отладчик читает память и регистры блоков, а регистры самого процессора
 (число ядер, кэши, FPU) доступны только коду, который исполняется на камере.
@@ -229,7 +229,7 @@ python -I -B ../apps/check_hwboot.py HWBOOT.BIN <z50-eg-stock.bin> HWPROBE.TXT
 SCR = 0, как защищённый режим), линия 40 в модели GIC не была включена, проверка «слова восстановлены» сравнивала с нулём,
 а не со значением `OLD`. На камере HWPROBE 3 запущен 2026-11-14 — §8.4.
 
-Расхождение: в `01-HARDWARE-LIMITS-RU.md` база GIC указана `0x2C000000` — это модель QEMU; на камере `CBAR=0x04300000`.
+Расхождение: в [`01-HARDWARE-LIMITS-RU.md`](01-HARDWARE-LIMITS-RU.md) база GIC указана `0x2C000000` — это модель QEMU; на камере `CBAR=0x04300000`.
 
 ### 8.4. HWPROBE 3 на камере (2026-11-14) [К]
 

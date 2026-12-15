@@ -19,7 +19,7 @@
 | ОС | Ubuntu 24.04 |
 | Образ | стоковый расшифрованный EG C2.60 (`z50-eg-stock.bin`), sha256 начинается с `57e834fa…` |
 | Раскладка на сервере | `/opt/z50/{ghidra,jdk,in,work,work_quick,work_flow,work_diff,work_z30,work_z6,work_z7,work_match,projects,scripts}` |
-| Результат | архив `/opt/z50/z50-ghidra-<mode>.tar.gz` (в архивной записке и в `ghidra_server.ps1` он назван `z50-ghidra-export.tar.gz`) и, для `all.sh`, `z50-research-pack.tar.gz` |
+| Результат | архив `/opt/z50/z50-ghidra-<mode>.tar.gz` (в архивной записке и в [`ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) он назван `z50-ghidra-export.tar.gz`) и, для `all.sh`, `z50-research-pack.tar.gz` |
 
 ## 2. Как управлялся прогон
 
@@ -29,8 +29,8 @@
 
 | Действие | Что делает |
 |---|---|
-| `upload` | собирает `entries.tsv` из атласа (`make_entries.py`), заливает по `scp` в `/opt/z50/in/`: `run.sh`, `status_server.py`, `ghidra_url.py`, `make_entries.py`, `Z50FullSeed.java`, `Z50FullExport.java`, список входов и образ; печатает sha256 образа |
-| `start` | поднимает страницу статуса на порту **1111** (если не поднята) и запускает `run.sh` через `nohup` |
+| `upload` | собирает `entries.tsv` из атласа (`make_entries.py`), заливает по `scp` в `/opt/z50/in/`: [`run.sh`](../scripts/server/run.sh), [`status_server.py`](../scripts/server/status_server.py), [`ghidra_url.py`](../scripts/server/ghidra_url.py), `make_entries.py`, `Z50FullSeed.java`, `Z50FullExport.java`, список входов и образ; печатает sha256 образа |
+| `start` | поднимает страницу статуса на порту **1111** (если не поднята) и запускает [`run.sh`](../scripts/server/run.sh) через `nohup` |
 | `status` | фаза, `status.json`, uptime, хвосты журналов, наличие архива |
 | `watch` | то же каждые 60 с до фазы `packed` или `failed` |
 | `fetch` | скачивает архив и распаковывает в `reports/ghidra-full` |

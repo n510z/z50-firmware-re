@@ -2,7 +2,7 @@
 
 [Русская версия](ZF-DONORS-REPORT.ru.md)
 
-> Archival document. Original: `Z:\proshivka\zf-research\REPORT-RU.md`, 2026-11-12.
+> Archival document. Original: [`Z:\proshivka\zf-research\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/REPORT-RU.md), 2026-11-12.
 
 Date: 2026-11-12. A static analysis of files was performed; the camera was not
 reflashed.

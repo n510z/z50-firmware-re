@@ -1,7 +1,7 @@
 # 04. USB: что можно, чего нельзя, как отлаживать
 
-Дата: 2026-11-14. Источники: `emulator/docs/research/PTP-DEBUGGER-RU.md`, `USB-DEBUG-PLAN-RU.md`,
-`USB-S70R-CAMERA-RU.md`, `AUDIO-STACK-RU.md` §8, `emulator/tools/z50_usb/INSTRUCTION-RU.md`.
+Дата: 2026-11-14. Источники: [`emulator/docs/research/PTP-DEBUGGER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/PTP-DEBUGGER-RU.md), [`USB-DEBUG-PLAN-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/USB-DEBUG-PLAN-RU.md),
+[`USB-S70R-CAMERA-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/USB-S70R-CAMERA-RU.md), [`AUDIO-STACK-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/AUDIO-STACK-RU.md) §8, [`emulator/tools/z50_usb/INSTRUCTION-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/z50_usb/INSTRUCTION-RU.md).
 
 ## 1. Ограничения
 
@@ -79,7 +79,7 @@
 зависаний нет.
 
 В более поздних сборках (S105–S122) по USB подменялись параметры тракта на лету: ширина и высота кодера, фильтры.
-Значения живут до выключения. Порядок такого опыта — `S122-SUMMARY-RU.md`, пункт 6.
+Значения живут до выключения. Порядок такого опыта — [`S122-SUMMARY-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/S122-SUMMARY-RU.md), пункт 6.
 
 ## 5. Инструменты на ПК
 
@@ -87,10 +87,10 @@
 
 | Скрипт | Назначение |
 |---|---|
-| `z50_ptp.py` | транспорт WPD |
-| `z50_probe.py` | `info`, `events`, `liveview`, `movie start/stop`, список подкоманд |
-| `z50_record_test.py` | запись ролика с кадрами и событиями |
-| `z50_debug.py` | `identify`, `capture --profile quick|full|calibration` |
+| [`z50_ptp.py`](../../tools/usb/z50_ptp.py) | транспорт WPD |
+| [`z50_probe.py`](../../tools/usb/z50_probe.py) | `info`, `events`, `liveview`, `movie start/stop`, список подкоманд |
+| [`z50_record_test.py`](../../tools/usb/z50_record_test.py) | запись ролика с кадрами и событиями |
+| [`z50_debug.py`](../../tools/usb/z50_debug.py) | `identify`, `capture --profile quick|full|calibration` |
 | `z50_record_capture.py` | одна сессия: снимок до, во время и после записи |
 | `compare_record_capture.py` | таблица отличающихся слов |
 | `z50_fetch_object.py` | скачать ролик |
@@ -180,7 +180,7 @@
 
 ### 8.3 Кнопки
 
-Путь нажатия в прошивке (разбор [S], подтверждён камерными данными `firewere/docs/KEYMAP-Z50-RU.md` [К]):
+Путь нажатия в прошивке (разбор [S], подтверждён камерными данными [`firewere/docs/KEYMAP-Z50-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/KEYMAP-Z50-RU.md) [К]):
 
 ```
 кнопка → внешний MCU → кадр семейства 2 → кодек 0x10245fd7

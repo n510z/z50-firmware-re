@@ -3,7 +3,7 @@
 Дата: 2026-11-16 (выделено из бывшего §4 дока 14; полный агент-отчёт —
 `../tmp/research-2026-11-16/AGENT-EMULATOR-AUDIT.txt`). Классы доказательств: [К] камера,
 [Q] QEMU, [U] Unicorn, [S] статика. Аудит сверяет фактическое состояние `Z:\proshivka\emulator`
-с ТЗ v9 (`emulator/TZ-EMULATOR-RU.md`) — проект уже дальше (TZ v10 от 02.11, сборки S79-S149).
+с ТЗ v9 ([`emulator/TZ-EMULATOR-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/TZ-EMULATOR-RU.md)) — проект уже дальше (TZ v10 от 02.11, сборки S79-S149).
 
 **Цель пользователя:** в эмуляторе показывается полное видео, как на реальной камере (окно для ИИ),
 работают кнопки, эмулируется всё железо.
@@ -48,7 +48,7 @@ boot→menu→LV→MOV не работает» (`emulator/docs/EMULATOR-V11-READ
 | Репо | Что взять | Файлы |
 |---|---|---|
 | **z5-qemu** (та же семья EXPEED) | HTTP-верстак: сервер отдаёт последний `screendump` PPM→PNG + state JSON + очередь клавиш; инъекция клавиш **через собственные API прошивки**: AO_PRESS `0x1059AE16` (ID: left 35, up 36, menu 67, ok 74…), SWITCH_SNAPSHOT `0x101ED79E` / SWITCH_SUBMIT `0x101ED678` (52-байт упаковка; DISP = группа 2 маска 0x100000, полунажатие = группа 0 маска 0x80000000); хост-композит LV-подложки под реальный GUI | `sources/z5-qemu/research/qemu/interactive_view.py`, `key_input.py:5-17`, `shooting_ui.py`, `make_lv_background.py` |
-| **WonderLantern z8-qemu** | браузерный пульт `http://127.0.0.1:8778` (`/frame.png`, `/button/<key>`, `/dial/<axis>/<dir>`, `/state` поллинг 200 мс, клавиатура); нативно-точный путь — настоящий EX03.00 MCU-блоб второй машиной (таблица кнопок GPIO-экспандера: Menu=0x23 бит6→репорт 0x43, OK=бит11→0x4A, MovieRec=0x22 бит12→0x09…); хост-путь — 124-байт switch-записи по serial | `sources/WonderLantern_z8-qemu/tools/control.py`, `control.html`, `docs/native-mcu.md`, `tools/z8_navigation_input.py` |
+| **WonderLantern z8-qemu** | браузерный пульт `http://127.0.0.1:8778` (`/frame.png`, `/button/<key>`, `/dial/<axis>/<dir>`, `/state` поллинг 200 мс, клавиатура); нативно-точный путь — настоящий EX03.00 MCU-блоб второй машиной (таблица кнопок GPIO-экспандера: Menu=0x23 бит6→репорт 0x43, OK=бит11→0x4A, MovieRec=0x22 бит12→0x09…); хост-путь — 124-байт switch-записи по serial | `sources/WonderLantern_z8-qemu/tools/control.py`, `control.html`, [`docs/native-mcu.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a2-emulator/ext/RdWing_z8-qemu/docs/native-mcu.md), `tools/z8_navigation_input.py` |
 | **z6-qemu** | предок нашего `z50_lcd_present` (та же консольная техника + защита AF-ROI) | `sources/z6-qemu/reference/z6-qemu/qemu/nikon-z6.c:2600-2677` |
 
 У нас уже есть всё (адреса ввода Z50 найдены и проверены на камере — §7): консоль (`nikon-z50-gpu.h:575`), PPM-дамп

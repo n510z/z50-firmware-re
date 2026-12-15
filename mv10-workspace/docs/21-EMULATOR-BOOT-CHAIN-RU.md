@@ -148,7 +148,7 @@
 | задержка | канал | тело | откуда |
 |---|---|---|---|
 | 500 мс | 0x10 | `[0]=1 [4]=1`, с +8 `{0, 0x34, 0x34, 0x18}`, затем группы 0x32 и 0x33 | `cam-settings-c24df000.bin` (`0xC24F5414`, `0xC24F5448`); декодер `0x10242608` |
-| +200 мс | 4 | тип 0x13, 0x60 Б, первое сообщение после включения | `cam-ch4-bodies.json` (`0xC25545C4`); декодер `0x10242BAE` копирует тело как есть |
+| +200 мс | 4 | тип 0x13, 0x60 Б, первое сообщение после включения | [`cam-ch4-bodies.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-ch4-bodies.json) (`0xC25545C4`); декодер `0x10242BAE` копирует тело как есть |
 | +1000 мс | 4 | тип 0x13, периодическое | там же (`0xC25546B4`) |
 | +1300 мс | 2 | кадр клавиш «в покое», 0x79 Б: `[0]=1 [4]=1 [0xF]=3 [0x57]=1` | подобран в Unicorn по декодеру `0x10245FD6`; совпадает с кадром камеры `0x200 0 … 3 0x10000 0 0` [U][Q] |
 
@@ -220,19 +220,19 @@
 |---|---|---|
 | `s155-bootlog.txt/.json` | кольцо `0xD0388000` | журнал включения WN, 125 записей (эталон последовательности) |
 | `compare-camera-vs-qemu.txt` | — | первое расхождение журналов |
-| `emu-inputs/emu-inputs.json` + `*.bin` | APPCTL, объекты состояний, клавиши, касание, ЖК | снимок `z50_emu_inputs.py` |
+| [`emu-inputs/emu-inputs.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/emu-inputs.json) + `*.bin` | APPCTL, объекты состояний, клавиши, касание, ЖК | снимок [`z50_emu_inputs.py`](../apps/usb/z50_emu_inputs.py) |
 | `emu-inputs/ctx_c18bea74_wo*.bin` | `0xC18BEA74`, 0x80 / 0x200 | контекст маски «не готово» (+0x28 = 0, +0x08 = 2 на камере) |
 | `emu-inputs/obj_c18c1470_wo.bin` | `0xC18C1470` | объект из контекста |
 | `emu-inputs/cam-settings-c24df000.bin` | `0xC24DF000`, 0x54000 (sha `55c3d2aa…`) | **всё хранилище настроек** (включает элементы NVRAM 7/0xD/0xE/0xF/0x10) |
 | `emu-inputs/cam-nvram-items-c1889338.bin` | `0xC1889338`, 0x690 | описатели элементов NVRAM |
 | `emu-inputs/nvram/nvram-item-*.bin` + `nvram-items.json` | буферы элементов 7, 8, 9, 0xA, 0x11, 0x2A, 0x36, 0x37 | 7/8/9/0xA — рабочие буферы (нули или шум); 0x11 начинается с `AUDIO`; 0x2A — строка `8027770…` (серийный номер?) |
 | `emu-inputs/cam-appctl-c181b090-0x400.bin` | `0xC181B090`, 0x400 | контекст APPCTL после включения (+0x138 = 0x204, +0x2B0/+0x2B1 = 1) |
-| `emu-inputs/cam-fresh-boot-state.json` | `0xC2084428`, `0xC1888A40`, `0xC18BEA74`, `0xC181D75C`, `0xC1824E6C`, `0xC181E508` | состояние сразу после включения |
-| `emu-inputs/cam-sm-c2084428.json`, `cam-pwr-objs.json`, `cam-c1888a4c.json` | модуль питания | автомат включения и его условия |
-| `emu-inputs/cam-screen-c1824df8.json` | `0xC1824DF8`, 0xB0 | экран включения (подсостояние 4) |
-| `emu-inputs/cam-ui-gates.json`, `cam-c181d7dc.json` | `0xC181E508`, `0xC181D75C`, `0xC1824DE0`, `0xC181D7DC` | условия отправки 0x05040016 |
-| `emu-inputs/cam-startwin.json`, `cam-startwin-ctx.json` | `0xC18BD0E0`, `0xC2357DAC`, `0xC2387BC0` | результат стартового окна (= 1) и его контекст |
-| `emu-inputs/cam-msg13.json`, `cam-ch4-bodies.json` | `0xC2358390`, `0xC25545C4`, `0xC25546B4`, `0xC18DA118` | тела канала 4 типа 0x13 |
+| [`emu-inputs/cam-fresh-boot-state.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-fresh-boot-state.json) | `0xC2084428`, `0xC1888A40`, `0xC18BEA74`, `0xC181D75C`, `0xC1824E6C`, `0xC181E508` | состояние сразу после включения |
+| [`emu-inputs/cam-sm-c2084428.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-sm-c2084428.json), [`cam-pwr-objs.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-pwr-objs.json), [`cam-c1888a4c.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-c1888a4c.json) | модуль питания | автомат включения и его условия |
+| [`emu-inputs/cam-screen-c1824df8.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-screen-c1824df8.json) | `0xC1824DF8`, 0xB0 | экран включения (подсостояние 4) |
+| [`emu-inputs/cam-ui-gates.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-ui-gates.json), [`cam-c181d7dc.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-c181d7dc.json) | `0xC181E508`, `0xC181D75C`, `0xC1824DE0`, `0xC181D7DC` | условия отправки 0x05040016 |
+| [`emu-inputs/cam-startwin.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-startwin.json), [`cam-startwin-ctx.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-startwin-ctx.json) | `0xC18BD0E0`, `0xC2357DAC`, `0xC2387BC0` | результат стартового окна (= 1) и его контекст |
+| [`emu-inputs/cam-msg13.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-msg13.json), [`cam-ch4-bodies.json`](../evidence/camera/SAPP-RESUME-R13-2026-11-18/emu-inputs/cam-ch4-bodies.json) | `0xC2358390`, `0xC25545C4`, `0xC25546B4`, `0xC18DA118` | тела канала 4 типа 0x13 |
 
 Ещё с камеры: сырой буфер MCU `0xC1D6C9A4` (общий для всех каналов) показывает каналы 0xA и 4
 с маршрутом 2. Кадр клавиш бывает только при нажатии.

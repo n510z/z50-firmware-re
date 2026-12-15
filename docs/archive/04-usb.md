@@ -5,8 +5,8 @@
 > Archival document. Original: Z:\proshivka\mv10\docs\04-USB-RU.md, 2026-11-14.
 
 Tags (the tags of the original are given in Latin form): [S] — static (image and decompiled-code analysis); [К] — verified on the camera; [U] — Unicorn on real firmware code; [М] — model only (fake-camera test stand); [Q] — QEMU boot.
-Date: 2026-11-14. Sources: `emulator/docs/research/PTP-DEBUGGER-RU.md`, `USB-DEBUG-PLAN-RU.md`,
-`USB-S70R-CAMERA-RU.md`, `AUDIO-STACK-RU.md` §8, `emulator/tools/z50_usb/INSTRUCTION-RU.md`.
+Date: 2026-11-14. Sources: [`emulator/docs/research/PTP-DEBUGGER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/PTP-DEBUGGER-RU.md), [`USB-DEBUG-PLAN-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/USB-DEBUG-PLAN-RU.md),
+[`USB-S70R-CAMERA-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/USB-S70R-CAMERA-RU.md), [`AUDIO-STACK-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/AUDIO-STACK-RU.md) §8, [`emulator/tools/z50_usb/INSTRUCTION-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/z50_usb/INSTRUCTION-RU.md).
 
 ## 1. Limitations
 
@@ -84,7 +84,7 @@ a full one ≈4–5 s, no hangs.
 
 In later builds (S105–S122) pipeline parameters were substituted over USB on the fly: encoder width and
 height, filters. The values survive until power-off. The procedure of such an experiment is in
-`S122-SUMMARY-RU.md`, item 6.
+[`S122-SUMMARY-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/S122-SUMMARY-RU.md), item 6.
 
 ## 5. PC-side tools
 
@@ -92,10 +92,10 @@ Folder `emulator/tools/z50_usb/`:
 
 | Script | Purpose |
 |---|---|
-| `z50_ptp.py` | WPD transport |
-| `z50_probe.py` | `info`, `events`, `liveview`, `movie start/stop`, the list of subcommands |
-| `z50_record_test.py` | recording a clip with frames and events |
-| `z50_debug.py` | `identify`, `capture --profile quick|full|calibration` |
+| [`z50_ptp.py`](../../tools/usb/z50_ptp.py) | WPD transport |
+| [`z50_probe.py`](../../tools/usb/z50_probe.py) | `info`, `events`, `liveview`, `movie start/stop`, the list of subcommands |
+| [`z50_record_test.py`](../../tools/usb/z50_record_test.py) | recording a clip with frames and events |
+| [`z50_debug.py`](../../tools/usb/z50_debug.py) | `identify`, `capture --profile quick|full|calibration` |
 | `z50_record_capture.py` | one session: a snapshot before, during and after recording |
 | `compare_record_capture.py` | a table of differing words |
 | `z50_fetch_object.py` | download a clip |
@@ -188,7 +188,7 @@ gate closed — `0xA001`, and in both cases no data is sent.
 ### 8.3 The buttons
 
 The key press path in the firmware (static analysis [STATIC], confirmed by camera data
-`firewere/docs/KEYMAP-Z50-RU.md` [CAM]):
+[`firewere/docs/KEYMAP-Z50-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/KEYMAP-Z50-RU.md) [CAM]):
 
 ```
 button → external MCU → family-2 frame → codec 0x10245fd7

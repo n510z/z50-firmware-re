@@ -2,9 +2,9 @@
 
 [Русская версия](README.ru.md)
 
-Small host-side tools of this repository. `tools/usb/` — the PTP/WPD transport, probe
+Small host-side tools of this repository. [`tools/usb/`](usb/) — the PTP/WPD transport, probe
 and debug client for live USB work with the camera (details in
-[`docs/usb-debugging.md`](../docs/usb-debugging.md)). `tools/container/` — scripts for
+[`docs/usb-debugging.md`](../docs/usb-debugging.md)). [`tools/container/`](container/) — scripts for
 analyzing the firmware container and donor firmware (details in
 [`docs/container-format.md`](../docs/container-format.md),
 [`docs/xor-and-keys.md`](../docs/xor-and-keys.md)). The scripts handle files carefully:
@@ -15,11 +15,11 @@ they read local files and never write to the camera without an explicit flag
 
 | File | What it is |
 |---|---|
-| `z50_ptp.py` | A Windows WPD transport on top of the stock MTP driver (no driver replacement); the three PTP phases, GUIDs from `WpdMtpExtensions.h` |
-| `z50_probe.py` | The read-only probe: `list`, `info`, `events`, `liveview`, `movie start/stop` (with `--execute`), `service-list` |
-| `z50_record_test.py` | The USB recording test: `D1F0=1 → StartLV → frames → End`, event log; the `--app-mode` mode |
-| `z50_debug.py` | The FEE0–FEE7 debug-build client: `identify`/`capture` with profiles (`quick`, `full`, `imp-deep`, `playback`), address whitelists, an audit log |
-| `z50_firmware_identity.py` | Identifies which build the camera runs: matches selected ROM words against a local build catalog (SHA-256 manifests required) |
+| [`z50_ptp.py`](usb/z50_ptp.py) | A Windows WPD transport on top of the stock MTP driver (no driver replacement); the three PTP phases, GUIDs from `WpdMtpExtensions.h` |
+| [`z50_probe.py`](usb/z50_probe.py) | The read-only probe: `list`, `info`, `events`, `liveview`, `movie start/stop` (with `--execute`), `service-list` |
+| [`z50_record_test.py`](usb/z50_record_test.py) | The USB recording test: `D1F0=1 → StartLV → frames → End`, event log; the `--app-mode` mode |
+| [`z50_debug.py`](usb/z50_debug.py) | The FEE0–FEE7 debug-build client: `identify`/`capture` with profiles (`quick`, `full`, `imp-deep`, `playback`), address whitelists, an audit log |
+| [`z50_firmware_identity.py`](usb/z50_firmware_identity.py) | Identifies which build the camera runs: matches selected ROM words against a local build catalog (SHA-256 manifests required) |
 | [INSTRUCTION.md](usb/INSTRUCTION.md) | Step-by-step instructions for step 1 (English) |
 
 Usage (from the repository root, Python 3):
@@ -41,15 +41,15 @@ manifests for `z50_firmware_identity.py`; `tools/dump_ptp_optable.py` for the
 
 | File | What it is |
 |---|---|
-| `download_donors.py` | Official downloads of the donor firmware (Z50II/Z8/Z9) from the Nikon pages, with a SHA-256 each |
-| `analyze_donors.py` | Recovers the XOR tables from the Z50 control pair, decrypts and fully CRC-verifies the donors, extracts modules and strings |
-| `compare_codec_markers.py` | Searches for HEVC/VPU markers in the extracted EG modules; writes `codec-marker-comparison.json` |
-| `disasm_slice.py` | A disassembly slice (capstone: ARM/Thumb/A64) from an extracted payload |
-| `a64_callers.py` | All direct calls (BL) of a given address in an A64 image |
-| `chain_rebuild.py` | Rebuilds the S78–S101 build chain by invoking the builders in order; `--root <workspace>` |
-| `analysis.json` | The donor parse results: sizes, SHA-256s, packaging scheme, modules |
-| `codec-marker-comparison.json` | The exact marker search results (Z50/Z8/Z9) |
-| `mux-template-inspection.json` | Static MOV-box byte patterns (avc1/avcC etc.) found in the donor images: offsets, context, marked "not a recorded movie" |
+| [`download_donors.py`](container/download_donors.py) | Official downloads of the donor firmware (Z50II/Z8/Z9) from the Nikon pages, with a SHA-256 each |
+| [`analyze_donors.py`](container/analyze_donors.py) | Recovers the XOR tables from the Z50 control pair, decrypts and fully CRC-verifies the donors, extracts modules and strings |
+| [`compare_codec_markers.py`](container/compare_codec_markers.py) | Searches for HEVC/VPU markers in the extracted EG modules; writes [`codec-marker-comparison.json`](container/codec-marker-comparison.json) |
+| [`disasm_slice.py`](container/disasm_slice.py) | A disassembly slice (capstone: ARM/Thumb/A64) from an extracted payload |
+| [`a64_callers.py`](container/a64_callers.py) | All direct calls (BL) of a given address in an A64 image |
+| [`chain_rebuild.py`](container/chain_rebuild.py) | Rebuilds the S78–S101 build chain by invoking the builders in order; `--root <workspace>` |
+| [`analysis.json`](container/analysis.json) | The donor parse results: sizes, SHA-256s, packaging scheme, modules |
+| [`codec-marker-comparison.json`](container/codec-marker-comparison.json) | The exact marker search results (Z50/Z8/Z9) |
+| [`mux-template-inspection.json`](container/mux-template-inspection.json) | Static MOV-box byte patterns (avc1/avcC etc.) found in the donor images: offsets, context, marked "not a recorded movie" |
 
 Usage (the scripts expect the firmware files next to themselves — images are never part
 of the repository):
@@ -69,7 +69,7 @@ module from the `nikon-fw-key-tool` clone and the Z50 control pair
 
 ## tools/evidence-tools/ — extraction of the evidence tables
 
-Small scripts that produced the text tables under `evidence/` in this repository:
+Small scripts that produced the text tables under [`evidence/`](../evidence/) in this repository:
 interrupt name tables, CP15 reads, the EG boot disassembly, the IPCU command map of
 the ARM926 core, the EGL/OpenVG entry tables, the m10v SDK identifier comparison and
 PDF text extraction. All paths are CLI arguments; details, the file table and usage —
@@ -90,7 +90,7 @@ repository. Details, the file table and usage —
 
 35 stage scripts (stage2…stage11) of the Zf donor firmware research, from
 statics to the first live Z50 RAM snapshots over USB; the same-named copies
-that used to sit in `evidence/zf/` have been removed from there — only the
+that used to sit in [`evidence/zf/`](../evidence/zf/) have been removed from there — only the
 data remains. The reports are
 [`docs/references/ZF-*`](../docs/references/README.md); details and the file
 table — [tools/zf-research/README.md](zf-research/README.md).
@@ -121,19 +121,19 @@ file table and usage —
 
 ## Provenance
 
-- workspace: `Z:\proshivka\git\src\tools\z50_usb\` — the originals of `tools/usb/`
+- workspace: `Z:\proshivka\git\src\tools\z50_usb\` — the originals of [`tools/usb/`](usb/)
   (2026-11-02 onwards);
 - workspace: `Z:\proshivka\zf-research\` — the working copies of the donor scripts and
   their results (`analysis.json`, `codec-marker-comparison.json`, 2026-11-12);
 - workspace: `Z:\proshivka\emulator\tools\` — the builders invoked by
   `chain_rebuild.py` (the S78–S101 chain, November 2026);
-- workspace: `Z:\proshivka\mv10\tools\` — the originals of `tools/evidence-tools/`
+- workspace: `Z:\proshivka\mv10\tools\` — the originals of [`tools/evidence-tools/`](evidence-tools/)
   (November 2026);
 - workspace: the S147–S156/SAPP build series of the workspace — the originals
-  of `tools/fwpatch/` (2026-11-15…18);
+  of [`tools/fwpatch/`](fwpatch/) (2026-11-15…18);
 - workspace: `Z:\proshivka\zf-research\` — the originals of
-  `tools/zf-research/` (2026-11-12…13);
+  [`tools/zf-research/`](zf-research/) (2026-11-12…13);
 - workspace: `Z:\proshivka\z50-work\` — the `nikon-fw-key-tool` clone whose
-  working copies make up `tools/nikon-fw-key-tool/` (2026-11-05);
+  working copies make up [`tools/nikon-fw-key-tool/`](nikon-fw-key-tool/) (2026-11-05);
 - workspace: the SAPPSTP/EXEMU/fwupd series of the workspace — the originals
-  of `tools/research-scripts/` (2026-11-17…20).
+  of [`tools/research-scripts/`](research-scripts/) (2026-11-17…20).

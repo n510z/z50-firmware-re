@@ -15,15 +15,15 @@ is marked as such.
 
 | Component | Version used in the work | Where to get it | SHA-256 | Required for |
 |---|---|---|---|---|
-| Ghidra | 12.2 PUBLIC, build 2026-10-16 (`application.version=12.2`, `application.java.min=25`, revision `8ca9077040cc…`) | `https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip` (resolved by `ghidra_url.py`) | not recorded | all Java scripts; installed by `fetch_ghidra.ps1`, `fetch.ps1`, `run.sh` |
+| Ghidra | 12.2 PUBLIC, build 2026-10-16 (`application.version=12.2`, `application.java.min=25`, revision `8ca9077040cc…`) | `https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip` (resolved by [`ghidra_url.py`](../scripts/server/ghidra_url.py)) | not recorded | all Java scripts; installed by [`fetch_ghidra.ps1`](../scripts/fetch_ghidra.ps1), [`fetch.ps1`](../scripts/local/fetch.ps1), [`run.sh`](../scripts/server/run.sh) |
 | JDK | Eclipse Temurin 25: `25.0.5.1+2-LTS` (Windows x64, 2026-11-17), `25.0.5+8` (second machine), Linux x64 (server, build not recorded) | `https://api.adoptium.net/v3/binary/latest/25/ga/<os>/<arch>/jdk/hotspot/normal/eclipse` | not recorded | Ghidra 12.2 (`application.java.min=25`) |
 | Python | 3.12 on the machine of the local run; Ghidra 12.2 declares support for 3.9–3.15 | `https://www.python.org/` | — | all Python scripts (standard library only, apart from what is listed below) |
-| numpy | version not recorded | `https://numpy.org/` | — | `eg_atlas.py` |
-| capstone | version not recorded | `https://www.capstone-engine.org/` | — | `server/match.py`, `eg_query.py` (command `dis`), `gap_entries_scan.py`, `gap_entries_filter.py`, `local/ipcu_map.py` |
-| unicorn | version not recorded | `https://www.unicorn-engine.org/` | — | `server/diffexec.py`; on the server installed as `pip install unicorn capstone` |
-| gcc (MSYS2 mingw64, host x86_64) | version not recorded | `https://www.msys2.org/` | — | `cc_check.py`, `cc_error_audit.py`, `cc_perfile.py`, `src_check.py` |
-| PowerShell 5+ and OpenSSH (`ssh`, `scp`) | — | standard Windows components | — | `fetch_ghidra.ps1`, `fetch.ps1`, `server/ghidra_server.ps1` |
-| `tar`, `wget`, `unzip`, `sha256sum` | — | Ubuntu 24.04 | — | `server/run.sh`, `server/all.sh` |
+| numpy | version not recorded | `https://numpy.org/` | — | [`eg_atlas.py`](../scripts/eg_atlas.py) |
+| capstone | version not recorded | `https://www.capstone-engine.org/` | — | [`server/match.py`](../scripts/server/match.py), [`eg_query.py`](../scripts/eg_query.py) (command `dis`), [`gap_entries_scan.py`](../scripts/gap_entries_scan.py), [`gap_entries_filter.py`](../scripts/gap_entries_filter.py), [`local/ipcu_map.py`](../scripts/local/ipcu_map.py) |
+| unicorn | version not recorded | `https://www.unicorn-engine.org/` | — | [`server/diffexec.py`](../scripts/server/diffexec.py); on the server installed as `pip install unicorn capstone` |
+| gcc (MSYS2 mingw64, host x86_64) | version not recorded | `https://www.msys2.org/` | — | [`cc_check.py`](../scripts/cc_check.py), [`cc_error_audit.py`](../scripts/cc_error_audit.py), [`cc_perfile.py`](../scripts/cc_perfile.py), [`src_check.py`](../scripts/src_check.py) |
+| PowerShell 5+ and OpenSSH (`ssh`, `scp`) | — | standard Windows components | — | [`fetch_ghidra.ps1`](../scripts/fetch_ghidra.ps1), [`fetch.ps1`](../scripts/local/fetch.ps1), [`server/ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) |
+| `tar`, `wget`, `unzip`, `sha256sum` | — | Ubuntu 24.04 | — | [`server/run.sh`](../scripts/server/run.sh), [`server/all.sh`](../scripts/server/all.sh) |
 
 GNU ARM Embedded (`arm-none-eabi-`) and QEMU were used in the work (building the curated
 modules, running builds), but no script of this repository requires them.
@@ -32,55 +32,55 @@ modules, running builds), but no script of this repository requires them.
 
 | Variable | Read by | Meaning |
 |---|---|---|
-| `Z50_REVERSE` | `reexport_typed.py` | toolchain folder with `ghidra*` and `jdk*` (otherwise `toolchain/reverse` inside the repository) |
-| `Z50_GHIDRA_WORK` | `reexport_typed.py`, `repair_callgraph.py` | local Ghidra working folder (project, cache, export); by default `%USERPROFILE%\z50-ghidra` |
-| `Z50_GHIDRA_EXPORT` | `import_ghidra.py`, `build_symbols.py`, `repair_callgraph.py` | export folder `functions.jsonl` + `c/` (otherwise `build/ghidra-typed/export`) |
-| `Z50_ATLAS_DB` | `reexport_typed.py`, `repair_callgraph.py`, `ghidra_server.ps1` | SQLite atlas database |
-| `Z50_EMU_ROOT` | `paths.py` | root of the emulator workspace (stock image, atlas, `python-libs`, toolchain); otherwise the sibling folder `../emulator` |
-| `Z50_MSYS_BIN`, `Z50_MSYS_SYSTEM` | `paths.py` | `bin` folder with `gcc.exe` |
-| `Z50_GCC` | `cc_check.py`, `src_check.py` | path to `gcc.exe` as the first candidate |
+| `Z50_REVERSE` | [`reexport_typed.py`](../scripts/reexport_typed.py) | toolchain folder with `ghidra*` and `jdk*` (otherwise `toolchain/reverse` inside the repository) |
+| `Z50_GHIDRA_WORK` | [`reexport_typed.py`](../scripts/reexport_typed.py), [`repair_callgraph.py`](../scripts/repair_callgraph.py) | local Ghidra working folder (project, cache, export); by default `%USERPROFILE%\z50-ghidra` |
+| `Z50_GHIDRA_EXPORT` | [`import_ghidra.py`](../scripts/import_ghidra.py), [`build_symbols.py`](../scripts/build_symbols.py), [`repair_callgraph.py`](../scripts/repair_callgraph.py) | export folder `functions.jsonl` + `c/` (otherwise `build/ghidra-typed/export`) |
+| `Z50_ATLAS_DB` | [`reexport_typed.py`](../scripts/reexport_typed.py), [`repair_callgraph.py`](../scripts/repair_callgraph.py), [`ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) | SQLite atlas database |
+| `Z50_EMU_ROOT` | [`paths.py`](../scripts/paths.py) | root of the emulator workspace (stock image, atlas, `python-libs`, toolchain); otherwise the sibling folder `../emulator` |
+| `Z50_MSYS_BIN`, `Z50_MSYS_SYSTEM` | [`paths.py`](../scripts/paths.py) | `bin` folder with `gcc.exe` |
+| `Z50_GCC` | [`cc_check.py`](../scripts/cc_check.py), [`src_check.py`](../scripts/src_check.py) | path to `gcc.exe` as the first candidate |
 | `Z50_PYTHON_LIBS` | `gap_entries_*.py` | folder with the `capstone` module, when it is not installed |
-| `Z50_TREE` | `cc_check.py`, `fix_thunk_protos.py`, `gen_data_protos.py`, `arity_report.py` | `arm926` — work with the ARM926 tree |
-| `Z50_PYTHON` | `server/ghidra_server.ps1` | Python interpreter for `make_entries.py` (otherwise `python` from `PATH`) |
-| `DIFF_SEEDS`, `DIFF_SKIP_FUNCS`, `DIFF_OUT` | `server/diffexec.py` | number of seeds (48 by default), skipping the first N candidates to resume, result file name |
-| `WORKDIR`, `ENTRIES`, `TAG`, `GHIDRA_HEADLESS_MAXMEM` | `server/run.sh` | work folder, entry list, name prefix, JVM heap (128G by default) |
+| `Z50_TREE` | [`cc_check.py`](../scripts/cc_check.py), [`fix_thunk_protos.py`](../scripts/fix_thunk_protos.py), [`gen_data_protos.py`](../scripts/gen_data_protos.py), [`arity_report.py`](../scripts/arity_report.py) | `arm926` — work with the ARM926 tree |
+| `Z50_PYTHON` | [`server/ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) | Python interpreter for `make_entries.py` (otherwise `python` from `PATH`) |
+| `DIFF_SEEDS`, `DIFF_SKIP_FUNCS`, `DIFF_OUT` | [`server/diffexec.py`](../scripts/server/diffexec.py) | number of seeds (48 by default), skipping the first N candidates to resume, result file name |
+| `WORKDIR`, `ENTRIES`, `TAG`, `GHIDRA_HEADLESS_MAXMEM` | [`server/run.sh`](../scripts/server/run.sh) | work folder, entry list, name prefix, JVM heap (128G by default) |
 
 ### 1.3 Which script needs what
 
 | Script | Besides the standard library | Inputs from the workspace |
 |---|---|---|
-| `eg_atlas.py` | numpy | decrypted EG image |
-| `eg_query.py` | capstone (`dis` only) | atlas database; the image — for `dis`; `reports/z50.svd`, `reports/z50-reg-writers.json` — for `reg` (not included) |
-| `fetch_ghidra.ps1`, `local/fetch.ps1` | PowerShell, internet | — |
-| `reexport_typed.py` | Ghidra, JDK | stock image; atlas database |
-| `import_ghidra.py` | — | export; `symbols/*.json`; `firmware/include/{ghidra_types.h,tk_defs.h}`; `build/callgraph.json` when present |
-| `build_symbols.py` | — | `symbols/verified.json`, `symbols/modules.json`; export (RTTI names); when present `docs/firmware-atlas/atlas.json`, `docs/reports/tkernel-svc-wrappers.json` of the emulator workspace |
-| `gen_type_seed.py` | — | `verified.json`, `symbols.json`, `symbols/tkernel/syscall.h`; T-Kernel 2.0 headers `dbgspt.h`, `sysmgr.h`, `tmonitor.h` (**workspace-only dependency, not included**); `build/arm_entries.txt` |
-| `gen_data_protos.py` | — | tree, `INDEX.csv`, `symbols*.json`, `all_protos.h`, `firmware/include` |
-| `cc_check.py`, `cc_error_audit.py`, `cc_perfile.py`, `src_check.py` | gcc | tree, `protos/all_protos.h`, `build/data_decls*.json`, `firmware/include` |
-| `repair_callgraph.py` | — | atlas, export, `symbols.json`, `symbols/tkernel/z50-svc.json`, `INDEX.csv`, tree |
-| `apply_callgraph.py`, `fix_thunk_protos.py`, `check_tree.py`, `stats.py`, `proto_consensus.py`, `proto_sync_defs.py`, `arity_report.py`, `detect_varargs.py` | — | tree, prototypes, `INDEX.csv` |
-| `merge_atlas_symbols.py`, `name_tkernel_svcs.py` | — | `verified.json`, `symbols.json`; stock image; atlas and `tkernel-abi-s27.json` of the emulator workspace; `third_party` with sources |
-| `tk_svc_map.py` | — | image, T-Kernel headers, kernel sources |
-| `gap_entries_scan.py`, `gap_entries_filter.py` | capstone | image, `INDEX.csv` |
-| `local/prep_arm926.py`, `local/fix_entries.py`, `local/Z50*.java` | Ghidra, JDK | stock image, `entries.tsv`, `symbols/*-extra-entries.txt` |
-| `local/cam_missing_entries.py`, `local/ipcu_map.py` | capstone (`ipcu_map.py`) | image, tree, `INDEX*.csv`, `arm926.bin` |
-| `server/run.sh`, `all.sh`, `ghidra_url.py`, `make_entries.py`, `status_server.py` | Linux utilities, Python 3 | image, atlas database |
-| `server/match.py` | capstone | two images, two `functions.jsonl` exports |
-| `server/diffexec.py` | unicorn | stock image, `functions.jsonl` |
-| `server/ghidra_server.ps1` | PowerShell, OpenSSH | key access to the server |
-| `targeted/Z50Export.java`, `targeted/Z50Inspect.java` | Ghidra | image; target list `targets/*-targets.txt` |
+| [`eg_atlas.py`](../scripts/eg_atlas.py) | numpy | decrypted EG image |
+| [`eg_query.py`](../scripts/eg_query.py) | capstone (`dis` only) | atlas database; the image — for `dis`; `reports/z50.svd`, `reports/z50-reg-writers.json` — for `reg` (not included) |
+| [`fetch_ghidra.ps1`](../scripts/fetch_ghidra.ps1), [`local/fetch.ps1`](../scripts/local/fetch.ps1) | PowerShell, internet | — |
+| [`reexport_typed.py`](../scripts/reexport_typed.py) | Ghidra, JDK | stock image; atlas database |
+| [`import_ghidra.py`](../scripts/import_ghidra.py) | — | export; `symbols/*.json`; `firmware/include/{ghidra_types.h,tk_defs.h}`; `build/callgraph.json` when present |
+| [`build_symbols.py`](../scripts/build_symbols.py) | — | [`symbols/verified.json`](../symbols/verified.json), [`symbols/modules.json`](../symbols/modules.json); export (RTTI names); when present `docs/firmware-atlas/atlas.json`, `docs/reports/tkernel-svc-wrappers.json` of the emulator workspace |
+| [`gen_type_seed.py`](../scripts/gen_type_seed.py) | — | [`verified.json`](../symbols/verified.json), [`symbols.json`](../symbols/symbols.json), [`symbols/tkernel/syscall.h`](../symbols/tkernel/syscall.h); T-Kernel 2.0 headers `dbgspt.h`, `sysmgr.h`, `tmonitor.h` (**workspace-only dependency, not included**); `build/arm_entries.txt` |
+| [`gen_data_protos.py`](../scripts/gen_data_protos.py) | — | tree, [`INDEX.csv`](../index/INDEX.csv), `symbols*.json`, `all_protos.h`, `firmware/include` |
+| [`cc_check.py`](../scripts/cc_check.py), [`cc_error_audit.py`](../scripts/cc_error_audit.py), [`cc_perfile.py`](../scripts/cc_perfile.py), [`src_check.py`](../scripts/src_check.py) | gcc | tree, `protos/all_protos.h`, `build/data_decls*.json`, `firmware/include` |
+| [`repair_callgraph.py`](../scripts/repair_callgraph.py) | — | atlas, export, [`symbols.json`](../symbols/symbols.json), [`symbols/tkernel/z50-svc.json`](../symbols/tkernel/z50-svc.json), [`INDEX.csv`](../index/INDEX.csv), tree |
+| [`apply_callgraph.py`](../scripts/apply_callgraph.py), [`fix_thunk_protos.py`](../scripts/fix_thunk_protos.py), [`check_tree.py`](../scripts/check_tree.py), [`stats.py`](../scripts/stats.py), [`proto_consensus.py`](../scripts/proto_consensus.py), [`proto_sync_defs.py`](../scripts/proto_sync_defs.py), [`arity_report.py`](../scripts/arity_report.py), [`detect_varargs.py`](../scripts/detect_varargs.py) | — | tree, prototypes, [`INDEX.csv`](../index/INDEX.csv) |
+| [`merge_atlas_symbols.py`](../scripts/merge_atlas_symbols.py), [`name_tkernel_svcs.py`](../scripts/name_tkernel_svcs.py) | — | [`verified.json`](../symbols/verified.json), [`symbols.json`](../symbols/symbols.json); stock image; atlas and `tkernel-abi-s27.json` of the emulator workspace; `third_party` with sources |
+| [`tk_svc_map.py`](../scripts/tk_svc_map.py) | — | image, T-Kernel headers, kernel sources |
+| [`gap_entries_scan.py`](../scripts/gap_entries_scan.py), [`gap_entries_filter.py`](../scripts/gap_entries_filter.py) | capstone | image, [`INDEX.csv`](../index/INDEX.csv) |
+| [`local/prep_arm926.py`](../scripts/local/prep_arm926.py), [`local/fix_entries.py`](../scripts/local/fix_entries.py), `local/Z50*.java` | Ghidra, JDK | stock image, `entries.tsv`, `symbols/*-extra-entries.txt` |
+| [`local/cam_missing_entries.py`](../scripts/local/cam_missing_entries.py), [`local/ipcu_map.py`](../scripts/local/ipcu_map.py) | capstone ([`ipcu_map.py`](../scripts/local/ipcu_map.py)) | image, tree, `INDEX*.csv`, `arm926.bin` |
+| [`server/run.sh`](../scripts/server/run.sh), `all.sh`, [`ghidra_url.py`](../scripts/server/ghidra_url.py), `make_entries.py`, [`status_server.py`](../scripts/server/status_server.py) | Linux utilities, Python 3 | image, atlas database |
+| [`server/match.py`](../scripts/server/match.py) | capstone | two images, two `functions.jsonl` exports |
+| [`server/diffexec.py`](../scripts/server/diffexec.py) | unicorn | stock image, `functions.jsonl` |
+| [`server/ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) | PowerShell, OpenSSH | key access to the server |
+| [`targeted/Z50Export.java`](../scripts/targeted/Z50Export.java), [`targeted/Z50Inspect.java`](../scripts/targeted/Z50Inspect.java) | Ghidra | image; target list `targets/*-targets.txt` |
 
 ### 1.4 Data without which the scripts do not work
 
 | Data | Origin | In the repository |
 |---|---|---|
 | Decrypted EG C2.60 image (`z50-eg-stock.bin`, sha256 `57e834fa…`), EX MCU module, donor images | official Nikon packages + decryption ([container-format](../../docs/container-format.md), [xor-and-keys](../../docs/xor-and-keys.md)) | no (and never will be) |
-| SQLite atlas | `eg_atlas.py` | no (built in seconds) |
-| Ghidra export (`functions.jsonl`, `c/`, `refs.jsonl`, `strings.jsonl`) | Java scripts | no; for the EX MCU there is `index/functions-exm.jsonl` |
-| Symbol and module maps | — | yes, `symbols/` |
-| Tree index | `import_ghidra.py` | yes, `index/INDEX.csv` |
-| Target lists | — | yes, `scripts/targeted/targets/` |
+| SQLite atlas | [`eg_atlas.py`](../scripts/eg_atlas.py) | no (built in seconds) |
+| Ghidra export (`functions.jsonl`, `c/`, `refs.jsonl`, `strings.jsonl`) | Java scripts | no; for the EX MCU there is [`index/functions-exm.jsonl`](../index/functions-exm.jsonl) |
+| Symbol and module maps | — | yes, [`symbols/`](../symbols/) |
+| Tree index | [`import_ghidra.py`](../scripts/import_ghidra.py) | yes, [`index/INDEX.csv`](../index/INDEX.csv) |
+| Target lists | — | yes, [`scripts/targeted/targets/`](../scripts/targeted/targets/) |
 | T-Kernel 2.0 headers (T-License) | T-Kernel 2.0 package (TRON Forum) | partly: `symbols/tkernel/{tkernel.h,syscall.h,tkfncd.h,tdfncd.h}` |
 
 ## 2. Code dependency maps: callers, callees, xrefs
@@ -92,17 +92,17 @@ otherwise.
 
 | Question | Source | How |
 |---|---|---|
-| Does a function exist at the address, its module, size, signature, how many callers and callees it has | `index/INDEX.csv` | find the row by `addr` (hex without `0x`, without the Thumb bit) — [INDEX-FORMAT](../index/INDEX-FORMAT.md) |
-| The list of callers and callees (addresses) | `functions.jsonl` of the export; for the EX MCU — `index/functions-exm.jsonl` | field `callers` / `callees` (decimal entry addresses) — example below |
+| Does a function exist at the address, its module, size, signature, how many callers and callees it has | [`index/INDEX.csv`](../index/INDEX.csv) | find the row by `addr` (hex without `0x`, without the Thumb bit) — [INDEX-FORMAT](../index/INDEX-FORMAT.md) |
+| The list of callers and callees (addresses) | `functions.jsonl` of the export; for the EX MCU — [`index/functions-exm.jsonl`](../index/functions-exm.jsonl) | field `callers` / `callees` (decimal entry addresses) — example below |
 | Who calls whom: tree up and down | atlas | `eg_query.py callers 0xADDR -d N`, `eg_query.py callees 0xADDR -d N` (N is 2 by default) |
 | Function card: entry, prologue, callers, callees, literals, constants | atlas | `eg_query.py func 0xADDR` |
 | Who references an address or value (literal `ldr rX,[pc,#…]`, `adr`, `movw+movt`) | atlas | `eg_query.py xref 0xVALUE --span N`; `eg_query.py const N` — exactly equal to the constant |
 | Who uses a string | atlas; `strings.jsonl` + `refs.jsonl` of the export | `eg_query.py str TEXT`; in `refs.jsonl` — records whose `to` field is the decimal string address |
 | Shortest call path from A to B | atlas | `eg_query.py path 0xA 0xB -d N` |
 | Disassembly with substituted literals | atlas (Capstone) | `eg_query.py dis 0xADDR -n 0x60` |
-| Direct and **indirect** calls of one function | `targeted/Z50Inspect.java` | `calls.tsv`: `CALL`, `CALLIND`, `BRANCHIND` with the target expression |
+| Direct and **indirect** calls of one function | [`targeted/Z50Inspect.java`](../scripts/targeted/Z50Inspect.java) | `calls.tsv`: `CALL`, `CALLIND`, `BRANCHIND` with the target expression |
 | Candidates for indirect calls (function address taken as data), tail calls, interrupt handlers | `build/callgraph.json` | edge classes `fp`, `tail`, `irq` — [pipeline.md](pipeline.md), section 6 |
-| Which memory stores depend on a table field | `server/diffexec.py` | differential run in Unicorn — [server-run.md](server-run.md), section 4 |
+| Which memory stores depend on a table field | [`server/diffexec.py`](../scripts/server/diffexec.py) | differential run in Unicorn — [server-run.md](server-run.md), section 4 |
 
 The atlas is built like this: `python scripts/eg_atlas.py --firmware <EG.bin>` →
 `reports/eg-atlas/<first 12 characters of the image sha256>.sqlite` (`57e834fac8f9.sqlite`
@@ -211,16 +211,16 @@ registers) with origin: `verified` 473, `rtti` 2367, `manual` 48, `cam-api` 115,
 
 | Address | What | Where it is known from |
 |---|---|---|
-| `0x10172fb4`, `0x10173018`, `0x10172348`, `0x1017235a` | `memcpy`, `bzero`, `malloc`, `free` [UNI]; in `INDEX.csv` `memcpy` has 1263 callers, `bzero` 3202 | `verified.json`; the contracts are written down in `import_ghidra.py` |
-| `0x10036000` | `tk_def_int` — its calls with an adjacent literal produce the `irq` edges of the call graph | `repair_callgraph.py` |
-| `0x10036090`, `0x10036334` | wrappers of `tk_dly_tsk`, `tk_set_flg` (the "−6" rule); the svc map — `symbols/tkernel/z50-svc.json`, 132 records | `name_tkernel_svcs.py`, `tk_svc_map.py` |
-| `0x102f9874` | the ARM926 firmware loader task: `copy(0xc1000000, 0x119ec030, *(u32*)0x11c32ef0)`, copying the vectors to `0x04008000`, flag `AM926EF` `0xc1d49418` [STATIC] | `import_ghidra.py`, note [typing-b1](references/typing-b1.md) 4e |
-| `0x1030b402`, `0x1030b382` | `Arm926Ipcu_Call(service, cmd, args, sync)`, `Arm926Ipcu_RegisterHandler(service, fn)` — calls between the main CPU and ARM926 [HYP] | `symbols.json` (`manual`), `local/ipcu_map.py` |
-| `0x101e60e4`…`0x101e6306` | 19 geometry accessors — the roots of the `diffexec.py` candidates | `server/diffexec.py` |
-| `0x1136b184`, `0x1136b1b4`, `0x1136b1c0` | video size table; the 4K width words (3840) replaced by 3328 | `server/diffexec.py`, `server/Z50MmioFlow.java` |
-| `0x1136e4dc`, `0x1136e564`, `0x1136e828` | resizer tables T1/T2/T3 — 17 area descriptors `{base, count}` each | `gen_type_seed.py`, `modules.json` |
-| `0x11a04a80`, `0x10172e70`, `0x11a7d414`, `0x11aac558`, `0x101aaf4a` | printf-like logging functions (variadic); the full description is in the note [typing-b1](references/typing-b1.md) 4b [STATIC] | `detect_varargs.py`, `build/varargs.tsv` (28 records) |
-| `0x102924fa`, `0x102e3642` | `file_write`, `file_path_open` [STATIC] | `verified.json` |
+| `0x10172fb4`, `0x10173018`, `0x10172348`, `0x1017235a` | `memcpy`, `bzero`, `malloc`, `free` [UNI]; in [`INDEX.csv`](../index/INDEX.csv) `memcpy` has 1263 callers, `bzero` 3202 | [`verified.json`](../symbols/verified.json); the contracts are written down in [`import_ghidra.py`](../scripts/import_ghidra.py) |
+| `0x10036000` | `tk_def_int` — its calls with an adjacent literal produce the `irq` edges of the call graph | [`repair_callgraph.py`](../scripts/repair_callgraph.py) |
+| `0x10036090`, `0x10036334` | wrappers of `tk_dly_tsk`, `tk_set_flg` (the "−6" rule); the svc map — [`symbols/tkernel/z50-svc.json`](../symbols/tkernel/z50-svc.json), 132 records | [`name_tkernel_svcs.py`](../scripts/name_tkernel_svcs.py), [`tk_svc_map.py`](../scripts/tk_svc_map.py) |
+| `0x102f9874` | the ARM926 firmware loader task: `copy(0xc1000000, 0x119ec030, *(u32*)0x11c32ef0)`, copying the vectors to `0x04008000`, flag `AM926EF` `0xc1d49418` [STATIC] | [`import_ghidra.py`](../scripts/import_ghidra.py), note [typing-b1](references/typing-b1.md) 4e |
+| `0x1030b402`, `0x1030b382` | `Arm926Ipcu_Call(service, cmd, args, sync)`, `Arm926Ipcu_RegisterHandler(service, fn)` — calls between the main CPU and ARM926 [HYP] | [`symbols.json`](../symbols/symbols.json) (`manual`), [`local/ipcu_map.py`](../scripts/local/ipcu_map.py) |
+| `0x101e60e4`…`0x101e6306` | 19 geometry accessors — the roots of the [`diffexec.py`](../scripts/server/diffexec.py) candidates | [`server/diffexec.py`](../scripts/server/diffexec.py) |
+| `0x1136b184`, `0x1136b1b4`, `0x1136b1c0` | video size table; the 4K width words (3840) replaced by 3328 | [`server/diffexec.py`](../scripts/server/diffexec.py), [`server/Z50MmioFlow.java`](../scripts/server/Z50MmioFlow.java) |
+| `0x1136e4dc`, `0x1136e564`, `0x1136e828` | resizer tables T1/T2/T3 — 17 area descriptors `{base, count}` each | [`gen_type_seed.py`](../scripts/gen_type_seed.py), [`modules.json`](../symbols/modules.json) |
+| `0x11a04a80`, `0x10172e70`, `0x11a7d414`, `0x11aac558`, `0x101aaf4a` | printf-like logging functions (variadic); the full description is in the note [typing-b1](references/typing-b1.md) 4b [STATIC] | [`detect_varargs.py`](../scripts/detect_varargs.py), `build/varargs.tsv` (28 records) |
+| `0x102924fa`, `0x102e3642` | `file_write`, `file_path_open` [STATIC] | [`verified.json`](../symbols/verified.json) |
 
 The 20 video recording entries dissected by `targeted/Z50Export.java`:
 `0x1014cdb6` quality_property_callback, `0x1014ce4e` quality_disabled_callback,
@@ -250,9 +250,9 @@ composition and links of the firmware parts:
 | scatter-RAM | rows `0x14000/0x14010/0x14020` of the image (source, destination, size, tag `0x1002006c`) — copied into `scatter_*` blocks in Ghidra | main CPU code in RAM (from `0xc0000000`) |
 | EX MCU (Cortex-M4) | separate module of the container, 512 KiB, flash base `0x08000000` | the thunks `thunk_EXT_FUN_2003…` reference functions at RAM addresses `0x2003xxxx`; the functions themselves are not in the flash image; how the EX MCU talks to the main CPU was not researched in this repository |
 | ARM926 firmware | EG blob `0x119ec030…0x11c32ef0` (`0x246ec0`), link `0xc1000000…0xc1246ec0`; code up to `0xc110c000` | copied by task `0x102f9874`; exchange through IPCU: message `{seq, service 0..7, cmd, arg[4], sync}`, on the ARM926 side — `FUN_c1018876` (call) and `FUN_c101886e` (handler registration) [STATIC] |
-| CAM API of IPCU service 2 | 115 commands; on the main CPU — `Arm926Cam_*` (`0x1030bf…0x1030cc`) and `Arm926CamReq_*` (`0x102fa344…0x102fb018`) | names in `symbols.json` (`cam-api`, `cam-main`) and `symbols-arm926.json` |
+| CAM API of IPCU service 2 | 115 commands; on the main CPU — `Arm926Cam_*` (`0x1030bf…0x1030cc`) and `Arm926CamReq_*` (`0x102fa344…0x102fb018`) | names in [`symbols.json`](../symbols/symbols.json) (`cam-api`, `cam-main`) and [`symbols-arm926.json`](../symbols/symbols-arm926.json) |
 | Payload for the Wi-Fi/BT chip | behind the end of the ARM926 code: `bt_patch_bcm4345c0.hcd` (`0xc110cf94…0xc111cdf9`), `wlan_43455c0_sta.bin` and `wlan_43455c0_apsta.bin` (load base `0x00198000`, version 7.45.244), board NVRAM (`0xc1226e16…0xc122777b`) — Murata 1MW = Broadcom BCM43455c0 | ARM926 loads them into the chip; these are third-party firmwares, they are not part of the tree and are not copied into the repository |
-| ARM926 modules | 76 ranges in `symbols/modules-arm926.json` — by source-file strings and log tags (`drv/*`, `bt/*`, `net/*`, `app/*`, `test/*`: iperf 2.0.2 and Wi-Fi Test Suite DUT, `lib/libc`) | borders between neighbouring modules without anchors are approximate (4 KiB window) |
+| ARM926 modules | 76 ranges in [`symbols/modules-arm926.json`](../symbols/modules-arm926.json) — by source-file strings and log tags (`drv/*`, `bt/*`, `net/*`, `app/*`, `test/*`: iperf 2.0.2 and Wi-Fi Test Suite DUT, `lib/libc`) | borders between neighbouring modules without anchors are approximate (4 KiB window) |
 
 The container format and the CRC16 grid are described in
 [container-format](../../docs/container-format.md) and

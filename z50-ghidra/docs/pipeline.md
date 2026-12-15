@@ -27,22 +27,22 @@ All Java scripts extend `GhidraScript` and receive their arguments through
 
 | Script | When | Arguments | Result |
 |---|---|---|---|
-| `SeedPre.java` ([scripts/local](../scripts/local/README.md)) | before analysis, EX MCU | — | functions at Thumb prologues and vector handlers |
+| [`SeedPre.java`](../scripts/local/SeedPre.java) ([scripts/local](../scripts/local/README.md)) | before analysis, EX MCU | — | functions at Thumb prologues and vector handlers |
 | `Z50FullSeed.java` ([scripts/server](../scripts/server/README.md)) | before analysis, EG | `<work> <entries.tsv>` | scatter-RAM blocks (image rows `0x14000/0x14010/0x14020`: source, destination, size, tag `0x1002006c`), Thumb mode and module labels for ~31k entries, disassembly, function creation; writes `phase.txt` |
 | `Z50FullSeed.java` ([scripts/local](../scripts/local/README.md)) | before analysis, EG (typed run) | `<work> <entries.tsv> <arm_entries.txt>` | the same, but ARM entries are disassembled in ARM mode first; Thumb entries inside ARM code are skipped |
-| `Z50Arm926Seed.java` | before analysis, ARM926 | `<work> <thumb.txt> <arm.txt>` | ARM entries, then Thumb entries |
-| `Z50TypeSeed.java` | before/after analysis | `<type_seed.json>` | names (`USER_DEFINED`), `tk_*` signatures, structures, ARM mode |
-| `Z50ParamIdOn.java` | before analysis | — | switches on Decompiler Parameter ID |
-| `Z50VarArgs.java` | before export | `<varargs.tsv>` | `named × undefined4 + …` for printf-like functions |
+| [`Z50Arm926Seed.java`](../scripts/local/Z50Arm926Seed.java) | before analysis, ARM926 | `<work> <thumb.txt> <arm.txt>` | ARM entries, then Thumb entries |
+| [`Z50TypeSeed.java`](../scripts/local/Z50TypeSeed.java) | before/after analysis | `<type_seed.json>` | names (`USER_DEFINED`), `tk_*` signatures, structures, ARM mode |
+| [`Z50ParamIdOn.java`](../scripts/local/Z50ParamIdOn.java) | before analysis | — | switches on Decompiler Parameter ID |
+| [`Z50VarArgs.java`](../scripts/local/Z50VarArgs.java) | before export | `<varargs.tsv>` | `named × undefined4 + …` for printf-like functions |
 | `Z50FullExport.java` | after analysis | `<outdir> <threads>` — server variant; `<work> <threads>` — local | parallel decompilation, `functions.jsonl`, `c/` |
-| `Z50MmioFlow.java` | after analysis, server | `<work> <threads>` | `mmio_flow.jsonl` |
+| [`Z50MmioFlow.java`](../scripts/server/Z50MmioFlow.java) | after analysis, server | `<work> <threads>` | `mmio_flow.jsonl` |
 
 ### 1.2 Two variants of `Z50FullExport.java`
 
 Both are in the repository and carry the same name (Ghidra looks the script up by its
 class name); they differ by folder and content.
 
-| | `scripts/server/Z50FullExport.java` | `scripts/local/Z50FullExport.java` |
+| | [`scripts/server/Z50FullExport.java`](../scripts/server/Z50FullExport.java) | [`scripts/local/Z50FullExport.java`](../scripts/local/Z50FullExport.java) |
 |---|---|---|
 | First argument | work folder, output in `<work>/export/` | output folder directly |
 | Signature | `getPrototypeString()` — e.g. `undefined __stdcall FUN_x(int param_1, …)` | `getSignature(false).toString()` |
@@ -167,9 +167,9 @@ size, signature and call-graph degrees are already in the index.
 
 | Step | Script | What it does |
 |---|---|---|
-| 1 | — | `symbols/verified.json`: hand-made labels with an evidence class (416 functions, 22 RAM objects, 36 registers, 15 messages, 3 PTP operations) |
-| 2 | [scripts/build_symbols.py](../scripts/build_symbols.py) | verified → RTTI names from the export → meanings from the emulator atlas → svc wrappers; result `symbols/symbols.json` (3,147 entries) |
-| 3 | [scripts/merge_atlas_symbols.py](../scripts/merge_atlas_symbols.py) | merges verified atlas labels and the T-Kernel ABI into `verified.json` (existing entries are not overwritten) |
+| 1 | — | [`symbols/verified.json`](../symbols/verified.json): hand-made labels with an evidence class (416 functions, 22 RAM objects, 36 registers, 15 messages, 3 PTP operations) |
+| 2 | [scripts/build_symbols.py](../scripts/build_symbols.py) | verified → RTTI names from the export → meanings from the emulator atlas → svc wrappers; result [`symbols/symbols.json`](../symbols/symbols.json) (3,147 entries) |
+| 3 | [scripts/merge_atlas_symbols.py](../scripts/merge_atlas_symbols.py) | merges verified atlas labels and the T-Kernel ABI into [`verified.json`](../symbols/verified.json) (existing entries are not overwritten) |
 | 4 | [scripts/name_tkernel_svcs.py](../scripts/name_tkernel_svcs.py) | names of the kernel `svc` wrappers by the "−6" rule (`--dry-run` to preview) |
 | 5 | [scripts/tk_svc_map.py](../scripts/tk_svc_map.py) | `<eg.bin> <T-Kernel headers> <kernel sources> <out.md>`: wrapper map from a binary scan and the official headers |
 
@@ -190,7 +190,7 @@ this the tree gets no renames.
 | [scripts/gen_data_protos.py](../scripts/gen_data_protos.py) | extern declarations of data (`data_decls.h`, `build/data_decls.json`) |
 | [scripts/proto_consensus.py](../scripts/proto_consensus.py), [scripts/proto_sync_defs.py](../scripts/proto_sync_defs.py) | reconciling prototypes with definitions (`--apply`) |
 | [scripts/src_check.py](../scripts/src_check.py) | compilation of the curated modules in `firmware/src` |
-| [scripts/stats.py](../scripts/stats.py) | statistics of `INDEX.csv` |
+| [scripts/stats.py](../scripts/stats.py) | statistics of [`INDEX.csv`](../index/INDEX.csv) |
 
 The strict metric = the file compiles together with all prototypes and declarations. It
 is a measure of the syntactic integrity of the decompile, not of link readiness. History:
@@ -225,7 +225,7 @@ without a re-import: the "Calls (callgraph)" section in every `_MODULE.md` and t
 |---|---|---|
 | [scripts/gap_entries_scan.py](../scripts/gap_entries_scan.py) | `<eg.bin> <INDEX.csv> <out.tsv>` | looks for Thumb function starts in the gaps between tree functions (`0x10020000…0x10560000`): an instruction right after a terminator (`bx lr`, `pop {..pc}`, `b`, `ldr pc`, literal pool) that is a `push {..lr}` prologue or is referenced (pointer `addr|1` or a Thumb `BL`) |
 | [scripts/gap_entries_filter.py](../scripts/gap_entries_filter.py) | `<eg.bin> <gap.tsv> <out.tsv>` | drops candidates that look like ASCII text and those where the linear decode does not reach a terminator within `0x400` bytes |
-| [scripts/local/cam_missing_entries.py](../scripts/local/README.md) | — | main CPU entries that call `Arm926Cam_*`, by the nearest prologue → `symbols/main-extra-entries.txt` |
+| [scripts/local/cam_missing_entries.py](../scripts/local/README.md) | — | main CPU entries that call `Arm926Cam_*`, by the nearest prologue → [`symbols/main-extra-entries.txt`](../symbols/main-extra-entries.txt) |
 
 The found entries are added to `entries.tsv` before the next Ghidra run.
 

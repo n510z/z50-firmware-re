@@ -9,9 +9,9 @@
 A handbook on the firmware of the Nikon Z50 camera (EXPEED 6, C2.60): how the firmware
 container and its XOR scheme work, how a module is patched and rebuilt, how the camera is
 debugged over a USB cable without reflashes, and which OS runs inside the main module.
-The documents come with small tools (`tools/usb/`, `tools/container/`,
-`tools/evidence-tools/`), evidence tables extracted from the image bytes (`evidence/`),
-the primary research notes (`docs/references/`) and photos of live USB sessions.
+The documents come with small tools ([`tools/usb/`](tools/usb/), [`tools/container/`](tools/container/),
+[`tools/evidence-tools/`](tools/evidence-tools/)), evidence tables extracted from the image bytes ([`evidence/`](evidence/)),
+the primary research notes ([`docs/references/`](docs/references/)) and photos of live USB sessions.
 
 **Honest framing.** Nothing here is Nikon source code. Reconstructed C is decompiler
 output; function names are research annotations. Container "decryption" is an XOR scheme
@@ -61,36 +61,36 @@ security. Every claim carries its evidence class (legend below).
 | [docs/references/](docs/references/README.md) | Primary curated write-ups the documents above are built from (Russian originals + English translations) |
 | [docs/archive/](docs/archive/README.md) | archive of the original research reports: verbatim Russian originals and full English translations (addresses, experiment logs, probes) |
 | [evidence/](evidence/README.md) | 17 text evidence tables: IRQ, CP15/EG startup, the IPCU and Bluetooth stack of the ARM926 core, EGL/OpenVG, shared identifiers with the m10v SDK |
-| [evidence/camera/](evidence/README.md) | 40 live on-camera session journals: HWPROBE, btscan v2–v7, NES S146–S150, LUTLAB, SAPP-RESUME r1–r13, SAPP-FILELOG |
-| [evidence/zf/](evidence/README.md) | 17 text data files of the Zf research stages (outputs of the `tools/zf-research/` scripts) |
-| [tools/usb/](tools/README.md) | Host-side PTP/WPD transport and debugger (`z50_ptp.py`, `z50_debug.py`, `z50_probe.py`, `z50_record_test.py`, `z50_firmware_identity.py`) |
-| [tools/container/](tools/README.md) | Container/donor analysis scripts (`analyze_donors.py`, `chain_rebuild.py`, ...) |
-| [tools/evidence-tools/](tools/evidence-tools/README.md) | The scripts behind the `evidence/` tables (range disassembly, BL/BLX scan, SYSCONF, IRQ-vs-DTS comparison, PDF extraction) |
+| [evidence/camera/](evidence/camera/) · [guide](evidence/README.md) | 40 live on-camera session journals: HWPROBE, btscan v2–v7, NES S146–S150, LUTLAB, SAPP-RESUME r1–r13, SAPP-FILELOG |
+| [evidence/zf/](evidence/zf/) · [guide](evidence/README.md) | 17 text data files of the Zf research stages (outputs of the [`tools/zf-research/`](tools/zf-research/) scripts) |
+| [tools/usb/](tools/usb/) · [guide](tools/README.md) | Host-side PTP/WPD transport and debugger ([`z50_ptp.py`](tools/usb/z50_ptp.py), [`z50_debug.py`](tools/usb/z50_debug.py), [`z50_probe.py`](tools/usb/z50_probe.py), [`z50_record_test.py`](tools/usb/z50_record_test.py), [`z50_firmware_identity.py`](tools/usb/z50_firmware_identity.py)) |
+| [tools/container/](tools/container/) · [guide](tools/README.md) | Container/donor analysis scripts ([`analyze_donors.py`](tools/container/analyze_donors.py), [`chain_rebuild.py`](tools/container/chain_rebuild.py), ...) |
+| [tools/evidence-tools/](tools/evidence-tools/README.md) | The scripts behind the [`evidence/`](evidence/) tables (range disassembly, BL/BLX scan, SYSCONF, IRQ-vs-DTS comparison, PDF extraction) |
 | [tools/fwpatch/](tools/fwpatch/README.md) | 29 builders of modified modules and SAPP images of the S147–S156 series on top of the owner's own decrypted stock file; no firmware images included |
 | [tools/zf-research/](tools/zf-research/README.md) | 35 stage scripts of the Zf firmware research (stage2…stage11); the reports are [docs/references/ZF-*](docs/references/README.md) |
 | [tools/nikon-fw-key-tool/](tools/nikon-fw-key-tool/README.md) | Verbatim copies of five files of the third-party project (GPL-3.0): key extraction, decryption, repacking and digest solving ([docs/xor-and-keys.md](docs/xor-and-keys.md), [docs/container-format.md](docs/container-format.md)) |
 | [tools/research-scripts/](tools/research-scripts/README.md) | 24 one-off research scripts: the SAPPSTP series, EG disassemblers, EX1630 EX-MCU emulation, DSC BootLoader analysis |
-| `images/usb-live/` | Photos of live USB debug sessions (embedded in [docs/usb-debugging.md](docs/usb-debugging.md) `5) |
+| [`images/usb-live/`](images/usb-live/) | Photos of live USB debug sessions (embedded in [docs/usb-debugging.md, §5](docs/usb-debugging.md#5-live-session-photos)) |
 
 **Ghidra, indexes and symbols live in the sibling repository
 [z50-ghidra](z50-ghidra/README.md).** Moved there: the Ghidra 12.2 headless setup
 (`docs/ghidra-setup`), the "how it was found" methodology (`docs/how-it-was-found`),
 the headless export/import pipeline (`tools/ghidra/`), the full function index of the
-EG C2.60 decompile (`index/INDEX.csv`, 51,615 rows) and the symbol maps (`symbols/`,
-including the hand-verified address map `verified.json` and the T-Kernel svc tables).
+EG C2.60 decompile ([`index/INDEX.csv`](z50-ghidra/index/INDEX.csv), 51,615 rows) and the symbol maps ([`symbols/`](z50-ghidra/symbols/),
+including the hand-verified address map [`verified.json`](z50-ghidra/symbols/verified.json) and the T-Kernel svc tables).
 
 ## The workflow in one paragraph
 
 1. **Decrypt.** Recover the three 256-byte XOR tables (T1/T2/T3) from the constant-fill
    space padding across four stock images, or reuse the published universal tables.
    Decrypt the body with a one-line per-256-byte-sector XOR; the module directory,
-   per-module CRC16 and package CRC16 then validate the result (`docs/xor-and-keys.md`).
+   per-module CRC16 and package CRC16 then validate the result ([`docs/xor-and-keys.md`](docs/xor-and-keys.md)).
 2. **Decompile.** Ghidra headless on the decrypted EG module (`ARM:LE:32:v7`-class,
    base `0x10020000`, ~47k functions) — the setup recipe, the export pipeline and the
    server run are described in the sibling repository
    [z50-ghidra](z50-ghidra/README.md).
-3. **Index.** The export becomes a browsable tree plus `INDEX.csv` (also
-   [z50-ghidra](z50-ghidra/README.md), `index/INDEX.csv`). Look addresses up in the
+3. **Index.** The export becomes a browsable tree plus [`INDEX.csv`](z50-ghidra/index/INDEX.csv) (also
+   [z50-ghidra](z50-ghidra/README.md), [`index/INDEX.csv`](z50-ghidra/index/INDEX.csv)). Look addresses up in the
    index — never grep the 47k-file decompile tree.
 4. **Annotate.** Verify candidate functions statically (bytes, svc codes, string/xref
    chains), then in Unicorn, then in QEMU, then on the camera. Record each address with
@@ -98,10 +98,10 @@ including the hand-verified address map `verified.json` and the T-Kernel svc tab
    [`../z50-ghidra/symbols/verified.json`](z50-ghidra/symbols/verified.json).
 5. **Patch.** Edit module bytes at module-relative offsets, recompute the two CRC16s,
    keep the module length, name the package like Nikon does — the camera accepts a
-   module on module-CRC16 alone (`docs/module-pipeline.md`).
+   module on module-CRC16 alone ([`docs/module-pipeline.md`](docs/module-pipeline.md)).
 6. **Debug live.** Flash a debug build once; after that read RAM/MMIO over the stock USB
    PTP channel (or the FEE0–FEE7 debug subcommands) while the camera is running
-   (`docs/usb-debugging.md`).
+   ([`docs/usb-debugging.md`](docs/usb-debugging.md)).
 
 Frames from the live USB sessions — shots taken **by the camera itself** (stock
 DSC_nnnn numbering) while FEE reads ran over the cable: shooting and file writing go
@@ -122,7 +122,7 @@ The full row of live-session frames is in [docs/usb-debugging.md](docs/usb-debug
 | [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator/blob/main/README.md) | native QEMU model |
 | [z50-sapp](https://github.com/n510z/z50-sapp/blob/main/README.md) | SAPP rescue channel |
 | [z50-ghidra](z50-ghidra/README.md) | Ghidra: decompilation, indexes, symbols |
-| [z50-apps-menu](https://github.com/n510z/z50-apps-menu/blob/main/README.md) | NKA app platform (`z50_console.py` docs) |
+| [z50-apps-menu](https://github.com/n510z/z50-apps-menu/blob/main/README.md) | NKA app platform ([`z50_console.py`](mv10-workspace/apps/usb/z50_console.py) docs) |
 | [z50-h264-codec](https://github.com/n510z/z50-h264-codec/blob/main/README.md) | video encoder RE |
 | [z50-cpu-perf](https://github.com/n510z/z50-cpu-perf/blob/main/README.md) | CPU / performance facts |
 | [nikon-research-landscape](https://github.com/n510z/z50-open-gate/blob/main/collection/nikon-research-landscape/README.md) | GitHub scene survey |
@@ -131,7 +131,7 @@ The full row of live-session frames is in [docs/usb-debugging.md](docs/usb-debug
 ## Credits (external work this builds on)
 
 - **WonderLantern/nikon-fw-key-tool** — XOR table recovery, decrypt/repack with valid
-  CRCs; five files of the project are copied verbatim into `tools/nikon-fw-key-tool/`
+  CRCs; five files of the project are copied verbatim into [`tools/nikon-fw-key-tool/`](tools/nikon-fw-key-tool/)
   (GPL-3.0; the license text is kept there too).
 - **11ly322/nextz5-fw** — hardware-proven that the container digest is bypassed and a
   bare module is accepted on module-CRC16 alone; T1/T2/T3 masks are universal across
@@ -141,7 +141,7 @@ The full row of live-session frames is in [docs/usb-debugging.md](docs/usb-debug
 - **Origami-Forever/nikon-z50-3x3-grid** — independent data-only Z50 C2.60 patch whose
   EG module size matches our rebuild byte-for-byte.
 - **summershrimp/NikonUnlock**, **Ekrynox/Nikon-Ekrynox-SDK** — MIT-licensed WPD/PTP
-  transport references behind our independent `tools/usb/z50_ptp.py`.
+  transport references behind our independent [`tools/usb/z50_ptp.py`](tools/usb/z50_ptp.py).
 - **tonyisgd/nikon-zf-firmware-probe** — negative result on the new (EXPEED 7) packaging.
 
 ## License and rights
@@ -153,8 +153,8 @@ evidence tables, the own scripts and rebuild patches. Files without their own
 SPDX header are covered by the repository license.
 
 - Fourteen own files carry `GPL-3.0-or-later` SPDX headers (the headers are kept
-  unchanged): `tools/usb/z50_debug.py`, `z50_ptp.py`, `z50_probe.py`, `z50_record_test.py`
-  and ten files of `tools/fwpatch/`: `build_log155.py`, `build_log156.py`, `build_rmt152.py`,
+  unchanged): [`tools/usb/z50_debug.py`](tools/usb/z50_debug.py), [`z50_ptp.py`](tools/usb/z50_ptp.py), [`z50_probe.py`](tools/usb/z50_probe.py), [`z50_record_test.py`](tools/usb/z50_record_test.py)
+  and ten files of [`tools/fwpatch/`](tools/fwpatch/): `build_log155.py`, `build_log156.py`, `build_rmt152.py`,
   `build_rmt153.py`, `build_s149.py`, `build_usbwrite.py`, `log155.c`, `log156.c`,
   `rmt152.c`, `rmt153.c`; the headers match the repository license.
 
@@ -162,7 +162,7 @@ Files that carry another license keep it and are not relicensed:
 
 | Files | License | Origin |
 | --- | --- | --- |
-| `tools/nikon-fw-key-tool/` — five verbatim copies of files of the third-party project (the upstream license text, `LICENSE`, is kept next to them) | GPL-3.0 | **WonderLantern/nikon-fw-key-tool** |
+| [`tools/nikon-fw-key-tool/`](tools/nikon-fw-key-tool/) — five verbatim copies of files of the third-party project (the upstream license text, `LICENSE`, is kept next to them) | GPL-3.0 | **WonderLantern/nikon-fw-key-tool** |
 
 - The MIT-licensed `NikonUnlock` and `Nikon-Ekrynox-SDK` references are not copied here
   (our own transport code was written using them); the rest — see the links in the credits.
@@ -178,7 +178,7 @@ repositories and projects listed in the Credits section.
 The material was assembled from a local workspace; its original paths for reference:
 
 - workspace: `Z:\proshivka\firewere\` — decompile tree (`firmware\auto`, 47k files),
-  symbol maps, tooling; `firmware\INDEX.csv` now lives in z50-ghidra as `index/INDEX.csv`.
+  symbol maps, tooling; `firmware\INDEX.csv` now lives in z50-ghidra as [`index/INDEX.csv`](z50-ghidra/index/INDEX.csv).
 - workspace: `Z:\proshivka\z50-work\` — stock images and the chain rebuild tool; the
   `nikon-fw-key-tool` clone.
 - workspace: `Z:\proshivka\zf-research\` — donor firmware research (unpacked Z6/Z8/Z9
@@ -186,10 +186,10 @@ The material was assembled from a local workspace; its original paths for refere
 - workspace: `Z:\proshivka\emulator\` — QEMU model, debug-build engine, research notes
   (`docs\research\` — the original of `docs/references/PTP-DEBUGGER`);
 - workspace: `Z:\proshivka\mv10\` — the evidence tables (`evidence\` — the originals of
-  `evidence/`), the scripts that produced them (`tools\` — the originals of
-  `tools/evidence-tools/`) and the Socionext materials (`socionext-docs\`) used in the
+  [`evidence/`](evidence/)), the scripts that produced them (`tools\` — the originals of
+  [`tools/evidence-tools/`](tools/evidence-tools/)) and the Socionext materials (`socionext-docs\`) used in the
   comparisons (November 2026).
-- workspace: `Z:\proshivka\git\src\tools\` — USB tools (the originals of `tools/usb/`),
+- workspace: `Z:\proshivka\git\src\tools\` — USB tools (the originals of [`tools/usb/`](tools/usb/)),
   Ghidra server recipes (now in z50-ghidra), NKA app sources.
 
 ## Update 2026-12-16

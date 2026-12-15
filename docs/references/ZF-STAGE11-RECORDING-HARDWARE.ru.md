@@ -2,7 +2,7 @@
 
 [English version](ZF-STAGE11-RECORDING-HARDWARE.md)
 
-> Архивный документ. Первоисточник: `Z:\proshivka\zf-research\STAGE11-RECORDING-HARDWARE-RU.md`, 2026-11-13.
+> Архивный документ. Первоисточник: [`Z:\proshivka\zf-research\STAGE11-RECORDING-HARDWARE-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE11-RECORDING-HARDWARE-RU.md), 2026-11-13.
 
 13 ноября 2026. Проведён реальный тест на подключённой Z50.
 Новая прошивка не устанавливалась. Произвольных записей в память и чтений MMIO

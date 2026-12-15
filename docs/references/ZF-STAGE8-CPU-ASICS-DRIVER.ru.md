@@ -2,7 +2,7 @@
 
 [English version](ZF-STAGE8-CPU-ASICS-DRIVER.md)
 
-> Архивный документ. Первоисточник: `Z:\proshivka\zf-research\STAGE8-CPU-ASICS-DRIVER-RU.md`, 2026-11-13.
+> Архивный документ. Первоисточник: [`Z:\proshivka\zf-research\STAGE8-CPU-ASICS-DRIVER-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE8-CPU-ASICS-DRIVER-RU.md), 2026-11-13.
 
 13 ноября 2026. Чтение оригинальных извлечённых модулей; без исполнения на
 камере и без изменения прошивки. Точную маркировку главного SoC и модель его

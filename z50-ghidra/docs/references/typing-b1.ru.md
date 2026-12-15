@@ -5,7 +5,7 @@
 > Архивный документ. Первоисточник: Z:\proshivka\firewere\docs\TYPING-B1-RU.md, 2026-11-09.
 > Пути `tools/<имя>.py` в тексте — скрипты `scripts/<имя>.py` этого репозитория; `tools/ghidra-server/` и `tools/arm926/` — `scripts/local/`.
 
-Дата: 2026-11-09. Ярус B1 плана GAPS-AND-IMPROVEMENT-PLAN-RU.md (документ не входит в репозиторий).
+Дата: 2026-11-09. Ярус B1 плана [GAPS-AND-IMPROVEMENT-PLAN-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/GAPS-AND-IMPROVEMENT-PLAN-RU.md) (документ не входит в репозиторий).
 Метрика — `tools/cc_check.py` (gcc `-fsyntax-only`, gnu89, выборка 500 файлов, seed 42).
 Это метрика синтаксической целостности декомпилята, а не «готовность к линковке».
 
@@ -51,7 +51,7 @@
 `tools/gen_type_seed.py` клал структуру ЗАПИСИ фильтра T1 (0x178 Б) на адрес
 `0x1136e4dc`. Байты стока показывают, что там **таблица 17 дескрипторов областей
 `{base, count}`** (то же по `0x1136e564` для T2 и по `0x1136e828` для T3), как и в
-P4-TABLE-MAP-RU.md (документ не входит в репозиторий). Гидра ругалась
+[P4-TABLE-MAP-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/P4-TABLE-MAP-RU.md) (документ не входит в репозиторий). Гидра ругалась
 «Conflicting data 1136e4dc..1136e653». Теперь на эти адреса кладётся
 `Z50StageAreaDesc[17]`, а `Z50ResizerT1Record`/`T2Record` — определения без адреса.
 В прогоне 2026-11-09 все три таблицы применились без конфликтов.

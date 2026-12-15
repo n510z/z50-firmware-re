@@ -2,7 +2,7 @@
 
 [Русская версия](ZF-STAGE8-CPU-ASICS-DRIVER.ru.md)
 
-> Archival document. Original: `Z:\proshivka\zf-research\STAGE8-CPU-ASICS-DRIVER-RU.md`, 2026-11-13.
+> Archival document. Original: [`Z:\proshivka\zf-research\STAGE8-CPU-ASICS-DRIVER-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE8-CPU-ASICS-DRIVER-RU.md), 2026-11-13.
 
 13 November 2026. Reading the original extracted modules; no execution on the camera and
 no firmware modification. The exact marking of the main SoC and the model of its CPU

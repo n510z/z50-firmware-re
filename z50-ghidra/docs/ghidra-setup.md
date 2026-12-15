@@ -41,7 +41,7 @@ archive).
 |---|---|
 | [scripts/fetch_ghidra.ps1](../scripts/fetch_ghidra.ps1) | Windows: downloads Temurin JDK 25 (zip) and Ghidra 12.2 PUBLIC through the GitHub API, unpacks them into `<dest>\jdk` and `<dest>\ghidra`; the target folder is the `-dest` parameter (by default `toolchain\reverse` inside the repository). Does not download again when the folders exist |
 | [scripts/local/fetch.ps1](../scripts/local/fetch.ps1) | The variant that installed the machine of the EX MCU run (2026-11-30): the same plus TLS 1.2, silent progress and printing the asset address; default folder `%USERPROFILE%\z50-ghidra` |
-| [scripts/server/run.sh](../scripts/server/run.sh) | Linux server: the same JDK (tar.gz) and Ghidra (the address is resolved by `ghidra_url.py`) into `/opt/z50` |
+| [scripts/server/run.sh](../scripts/server/run.sh) | Linux server: the same JDK (tar.gz) and Ghidra (the address is resolved by [`ghidra_url.py`](../scripts/server/ghidra_url.py)) into `/opt/z50` |
 
 Ghidra itself and the JDK are not part of the repository — only the installation recipe.
 
@@ -83,7 +83,7 @@ analyzeHeadless.bat <home>\proj exm ^
 | `-loader-baseAddr 0x08000000` | flash memory base of the Cortex-M4 |
 | `-processor ARM:LE:32:Cortex` | language ID, **capital C**; the journal says `Using Language/Compiler: ARM:LE:32:Cortex:default`. Also available were v4, v4t, v5, v5t, v6, v7, v8, v8-m, v8T |
 | `-analysisTimeoutPerFile 1800` | auto-analysis limit of 30 minutes per file |
-| `-scriptPath <home>` | folder with the scripts (in the repository it is `scripts/local/`) |
+| `-scriptPath <home>` | folder with the scripts (in the repository it is [`scripts/local/`](../scripts/local/)) |
 | `-preScript SeedPre.java` | before analysis: disassembles and declares a function at every Thumb prologue `push {…,lr}` (halfword `0xB5xx`, or `0x2DE9` with bit 8 set in the next halfword) and the vector table handlers 0…7 (`vector_N`) |
 | `-postScript Z50FullExport.java <home>\out 6` | after analysis: parallel decompilation with 6 threads, writes `functions.jsonl` and `c/` |
 
@@ -148,13 +148,13 @@ analyzeHeadless.bat <work>\projects z50typed -process z50-eg-stock.bin -noanalys
 
 | Step | What it does |
 |---|---|
-| `eg_atlas.py` → `make_entries.py` | list of Thumb entries of the atlas (`entries.tsv`: address, prologue, number of callers, module label) |
+| [`eg_atlas.py`](../scripts/eg_atlas.py) → `make_entries.py` | list of Thumb entries of the atlas (`entries.tsv`: address, prologue, number of callers, module label) |
 | `fix_entries.py` | finds entries compiled as ARM (`push {…,lr}` = `E92Dxxxx`) → `build/arm_entries.txt` |
-| `gen_type_seed.py` | `type_seed.json`: names, `tk_*` signatures, structures, ARM entries; also `firmware/include/tk_defs.h` |
-| `Z50FullSeed.java` (the variant from `scripts/local/`, with a third argument) | scatter-RAM blocks; disassembles ARM entries in ARM mode **before** the Thumb entries; skips atlas Thumb entries that lie inside ARM code |
-| `Z50TypeSeed.java` | names and types before analysis |
-| `Z50ParamIdOn.java` | switches on the Decompiler Parameter ID analyzer |
-| `Z50VarArgs.java` | marks printf-like functions as variadic |
+| [`gen_type_seed.py`](../scripts/gen_type_seed.py) | `type_seed.json`: names, `tk_*` signatures, structures, ARM entries; also `firmware/include/tk_defs.h` |
+| `Z50FullSeed.java` (the variant from [`scripts/local/`](../scripts/local/), with a third argument) | scatter-RAM blocks; disassembles ARM entries in ARM mode **before** the Thumb entries; skips atlas Thumb entries that lie inside ARM code |
+| [`Z50TypeSeed.java`](../scripts/local/Z50TypeSeed.java) | names and types before analysis |
+| [`Z50ParamIdOn.java`](../scripts/local/Z50ParamIdOn.java) | switches on the Decompiler Parameter ID analyzer |
+| [`Z50VarArgs.java`](../scripts/local/Z50VarArgs.java) | marks printf-like functions as variadic |
 | `Z50FullExport.java` (local variant) | parallel decompilation |
 
 Environment: `JAVA_HOME`, `PATH`, `GHIDRA_HEADLESS_MAXMEM=13G`, `TEMP`/`TMP` and

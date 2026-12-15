@@ -40,7 +40,7 @@ Adoptium отдаёт файл контрольной суммы рядом с �
 |---|---|
 | [scripts/fetch_ghidra.ps1](../scripts/fetch_ghidra.ps1) | Windows: качает Temurin JDK 25 (zip) и Ghidra 12.2 PUBLIC через API GitHub, распаковывает в `<dest>\jdk` и `<dest>\ghidra`; целевой каталог — параметр `-dest` (по умолчанию `toolchain\reverse` внутри репозитория). Не качает повторно, если каталоги существуют |
 | [scripts/local/fetch.ps1](../scripts/local/fetch.ps1) | Вариант, которым ставилась машина прогона EX MCU (2026-11-30): то же самое плюс TLS 1.2, тихий прогресс и печать адреса ассета; каталог по умолчанию `%USERPROFILE%\z50-ghidra` |
-| [scripts/server/run.sh](../scripts/server/run.sh) | Linux-сервер: тот же JDK (tar.gz) и Ghidra (адрес резолвит `ghidra_url.py`) в `/opt/z50` |
+| [scripts/server/run.sh](../scripts/server/run.sh) | Linux-сервер: тот же JDK (tar.gz) и Ghidra (адрес резолвит [`ghidra_url.py`](../scripts/server/ghidra_url.py)) в `/opt/z50` |
 
 Сам Ghidra и JDK в репозиторий не входят — только рецепт установки.
 
@@ -82,7 +82,7 @@ analyzeHeadless.bat <home>\proj exm ^
 | `-loader-baseAddr 0x08000000` | база flash-памяти Cortex-M4 |
 | `-processor ARM:LE:32:Cortex` | идентификатор языка, **с большой буквы**; в журнале `Using Language/Compiler: ARM:LE:32:Cortex:default`. Кроме того были доступны v4, v4t, v5, v5t, v6, v7, v8, v8-m, v8T |
 | `-analysisTimeoutPerFile 1800` | предел автоанализа 30 минут на файл |
-| `-scriptPath <home>` | каталог со скриптами (в репозитории это `scripts/local/`) |
+| `-scriptPath <home>` | каталог со скриптами (в репозитории это [`scripts/local/`](../scripts/local/)) |
 | `-preScript SeedPre.java` | до анализа: дизассемблирует и объявляет функцией каждый Thumb-пролог `push {…,lr}` (полуслово `0xB5xx` либо `0x2DE9` с установленным битом 8 следующего полуслова) и обработчики векторной таблицы 0…7 (`vector_N`) |
 | `-postScript Z50FullExport.java <home>\out 6` | после анализа: параллельная декомпиляция в 6 потоков, запись `functions.jsonl` и `c/` |
 
@@ -147,13 +147,13 @@ analyzeHeadless.bat <work>\projects z50typed -process z50-eg-stock.bin -noanalys
 
 | Этап | Что делает |
 |---|---|
-| `eg_atlas.py` → `make_entries.py` | список Thumb-входов атласа (`entries.tsv`: адрес, пролог, число вызывающих, метка модуля) |
+| [`eg_atlas.py`](../scripts/eg_atlas.py) → `make_entries.py` | список Thumb-входов атласа (`entries.tsv`: адрес, пролог, число вызывающих, метка модуля) |
 | `fix_entries.py` | находит входы, скомпилированные в ARM (`push {…,lr}` = `E92Dxxxx`), → `build/arm_entries.txt` |
-| `gen_type_seed.py` | `type_seed.json`: имена, сигнатуры `tk_*`, структуры, ARM-входы; попутно `firmware/include/tk_defs.h` |
-| `Z50FullSeed.java` (вариант из `scripts/local/`, с третьим аргументом) | блоки scatter-ОЗУ; ARM-входы разбирает в ARM-режиме **до** Thumb-входов; Thumb-входы атласа внутри ARM-кода пропускает |
-| `Z50TypeSeed.java` | имена и типы до анализа |
-| `Z50ParamIdOn.java` | включает анализатор Decompiler Parameter ID |
-| `Z50VarArgs.java` | помечает функции printf-типа как variadic |
+| [`gen_type_seed.py`](../scripts/gen_type_seed.py) | `type_seed.json`: имена, сигнатуры `tk_*`, структуры, ARM-входы; попутно `firmware/include/tk_defs.h` |
+| `Z50FullSeed.java` (вариант из [`scripts/local/`](../scripts/local/), с третьим аргументом) | блоки scatter-ОЗУ; ARM-входы разбирает в ARM-режиме **до** Thumb-входов; Thumb-входы атласа внутри ARM-кода пропускает |
+| [`Z50TypeSeed.java`](../scripts/local/Z50TypeSeed.java) | имена и типы до анализа |
+| [`Z50ParamIdOn.java`](../scripts/local/Z50ParamIdOn.java) | включает анализатор Decompiler Parameter ID |
+| [`Z50VarArgs.java`](../scripts/local/Z50VarArgs.java) | помечает функции printf-типа как variadic |
 | `Z50FullExport.java` (локальный вариант) | параллельная декомпиляция |
 
 Окружение: `JAVA_HOME`, `PATH`, `GHIDRA_HEADLESS_MAXMEM=13G`, `TEMP`/`TMP` и

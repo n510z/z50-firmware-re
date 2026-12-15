@@ -2,7 +2,7 @@
 
 [Русская версия](ZF-STAGE6-CAPABILITIES-ISP-HDMI.ru.md)
 
-> Archival document. Original: `Z:\proshivka\zf-research\STAGE6-CAPABILITIES-ISP-HDMI-RU.md`, 2026-11-12.
+> Archival document. Original: [`Z:\proshivka\zf-research\STAGE6-CAPABILITIES-ISP-HDMI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE6-CAPABILITIES-ISP-HDMI-RU.md), 2026-11-12.
 
 The research continued on 12–13 November 2026. Only reading binaries and creating
 research files; the camera and the firmware were not modified. The full request is not

@@ -62,7 +62,7 @@ Die shot EXPEED 6/Milbeaut в открытом доступе нет (у Kurnal 
 
 ## 2. Что найдено на GitHub (по семьям)
 
-Полная таблица с оценками 0–5 и путями: `a1-github\INTERIM-RU.md` §1–2. Ниже — только то, что важно для Z50.
+Полная таблица с оценками 0–5 и путями: [`a1-github\INTERIM-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a1-github/INTERIM-RU.md) §1–2. Ниже — только то, что важно для Z50.
 
 ### 2.1 Nikon EXPEED 6 (наш класс)
 
@@ -84,7 +84,7 @@ Die shot EXPEED 6/Milbeaut в открытом доступе нет (у Kurnal 
 - `ADCDS_gopro-root` — root-шелл на HERO8 Black (GP1) через сервисную команду gpNet: метод «искать
   factory-команду в сетевом сервисе» (аналог cmd65 у Hasselblad).
 - `hypoxic_m16c-interface` — программатор Renesas M16C через UART-boot: метод для чтения чужого MCU.
-- Тексты: `a1-github\web\hypoxic_gp1_sc2000a_study.md` и др. (кто стартует Linux, T-Kernel на 3 ядрах, IPCU).
+- Тексты: [`a1-github\web\hypoxic_gp1_sc2000a_study.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a1-github/web/hypoxic_gp1_sc2000a_study.md) и др. (кто стартует Linux, T-Kernel на 3 ядрах, IPCU).
 
 ### 2.3 Pentax / Ricoh (Milbeaut + Linux + RTOS)
 
@@ -106,7 +106,7 @@ Linux/BusyBox для Z5II, `FirmwareChkLib.c` (чекаут неполный). �
 
 ## 3. Что скачано и в каком состоянии
 
-- `mv10\sources`: **186 папок, 69 новых за 24.11** (список имён — `a1-github\INTERIM-RU.md` §2).
+- `mv10\sources`: **186 папок, 69 новых за 24.11** (список имён — [`a1-github\INTERIM-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a1-github/INTERIM-RU.md) §2).
   Только дерево: `ahonn_GRKit`, `gopro_OpenGoPro`, `i-am-shodan_PHDK`, `simeonpilgrim_nikon-firmware-tools`.
   Неполный чекаут: `Fly-beep-256_z62_qemu`, `He0xD4C0_Nikon_Z5_2-firmware-research`.
 - Веб-архив (20+ текстов, `a1-github\web\`): Wikipedia Milbeaut/EXPEED, hypoxic GP1/GP2/GP3, TechInsights GP2,
@@ -157,7 +157,7 @@ GPL-исходники и SDK на тот же IP — фактически «д�
 | ovt.com | не изучался: сенсор Z50 не OmniVision | E |
 | global.fujitsu / fujitsu.com (Wayback) | не доведено: 429 напрямую; CDX-очередь в `a6-docs\lists\` | — |
 
-**Финал A6 (25.11):** FIND (тома 18–24) и весь архив FSTJ (931 PDF) открыты через CDX по префиксу хоста; IEEE 7783755 — НЕ Milbeaut (MICRO-49, открытый аналог — диссертация Vasilyev сохранена); Infineon CX3 даташет скачан; docs.amd.com `/api/khub/maps` открыт — верифицированы UG1085 (DWC3) и PG285/286/231/278/016/243/232/260/202/435/436/432 (LUT/демозаик/видеотракт/MIPI/ISP); из FSTJ 49-1: MBG046 (Milbeaut Mobile) и платформа MB86S62 (Linux BSP + RGB/DSI HAL). Итог: `a6-docs\web-hunt\DOC-HUNT-REPORT-RU.md` (38 PDF). Регистровых данных M10V в открытой части по-прежнему нет.
+**Финал A6 (25.11):** FIND (тома 18–24) и весь архив FSTJ (931 PDF) открыты через CDX по префиксу хоста; IEEE 7783755 — НЕ Milbeaut (MICRO-49, открытый аналог — диссертация Vasilyev сохранена); Infineon CX3 даташет скачан; docs.amd.com `/api/khub/maps` открыт — верифицированы UG1085 (DWC3) и PG285/286/231/278/016/243/232/260/202/435/436/432 (LUT/демозаик/видеотракт/MIPI/ISP); из FSTJ 49-1: MBG046 (Milbeaut Mobile) и платформа MB86S62 (Linux BSP + RGB/DSI HAL). Итог: [`a6-docs\web-hunt\DOC-HUNT-REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a6-docs/web-hunt/DOC-HUNT-REPORT-RU.md) (38 PDF). Регистровых данных M10V в открытой части по-прежнему нет.
 
 \* Классы: A — напрямую применимо к Z50; B — спецификация семейства; C — методика; D — учебное/чужой SoC;
 E — справочно; «—» — не получено.
@@ -174,7 +174,7 @@ E — справочно; «—» — не получено.
 `LSI-Line-up_AD04-00082-2E-2020-1-1.pdf`, `Socionext_PlatformSoC_Catalog.pdf`, неопознанные
 `AD04-00085/00086/00087-1E`, `AD04-00078-2E`, `AD04-00129-4E-2020`; пресс-релизы GP1 `sn_pr20171002_01e`,
 MB86S27 `sn_pr20151022_01e`, `pr2017069`, `sn_pr20180320/20180928/20190717_01e`. Формальный отчёт о пробелах:
-`a6-docs\lists\gap-report-wayback.md` (196 «нет», из них ~40 — те же файлы под другими именами).
+[`a6-docs\lists\gap-report-wayback.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a6-docs/lists/gap-report-wayback.md) (196 «нет», из них ~40 — те же файлы под другими именами).
 
 ---
 
@@ -194,13 +194,13 @@ MB86S27 `sn_pr20151022_01e`, `pr2017069`, `sn_pr20180320/20180928/20190717_01e`.
 | Эмуляция чужого ISP-ядра, Unicorn-проверка геттеров | `flatpanda_om-emu`, `Meghnus_oly-truepic-harness`, `Aristyo2006` | как у нас (Unicorn/QEMU) | да |
 | Die shot / FCC photo | Kurnal (только EXPEED 7) | нет | нет |
 
-Прежние 20 приёмов (парсеры, крипто-методики, QEMU-приёмы, живая отладка, каналы) — `docs/37-RE-TOOLBOX-RU.md`.
+Прежние 20 приёмов (парсеры, крипто-методики, QEMU-приёмы, живая отладка, каналы) — [`docs/37-RE-TOOLBOX-RU.md`](37-RE-TOOLBOX-RU.md).
 
 ---
 
 ## 6. Open gate и повышенные разрешения: что можно и чем ограничено
 
-Полный план: `a2b-opengate\notes\OPEN-GATE-PLAN-RU.md` (почти готовый документ). Выжимка.
+Полный план: [`a2b-opengate\notes\OPEN-GATE-PLAN-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a2b-opengate/notes/OPEN-GATE-PLAN-RU.md) (почти готовый документ). Выжимка.
 
 ### 6.1 Пределы, измеренные на камере [К]
 
@@ -234,7 +234,7 @@ ProRes RAW в EG Z50 не существует (строк `hvc1/hev1/hvcC/HEVC/
 
 | № | Идея | Шанс | Усилия | Риск |
 |---|---|---|---|---|
-| 1 | Open gate 3:2 3840×2560 24p/25p в сборку (рецепт `c2.py`: старт 26, обрезка 2640, пирамида 660, T1/T2 7/5, кольцо 40×`0xEB4400`, опорный кадр в `0xF236B000`); для 2640 строк обязательны четыре правки: `0x1136E134` (2268 → 2688), код `0x101245E2` (`40 F6 DC 00` → `40 F6 80 20`), `0x11369496` (2240 → 2656), строки пирамиды (567 → 660, 284 → 330) — только таблиц даёт 2 конфликта памяти [U] | высокий (ядро доказано [К]) | средние | средний |
+| 1 | Open gate 3:2 3840×2560 24p/25p в сборку (рецепт [`c2.py`](../apps/live/c2.py): старт 26, обрезка 2640, пирамида 660, T1/T2 7/5, кольцо 40×`0xEB4400`, опорный кадр в `0xF236B000`); для 2640 строк обязательны четыре правки: `0x1136E134` (2268 → 2688), код `0x101245E2` (`40 F6 DC 00` → `40 F6 80 20`), `0x11369496` (2240 → 2656), строки пирамиды (567 → 660, 284 → 330) — только таблиц даёт 2 конфликта памяти [U] | высокий (ядро доказано [К]) | средние | средний |
 | 2 | Отдельные строки таблицы 20–23 под 3:2 (код размера 3 → строки 20–23) — **патч собран и проверен исполнением на Unicorn**: `a2b-opengate\out\og-rows-c\eg1630_026000.og-rows.bi` (модуль EG, 31 404 090 Б, SHA-256 `36d903bc…e022ac`); селектор сверен на всех 5632 входах — 0 расхождений со стоком, расходится ровно в 8 входах | высокий | сделано | низкий как файл; на камере не проверялся; без пункта меню и геометрии тракта ничего не включает |
 | 3 | Битрейт для 3:2 ≥ 170/140 Мбит/с | высокий | малые | низкий |
 | 4 | 3:2 30p (кодер 1,152 млн из 1,28–1,31 млн [Р]) | средний | малые | средний |
@@ -282,7 +282,7 @@ ProRes RAW в EG Z50 не существует (строк `hvc1/hev1/hvcC/HEVC/
   `post_isp_buffer_select` `0x10126074` (код не разбирался).
 - **Где индекс режима захвата превращается в код размера — не найдено:** выдать код 3 некому, поэтому патч строк сам
   по себе ничего не включает.
-- Полный план (85 КБ, SHA-256 `ea047b31…fda6`): `a2b-opengate\notes\OPEN-GATE-PLAN-RU.md`.
+- Полный план (85 КБ, SHA-256 `ea047b31…fda6`): [`a2b-opengate\notes\OPEN-GATE-PLAN-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a2b-opengate/notes/OPEN-GATE-PLAN-RU.md).
 
 **Статус критериев приёмки для эмулятора-рекордера (раздел 7.3) на 24.11:**
 
@@ -417,11 +417,11 @@ Nikon Z 6II на двух EXPEED 6, прошивка 1.70: живой вид, м
 
 ## 9. Файлы
 
-- `isledovania\2026-11-24-socionext-lcd\a1-github\INTERIM-RU.md` — таблица находок, 67 папок, hypoxic/RdWing, даташиты.
+- [`isledovania\2026-11-24-socionext-lcd\a1-github\INTERIM-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a1-github/INTERIM-RU.md) — таблица находок, 67 папок, hypoxic/RdWing, даташиты.
 - `…\a2b-opengate\notes\OPEN-GATE-PLAN-RU.md`, `src\find_videotables.py`, `out\videotables-report.{txt,json}`.
 - `…\a2-emulator\notes\INTERIM-RU.md` — анализ конвейера эмулятора (разделы 1.1–1.5; конец файла оборван).
 - `…\a6-docs\web-hunt\DOC-HUNT-REPORT-RU.md` (черновик-разведка агента), `lists\cdx-socionextus-pdf.txt`,
-  `lists\gap-report-wayback.md`, `tools\*.py` (не проверены), `pdf\` — 6 PDF + `pdf\txt\`.
+  [`lists\gap-report-wayback.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a6-docs/lists/gap-report-wayback.md), `tools\*.py` (не проверены), `pdf\` — 6 PDF + `pdf\txt\`.
 - `…\main\emu-video\emurec.py`, `out\TEST-LOG-RU.txt`, `out\*.mp4`.
 - `…\docx\socionext-history.txt`, `image1–3.png`.
-- ЖК — `mv10\docs\48-LCD-LINUX-ROOT-CAUSE-AND-TESTS-RU.md`.
+- ЖК — [`mv10\docs\48-LCD-LINUX-ROOT-CAUSE-AND-TESTS-RU.md`](48-LCD-LINUX-ROOT-CAUSE-AND-TESTS-RU.md).

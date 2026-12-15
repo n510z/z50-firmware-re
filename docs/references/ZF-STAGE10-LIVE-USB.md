@@ -2,7 +2,7 @@
 
 [Русская версия](ZF-STAGE10-LIVE-USB.ru.md)
 
-> Archival document. Original: `Z:\proshivka\zf-research\STAGE10-LIVE-USB-RU.md`, 2026-11-13.
+> Archival document. Original: [`Z:\proshivka\zf-research\STAGE10-LIVE-USB-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE10-LIVE-USB-RU.md), 2026-11-13.
 
 The camera identified itself as a Nikon Z 50 with the standard version string `V2.60`.
 The debug interface answers with the magic `S70R`, gate=1; the property D1A6=1

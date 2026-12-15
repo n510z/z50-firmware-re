@@ -7,8 +7,8 @@
 только ссылки (`emulator/docs/...`).
 
 Сопутствующие документы:
-- `GAMEPAD-8BITDO-PRO2-RU.md` — геймпад для эмулятора Денди (подробный план);
-- `REPORT-EXPEED6-HARDWARE-RU.md` §10 — старт и SYSCONF против SDK.
+- [`GAMEPAD-8BITDO-PRO2-RU.md`](GAMEPAD-8BITDO-PRO2-RU.md) — геймпад для эмулятора Денди (подробный план);
+- [`REPORT-EXPEED6-HARDWARE-RU.md`](REPORT-EXPEED6-HARDWARE-RU.md) §10 — старт и SYSCONF против SDK.
 
 ---
 
@@ -47,7 +47,7 @@
 
 ### 1.2 Bluetooth/Wi-Fi: BCM43455, стек iAnywhere Blue SDK — [S]+[И]
 
-Подробно — `GAMEPAD-8BITDO-PRO2-RU.md`. Кратко: радио BCM43455 (Murata 1MW, BT 4.2, BR/EDR + LE),
+Подробно — [`GAMEPAD-8BITDO-PRO2-RU.md`](GAMEPAD-8BITDO-PRO2-RU.md). Кратко: радио BCM43455 (Murata 1MW, BT 4.2, BR/EDR + LE),
 HCI по UART, стек на ARM926 — iAnywhere Blue SDK (заголовки версии 2.1.1 найдены на GitHub,
 `sources/adasngle_testmywatch/btstacka/inc`), есть L2CAP с регистрацией PSM, SDP, RFCOMM/SPP, SSP,
 GATT-клиент/сервер, SMP. **Нет профиля HID.** Классический HID-геймпад (8BitDo Pro 2) подключить
@@ -119,7 +119,7 @@ APPS-PLATFORM-RU.md`) уже работает на камере. Первый о
 
 - Частота A7 в Z50 не установлена (в проекте и в образе не найдена). Нижняя оценка из факта:
   NES S140 работает на камере, 3,73 млн команд ARM на кадр × 60 = **≈ 224 млн команд/с** одной задачи
-  с приоритетом `0x26` рядом с работающей камерой (`APPS-PLATFORM-RU.md` §7).
+  с приоритетом `0x26` рядом с работающей камерой ([`APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md) §7).
 - GR III (zhaoo/m10v, Cortex-A9 по их модели): программная обработка «плёнки» на полном кадре
   6000×4000 заняла **15–42 с** на снимок (`gr3-device-capture-bottleneck-2026-10-18.md`) [И].
   Для Z50 (20 МП, A7) это порядок оценки программного 3D LUT на фото: **секунды–десятки секунд** [П].
@@ -153,7 +153,7 @@ APPS-PLATFORM-RU.md`) уже работает на камере. Первый о
 | Принудительное решение в одной инструкции загрузчика (A6000: `r0=0` на «есть апдейтер?») | sony-a6000-re [И] | тот же поиск для Z50 |
 | Не верить «кадр совпал», пока буфер кадра не проверен на ненулевые данные; UI ждёт событий ввода | zve10-qemu `QEMU_FRAME_VERDICT` [И] | правило для нашего эмулятора (live view, OSD) |
 
-Из Pentax K-1 II и Ricoh Theta S (`notes/pentax-k1ii-and-theta.md`): у них ОС **SOFTUNE REALOS/ARM**
+Из Pentax K-1 II и Ricoh Theta S ([`notes/pentax-k1ii-and-theta.md`](notes/pentax-k1ii-and-theta.md)): у них ОС **SOFTUNE REALOS/ARM**
 (Fujitsu) — та же, что в блоке ARM926 Z50. Полезно для разбора ARM926: таблицы задач (`SYS_tskt`,
 `Task Name/ID/Priority`), консоль `Shell>`/`serial_rea_dat`, отладочное меню `DEBUG MODE <EN>` [И].
 
@@ -176,7 +176,7 @@ APPS-PLATFORM-RU.md`) уже работает на камере. Первый о
   с `tk_sus_tsk`.
 - **TRON-исходники** для справки: `sources/tron-forum_tkernel_2`, `tron-forum_t2ex`,
   `tron-forum_mtkernel_3`, SDK `sources/m10v_ca7_rtos` (тот же порт SMP T-Kernel CA7MPCore).
-  Справочник по API — в `notes/tkernel-api-from-sources.md` (если готов).
+  Справочник по API — в [`notes/tkernel-api-from-sources.md`](notes/tkernel-api-from-sources.md) (если готов).
 
 ---
 
@@ -189,7 +189,7 @@ APPS-PLATFORM-RU.md`) уже работает на камере. Первый о
    `z50-openvg-egl-entry-table.txt` и отрисовка на ПК (это проще, чем моделировать регистры).
 3. **ARM926**: исполнение блока `0xC1000000` (ARMv5TE) + модель IPCU (`A926_COM_RX/TX`) + модель
    HCI-UART (сценарий или мост на USB-адаптер ПК). Без этого SnapBridge, BT и, возможно, SD-слой ARM926
-   в эмуляторе не работают. План — `GAMEPAD-8BITDO-PRO2-RU.md` §3 шаг 2.
+   в эмуляторе не работают. План — [`GAMEPAD-8BITDO-PRO2-RU.md`](GAMEPAD-8BITDO-PRO2-RU.md) §3 шаг 2.
 4. Профилировщик PC по таймеру (идея FIQ из SDK, отчёт §10.4) — карта «где камера тратит время».
 5. Правило из zve10-qemu: любая проверка «кадр/экран есть» сверяет ненулевые пиксели буфера.
 
@@ -200,9 +200,9 @@ APPS-PLATFORM-RU.md`) уже работает на камере. Первый о
 | Цель | Что уже есть | Чего не хватает | Следующий шаг |
 |---|---|---|---|
 | Свои программы и игры | платформа NKA, NES на камере (S140) | выбор файла, GPU, второе ядро | проба OpenVG в QEMU; проба `assprc` |
-| Геймпад 8BitDo Pro 2 | BR/EDR-радио, L2CAP, SSP в ARM926; константы Blue SDK | HID-хост, мост ARM926 → A7, модель ARM926/HCI в эмуляторе | `GAMEPAD-8BITDO-PRO2-RU.md` шаги 0–1 |
+| Геймпад 8BitDo Pro 2 | BR/EDR-радио, L2CAP, SSP в ARM926; константы Blue SDK | HID-хост, мост ARM926 → A7, модель ARM926/HCI в эмуляторе | [`GAMEPAD-8BITDO-PRO2-RU.md`](GAMEPAD-8BITDO-PRO2-RU.md) шаги 0–1 |
 | Свои LUT в видео (live, запись) | камера сама пересчитывает тон-таблицы/матрицы ISP при смене Picture Control и D-Lighting (§7); тон-таблица `0x2006b100..0x2006b200` | писатель и формат таблиц; есть ли 3D LUT | §7.3: записать в QEMU, какие регистры меняет смена стиля |
-| Свои LUT без правки прошивки | Picture Control NP3: кривая 257×BE16 (`emulator-README-RU.md`) | — | собрать NP3 из 1D-кривой своего LUT |
+| Свои LUT без правки прошивки | Picture Control NP3: кривая 257×BE16 ([`emulator-README-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/emulator-README-RU.md)) | — | собрать NP3 из 1D-кривой своего LUT |
 | 3D LUT на фото после съёмки | путь через «Обработку» найден на Z30 (WonderLantern, 7 этапов, `lut-postprocess-research.md`) | перенос адресов Z30 C1.20 → Z50 C2.60; скорость CPU (оценка — секунды и больше) | сопоставить функции по `tools/analyze_match.py` проекта |
 | 1D-LUT/матрица на фото аппаратно | `vgLookup`, `vgColorMatrix` в OpenVG | доступ к GPU из приложения | после пробы OpenVG |
 | H.265 | — | кодер HEVC отсутствует в прошивке | не делать |
@@ -229,10 +229,10 @@ Control и творческие Picture Control (Dream, Denim, Bleach…) в в�
   таблицы: имя, ползунки (0x80 — середина), флаги, короткие ряды значений (`7e 7e 7e 7f 7f 7f 80 80 80
   81 81 81 82 82 82` — похоже на ступени уровня эффекта). Значит, кривые и матрицы считаются в камере.
 - В тракте захвата есть тон-таблица **`0x2006b100..0x2006b200`** (и «гладкая тон-таблица» с `0x2006b1cc`,
-  `emulator/docs/AGENTS.md`), рядом блоки `0x2006b300..0x2006bdff`, которые пишут функции
+  [`emulator/docs/AGENTS.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/AGENTS.md)), рядом блоки `0x2006b300..0x2006bdff`, которые пишут функции
   `0x100e3cd2..0x100e3d48`, `0x100e42ce..0x100e430c`, `0x10114ea8` (по `mmio_flow.jsonl`).
 - В карте проекта блок `0x2404xxxx` помечен «тон-таблицы пиксельного движка»
-  (`Z50-RECONSTRUCTION-BLUEPRINT-RU.md` §3.4).
+  ([`Z50-RECONSTRUCTION-BLUEPRINT-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/Z50-RECONSTRUCTION-BLUEPRINT-RU.md) §3.4).
 
 ### 7.2 Что умеет ISP этого поколения — [И] SDK Socionext
 
@@ -251,7 +251,7 @@ Control и творческие Picture Control (Dream, Denim, Bleach…) в в�
 
 | Путь | Что даёт | Сложность |
 |---|---|---|
-| Свой Picture Control (NP3, кривая 257 точек, `emulator-README-RU.md`) | своя тональная кривая в фото и видео, штатно, без прошивки | низкая; только яркостная кривая + ползунки |
+| Свой Picture Control (NP3, кривая 257 точек, [`emulator-README-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/emulator-README-RU.md)) | своя тональная кривая в фото и видео, штатно, без прошивки | низкая; только яркостная кривая + ползунки |
 | Подмена **рассчитанных** таблиц: перехватить функцию, которая пишет тон-таблицу/LUTRAM и CSC после смены настройки, и подложить свои массивы | своя кривая **по каждому каналу** (R, G, B отдельно) + своя цветовая матрица в реальном времени, 4K30 без нагрузки на CPU | средняя: найти писатель и формат |
 | Приближение `.cube` 3D LUT как «1D-кривые по каналам + матрица 3×3 + 1D-кривые» (подбор на ПК) | большинство «плёночных»/Log-to-Rec709 LUT передаются хорошо; сильные перекрёстные цветовые сдвиги — нет | средняя (подбор на ПК) |
 | Настоящий 3D LUT в ISP | точное применение `.cube` | неизвестно, есть ли блок |

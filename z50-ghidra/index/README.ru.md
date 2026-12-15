@@ -2,10 +2,10 @@
 
 [English version](README.md)
 
-Опубликованные копии индексов, которые строит `scripts/import_ghidra.py` из выгрузки
+Опубликованные копии индексов, которые строит [`scripts/import_ghidra.py`](../scripts/import_ghidra.py) из выгрузки
 Ghidra: индекс полного декомпилята главного модуля EG C2.60, индекс функций сопроцессора ARM926 и выгрузка EX MCU. **Адреса
 ищутся здесь, а не рекурсивным grep'ом по дереву из 47 тысяч файлов** (которое в репозиторий
-не входит и регенерируется `import_ghidra.py` за минуты). Как искать адрес —
+не входит и регенерируется [`import_ghidra.py`](../scripts/import_ghidra.py) за минуты). Как искать адрес —
 [INDEX-FORMAT.ru.md](INDEX-FORMAT.ru.md); использование в запросах «кто кого зовёт» —
 [docs/dependencies.ru.md](../docs/dependencies.ru.md), §2.
 
@@ -16,7 +16,7 @@ Ghidra: индекс полного декомпилята главного мо
 | [INDEX.csv](INDEX.csv) | индекс полного декомпилята EG C2.60: 51 615 функций (51 616 строк с заголовком, ~9,4 МБ), 13 колонок — `addr,module,file,name,origin,evidence,size,callers,callees,status,signature,callers_resolved,callees_resolved`; адреса hex без `0x`, без бита Thumb; 73 модуля |
 | [INDEX-arm926.csv](INDEX-arm926.csv) | индекс функций сопроцессора ARM926: 6 359 функций (6 360 строк с заголовком, ~1,3 МБ), те же 11 колонок без `callers_resolved`/`callees_resolved`; модуль `arm926/…`, дерево `firmware\auto-arm926\` |
 | [functions-exm.jsonl](functions-exm.jsonl) | выгрузка EX MCU (Cortex-M4, прогон 2026-11-30): 1 664 записи `{"entry","name","size","ok","callees","callers","signature"}`, адреса десятичные |
-| [INDEX-FORMAT.ru.md](INDEX-FORMAT.ru.md) / [INDEX-FORMAT.md](INDEX-FORMAT.ru.md) | описание колонок `INDEX.csv` и пример строки |
+| [INDEX-FORMAT.ru.md](INDEX-FORMAT.ru.md) / [INDEX-FORMAT.md](INDEX-FORMAT.ru.md) | описание колонок [`INDEX.csv`](INDEX.csv) и пример строки |
 
 ## Легенда
 

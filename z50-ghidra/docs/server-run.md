@@ -19,7 +19,7 @@ in [ghidra-setup.md](ghidra-setup.md).
 | OS | Ubuntu 24.04 |
 | Image | stock decrypted EG C2.60 (`z50-eg-stock.bin`), sha256 starts with `57e834fa…` |
 | Server layout | `/opt/z50/{ghidra,jdk,in,work,work_quick,work_flow,work_diff,work_z30,work_z6,work_z7,work_match,projects,scripts}` |
-| Result | archive `/opt/z50/z50-ghidra-<mode>.tar.gz` (the archival note and `ghidra_server.ps1` call it `z50-ghidra-export.tar.gz`) and, for `all.sh`, `z50-research-pack.tar.gz` |
+| Result | archive `/opt/z50/z50-ghidra-<mode>.tar.gz` (the archival note and [`ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) call it `z50-ghidra-export.tar.gz`) and, for `all.sh`, `z50-research-pack.tar.gz` |
 
 ## 2. How the run was controlled
 
@@ -29,8 +29,8 @@ From the client (PowerShell) — the script [scripts/server/ghidra_server.ps1](.
 
 | Action | What it does |
 |---|---|
-| `upload` | builds `entries.tsv` from the atlas (`make_entries.py`), uploads by `scp` into `/opt/z50/in/`: `run.sh`, `status_server.py`, `ghidra_url.py`, `make_entries.py`, `Z50FullSeed.java`, `Z50FullExport.java`, the entry list and the image; prints the sha256 of the image |
-| `start` | raises the status page on port **1111** (if not raised) and starts `run.sh` through `nohup` |
+| `upload` | builds `entries.tsv` from the atlas (`make_entries.py`), uploads by `scp` into `/opt/z50/in/`: [`run.sh`](../scripts/server/run.sh), [`status_server.py`](../scripts/server/status_server.py), [`ghidra_url.py`](../scripts/server/ghidra_url.py), `make_entries.py`, `Z50FullSeed.java`, `Z50FullExport.java`, the entry list and the image; prints the sha256 of the image |
+| `start` | raises the status page on port **1111** (if not raised) and starts [`run.sh`](../scripts/server/run.sh) through `nohup` |
 | `status` | phase, `status.json`, uptime, journal tails, presence of the archive |
 | `watch` | the same every 60 s until the phase `packed` or `failed` |
 | `fetch` | downloads the archive and unpacks it into `reports/ghidra-full` |

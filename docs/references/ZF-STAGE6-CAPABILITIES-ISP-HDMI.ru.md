@@ -2,7 +2,7 @@
 
 [English version](ZF-STAGE6-CAPABILITIES-ISP-HDMI.md)
 
-> Архивный документ. Первоисточник: `Z:\proshivka\zf-research\STAGE6-CAPABILITIES-ISP-HDMI-RU.md`, 2026-11-12.
+> Архивный документ. Первоисточник: [`Z:\proshivka\zf-research\STAGE6-CAPABILITIES-ISP-HDMI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE6-CAPABILITIES-ISP-HDMI-RU.md), 2026-11-12.
 
 Исследование продолжено 12–13 ноября 2026. Только чтение бинарников и создание исследовательских файлов; камера и прошивки не изменялись. Полный запрос пока не закрыт: источник флагов установлен, привязка Z50 продвинута до конкретного обработчика, но все MMIO/DMA и 10-битный HDMI не восстановлены, новые пакеты не расшифрованы.
 

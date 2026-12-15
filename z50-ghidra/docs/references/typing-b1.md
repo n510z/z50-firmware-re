@@ -6,7 +6,7 @@
 > The `tools/<name>.py` paths in the text are the `scripts/<name>.py` scripts of this repository;
 > `tools/ghidra-server/` and `tools/arm926/` are `scripts/local/` here.
 
-Date: 2026-11-09. Tier B1 of the GAPS-AND-IMPROVEMENT-PLAN-RU.md plan (document not included
+Date: 2026-11-09. Tier B1 of the [GAPS-AND-IMPROVEMENT-PLAN-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/GAPS-AND-IMPROVEMENT-PLAN-RU.md) plan (document not included
 in the repository). The metric is `tools/cc_check.py` (gcc `-fsyntax-only`, gnu89, sample of
 500 files, seed 42). This is a metric of the syntactic integrity of the decompile, not of
 "link readiness".
@@ -53,7 +53,7 @@ Regressions: src_check 19/19, the EG-RECON build, selftest PASS, diff-funcs 2692
 `tools/gen_type_seed.py` placed the structure of a T1 filter RECORD (0x178 bytes) at address
 `0x1136e4dc`. The stock bytes show that there is a **table of 17 area descriptors
 `{base, count}`** (the same for `0x1136e564` for T2 and for `0x1136e828` for T3), as in
-P4-TABLE-MAP-RU.md (document not included in the repository). Ghidra complained
+[P4-TABLE-MAP-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/P4-TABLE-MAP-RU.md) (document not included in the repository). Ghidra complained
 "Conflicting data 1136e4dc..1136e653". Now `Z50StageAreaDesc[17]` is placed at these
 addresses, and `Z50ResizerT1Record`/`T2Record` are definitions without an address.
 In the 2026-11-09 run all three tables applied without conflicts.

@@ -31,7 +31,7 @@ Ghidra на арендованном сервере (2026-11-01) и записк
 ## Зависимости
 
 Записки ссылаются на те же инструменты, что и основной набор: Ghidra 12.2, JDK 25,
-gcc-проверка (`cc_check.py`), QEMU для опыта E-04 (модель — соседний репозиторий
+gcc-проверка ([`cc_check.py`](../../scripts/cc_check.py)), QEMU для опыта E-04 (модель — соседний репозиторий
 [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator/blob/main/README.ru.md)). Полная таблица —
 [docs/dependencies.ru.md](../dependencies.ru.md), §1.
 

@@ -15,48 +15,48 @@ are
 [`ZF-STAGE8-CPU-ASICS-DRIVER.md`](../../docs/references/ZF-STAGE8-CPU-ASICS-DRIVER.md),
 [`ZF-STAGE10-LIVE-USB.md`](../../docs/references/ZF-STAGE10-LIVE-USB.md) and
 [`ZF-STAGE11-RECORDING-HARDWARE.md`](../../docs/references/ZF-STAGE11-RECORDING-HARDWARE.md).
-The same-named copies of these scripts that used to sit in `evidence/zf/` have
-been removed from there: `evidence/zf/` keeps data only.
+The same-named copies of these scripts that used to sit in [`evidence/zf/`](../../evidence/zf/) have
+been removed from there: [`evidence/zf/`](../../evidence/zf/) keeps data only.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `query_local.py` | A small helper script (no first comment, no imports) |
-| `stage2_a64_refs.py` | AArch64 ADR/ADRP+ADD candidates; does not assume execution or a load map |
-| `stage2_a64_scatter.py` | Infers candidate PC-to-rodata deltas; candidates require disassembly validation |
-| `stage2_match.py` | Stage 2 script: matching (no first comment; capstone) |
-| `stage2_mux_templates.py` | Stage 2 script: MOV-box templates (no first comment) |
-| `stage2_profile_readers.py` | Stage 2 script: profile readers (no first comment; numpy) |
-| `stage2_scan.py` | Static evidence inventory; offsets are file offsets, not inferred addresses |
-| `stage2_xrefs.py` | Stage 2 script: cross-references (no first comment; capstone) |
-| `stage3_register_trace.py` | Read-only static evidence: Z50 encoder registers and matching Z6 code |
-| `stage4_evidence.py` | Stage 4 script (no first comment; capstone) |
-| `stage4_hdmi_package.py` | Stage 4 script: the HDMI package (no first comment; numpy) |
-| `stage4_inspect.py` | Stage 4 script: inspection (no first comment, no imports) |
-| `stage4_maps.py` | The Z8 3.11 external map is a hypothesis until verified against this version |
-| `stage4_movrefs.py` | Candidate AArch64 MOVZ/MOVK address references; validate with disassembly |
-| `stage4_wave5_calls.py` | Stage 4 script: Wave5 calls (no first comment; capstone, numpy) |
-| `stage4_wave5_reference.py` | Stage 4 script: the Wave5 reference (no first comment, no imports) |
-| `stage4_windows.py` | Stage 4 script: windows (no first comment, no imports) |
-| `stage5_evidence.py` | Reproduces bounded instruction evidence; no firmware modification |
-| `stage5_trace.py` | Unsigned-offset STR Wt,[Xn,#0xb0] instructions; candidates only |
-| `stage6_directory_compare.py` | Stage 6 script: directory comparison (no first comment, no imports) |
-| `stage6_evidence.py` | Stage 6 script (no first comment; capstone) |
-| `stage6_hdmi_match.py` | Stage 6 script: HDMI matching (no first comment; capstone) |
-| `stage6_hdmi_refs.py` | Stage 6 script: HDMI references (no first comment, no imports) |
-| `stage6_package_test.py` | Rejects/validates concrete legacy-key hypotheses without writing decoded files |
-| `stage6_ram.py` | Stage 6 script: RAM (no first comment; capstone) |
-| `stage6_scan.py` | Stage 6 script: scan (no first comment; capstone) |
-| `stage6_xor_alignment.py` | Removes each row's first-byte XOR to cancel a possible sector-level scalar |
-| `stage7_dma_evidence.py` | Read-only Z50 DMA evidence; no firmware edits |
-| `stage8_detail.py` | All coprocessor reads in the bootstrap; instruction candidates only |
-| `stage8_encoder_reads.py` | Collects actual Thumb BL/B.W sites to the Z50 encoder MMIO reader |
-| `stage8_ex_controller.py` | Stage 8 script: the EX controller (no first comment; capstone) |
-| `stage8_identity.py` | Aligned MIDR-like words; occurrence alone is NOT hardware identification |
-| `stage9_channel.py` | Read-only extraction of Z50 pipeline allocation evidence; not a hardware test |
-| `stage10_live_ram.py` | A bounded live Z50 RAM acquisition; no MMIO, writes, mode changes or capture commands |
-| `stage11_record_probe.py` | Z50 RAM snapshots around an explicitly requested five-second recording |
+| [`query_local.py`](query_local.py) | A small helper script (no first comment, no imports) |
+| [`stage2_a64_refs.py`](stage2_a64_refs.py) | AArch64 ADR/ADRP+ADD candidates; does not assume execution or a load map |
+| [`stage2_a64_scatter.py`](stage2_a64_scatter.py) | Infers candidate PC-to-rodata deltas; candidates require disassembly validation |
+| [`stage2_match.py`](stage2_match.py) | Stage 2 script: matching (no first comment; capstone) |
+| [`stage2_mux_templates.py`](stage2_mux_templates.py) | Stage 2 script: MOV-box templates (no first comment) |
+| [`stage2_profile_readers.py`](stage2_profile_readers.py) | Stage 2 script: profile readers (no first comment; numpy) |
+| [`stage2_scan.py`](stage2_scan.py) | Static evidence inventory; offsets are file offsets, not inferred addresses |
+| [`stage2_xrefs.py`](stage2_xrefs.py) | Stage 2 script: cross-references (no first comment; capstone) |
+| [`stage3_register_trace.py`](stage3_register_trace.py) | Read-only static evidence: Z50 encoder registers and matching Z6 code |
+| [`stage4_evidence.py`](stage4_evidence.py) | Stage 4 script (no first comment; capstone) |
+| [`stage4_hdmi_package.py`](stage4_hdmi_package.py) | Stage 4 script: the HDMI package (no first comment; numpy) |
+| [`stage4_inspect.py`](stage4_inspect.py) | Stage 4 script: inspection (no first comment, no imports) |
+| [`stage4_maps.py`](stage4_maps.py) | The Z8 3.11 external map is a hypothesis until verified against this version |
+| [`stage4_movrefs.py`](stage4_movrefs.py) | Candidate AArch64 MOVZ/MOVK address references; validate with disassembly |
+| [`stage4_wave5_calls.py`](stage4_wave5_calls.py) | Stage 4 script: Wave5 calls (no first comment; capstone, numpy) |
+| [`stage4_wave5_reference.py`](stage4_wave5_reference.py) | Stage 4 script: the Wave5 reference (no first comment, no imports) |
+| [`stage4_windows.py`](stage4_windows.py) | Stage 4 script: windows (no first comment, no imports) |
+| [`stage5_evidence.py`](stage5_evidence.py) | Reproduces bounded instruction evidence; no firmware modification |
+| [`stage5_trace.py`](stage5_trace.py) | Unsigned-offset STR Wt,[Xn,#0xb0] instructions; candidates only |
+| [`stage6_directory_compare.py`](stage6_directory_compare.py) | Stage 6 script: directory comparison (no first comment, no imports) |
+| [`stage6_evidence.py`](stage6_evidence.py) | Stage 6 script (no first comment; capstone) |
+| [`stage6_hdmi_match.py`](stage6_hdmi_match.py) | Stage 6 script: HDMI matching (no first comment; capstone) |
+| [`stage6_hdmi_refs.py`](stage6_hdmi_refs.py) | Stage 6 script: HDMI references (no first comment, no imports) |
+| [`stage6_package_test.py`](stage6_package_test.py) | Rejects/validates concrete legacy-key hypotheses without writing decoded files |
+| [`stage6_ram.py`](stage6_ram.py) | Stage 6 script: RAM (no first comment; capstone) |
+| [`stage6_scan.py`](stage6_scan.py) | Stage 6 script: scan (no first comment; capstone) |
+| [`stage6_xor_alignment.py`](stage6_xor_alignment.py) | Removes each row's first-byte XOR to cancel a possible sector-level scalar |
+| [`stage7_dma_evidence.py`](stage7_dma_evidence.py) | Read-only Z50 DMA evidence; no firmware edits |
+| [`stage8_detail.py`](stage8_detail.py) | All coprocessor reads in the bootstrap; instruction candidates only |
+| [`stage8_encoder_reads.py`](stage8_encoder_reads.py) | Collects actual Thumb BL/B.W sites to the Z50 encoder MMIO reader |
+| [`stage8_ex_controller.py`](stage8_ex_controller.py) | Stage 8 script: the EX controller (no first comment; capstone) |
+| [`stage8_identity.py`](stage8_identity.py) | Aligned MIDR-like words; occurrence alone is NOT hardware identification |
+| [`stage9_channel.py`](stage9_channel.py) | Read-only extraction of Z50 pipeline allocation evidence; not a hardware test |
+| [`stage10_live_ram.py`](stage10_live_ram.py) | A bounded live Z50 RAM acquisition; no MMIO, writes, mode changes or capture commands |
+| [`stage11_record_probe.py`](stage11_record_probe.py) | Z50 RAM snapshots around an explicitly requested five-second recording |
 
 ## How to run
 

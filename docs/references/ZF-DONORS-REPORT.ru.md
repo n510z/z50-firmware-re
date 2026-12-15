@@ -2,7 +2,7 @@
 
 [English version](ZF-DONORS-REPORT.md)
 
-> Архивный документ. Первоисточник: `Z:\proshivka\zf-research\REPORT-RU.md`, 2026-11-12.
+> Архивный документ. Первоисточник: [`Z:\proshivka\zf-research\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/REPORT-RU.md), 2026-11-12.
 
 Дата: 2026-11-12. Выполнен статический анализ файлов; камера не перепрошивалась.
 

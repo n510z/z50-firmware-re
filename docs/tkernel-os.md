@@ -3,8 +3,8 @@
 [Русская версия](tkernel-os.ru.md)
 
 What the operating system of the Z50 C2.60 EG module consists of, how that was proven,
-and how to use it. Primary sources: `firewere/docs/TKERNEL-Z50-SVC-MAP-RU.md` (the full
-svc map), `TKERNEL2-MANUAL-RU.md` (the manual), `tools/tk_svc_map.py` (generator, in the
+and how to use it. Primary sources: [`firewere/docs/TKERNEL-Z50-SVC-MAP-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL-Z50-SVC-MAP-RU.md) (the full
+svc map), [`TKERNEL2-MANUAL-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL2-MANUAL-RU.md) (the manual), `tools/tk_svc_map.py` (generator, in the
 workspace); the tables live in [`symbols/tkernel/` in the sibling repository
 z50-ghidra](../z50-ghidra/symbols/tkernel/).
 
@@ -79,8 +79,8 @@ dispatch and task exceptions live only inside the kernel.
 
 - Service registrar `0x102f8904`, group selector `0x102f8a18`; **group 2 = the PTP
   operation table `0x11387fe0`** [STATIC/QEMU] — the thing the USB channel runs through
-  (`docs/usb-debugging.md` §1).
-- Boot tasks and interrupts — the data-driven table in `firewere/docs/BOOT-SEQUENCE.md`
+  ([`docs/usb-debugging.md`](usb-debugging.md) §1).
+- Boot tasks and interrupts — the data-driven table in [`firewere/docs/BOOT-SEQUENCE.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/BOOT-SEQUENCE.md)
   (tk_cre_tsk/tk_sta_tsk sites; ~70 tk_def_int INTID registrations; known INTIDs:
   87/92 SDES, 99 RAW bursts, 106 encoder completion, 132/133 block 0x2016).
 

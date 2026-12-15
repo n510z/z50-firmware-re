@@ -3,8 +3,8 @@
 Дата: 2026-11-14. Главный вопрос — что позволяют исходники M10V. Короткий ответ: **запустить их на Z50 нельзя,
 читать как справочник по ядру и по устройству блоков — нужно.**
 
-Источники: `../REPORT-EXPEED6-HARDWARE-RU.md` §5, §9, §10; `../notes/tkernel-api-from-sources.md`;
-`../notes/zhaoo-m10v.md`; `../socionext-docs/README-RU.md`, `WEB-RESEARCH-RU.md`.
+Источники: [`../REPORT-EXPEED6-HARDWARE-RU.md`](../REPORT-EXPEED6-HARDWARE-RU.md) §5, §9, §10; [`../notes/tkernel-api-from-sources.md`](../notes/tkernel-api-from-sources.md);
+[`../notes/zhaoo-m10v.md`](../notes/zhaoo-m10v.md); `../socionext-docs/README-RU.md`, `WEB-RESEARCH-RU.md`.
 
 ## 1. Исходники M10V (`sources/m10v_ca7_rtos`)
 
@@ -70,7 +70,7 @@
 | `tron-forum_t2ex` | расширения: сеть, файлы | в Z50 их нет |
 | `tron-forum_mtkernel_3` | μT-Kernel 3 — другая ОС | не подходит |
 
-Важно: **номера системных вызовов Z50 не совпадают с T-Kernel 2.0** (`firewere/docs/TKERNEL-Z50-SVC-MAP-RU.md`).
+Важно: **номера системных вызовов Z50 не совпадают с T-Kernel 2.0** ([`firewere/docs/TKERNEL-Z50-SVC-MAP-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL-Z50-SVC-MAP-RU.md)).
 Неверный номер попадает в другой существующий вызов, а не возвращает ошибку.
 
 ## 3. Моды для камер на том же чипе — главные доноры

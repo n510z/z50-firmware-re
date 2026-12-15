@@ -49,7 +49,7 @@
 
 | Приём | Путь | Суть | Z50 |
 |---|---|---|---|
-| Наш пайплайн (база) | `firewere/tools/` | `import_ghidra.py` (экспорт Гидры → дерево `<module>/<addr8>_<name>.c` + protos + INDEX.csv), `gen_type_seed.py` (verified.json → type_seed; arm_entries по сигнатурам E92D…), `reexport_typed.py` (analyzeHeadless, preScript Z50TypeSeed ДО анализа), `merge_atlas_symbols.py` (47k функций, ручные метки приоритетны), `check_tree.py`, `cc_check.py` (gcc -fsyntax-only, strict/relaxed), `build_image.py`+`qemu_recon_evidence.py` | [BASE] |
+| Наш пайплайн (база) | `firewere/tools/` | [`import_ghidra.py`](../../scripts/import_ghidra.py) (экспорт Гидры → дерево `<module>/<addr8>_<name>.c` + protos + INDEX.csv), [`gen_type_seed.py`](../../scripts/gen_type_seed.py) (verified.json → type_seed; arm_entries по сигнатурам E92D…), [`reexport_typed.py`](../../scripts/reexport_typed.py) (analyzeHeadless, preScript Z50TypeSeed ДО анализа), [`merge_atlas_symbols.py`](../../scripts/merge_atlas_symbols.py) (47k функций, ручные метки приоритетны), [`check_tree.py`](../../scripts/check_tree.py), [`cc_check.py`](../../scripts/cc_check.py) (gcc -fsyntax-only, strict/relaxed), `build_image.py`+`qemu_recon_evidence.py` | [BASE] |
 | **Ghidra Version Tracking / FunctionID / BSim** | веб (CHDK wiki workflow) | Корреляция функций между версиями/моделями; BSim для безымянных функций; SVD-Loader подгружает периферию из CMSIS-SVD | [NEW] VT между EG 2.60 и декомпилом M10V-соседей (GR4/K3III — тот же SoC!) даст имена Nikon-функциям |
 | movw/movt-парный xref | `cqkking_ricoh-gr4-4k-mod/tools/rtos_analyzer.py` | Поиск `MOVW lo; MOVT hi` в окне ±8 слов по маске 0x0FFF0FFF — точнее literal-sweep | [NEW] добавить в наш sweep EG (ARM-код; для Thumb2 — movw/movt T3-формы) |
 | Активные vs GC-stripped строки | там же `rtos_decompilation_audit.md` | Строка "src/X.cpp" может быть от --gc-sections: считать только строки с активным xref | [NEW] аудит строк EG 2.60 (он GC-шен) |
@@ -179,15 +179,15 @@ Milbeaut-специфики НЕТ (RX65N/STM32H7-референсы); ценн�
 
 | Инструмент | Путь | Назначение / вход→выход | Ограничения |
 |---|---|---|---|
-| build_sapp_linux.py | `линукс/sapp/` | SAPP.BIN <512Б (карта→LNXSTG по 128-Б запросам), BOOTLOG PIO, деinit-порядок resume-r8..r12 | пейлоад-лимит |
+| build_sapp_linux.py | [`линукс/sapp/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/sapp) | SAPP.BIN <512Б (карта→LNXSTG по 128-Б запросам), BOOTLOG PIO, деinit-порядок resume-r8..r12 | пейлоад-лимит |
 | run_kernel_unicorn.py | там же | Реальный zImage+DTB+initramfs в Unicorn (состояние после SAPP linux-r2); метки z50led=/z50log= | нет прерываний — стоп на первом ожидании |
 | klog_v2.py / z50_service.py / read_z50_card.py | там же | Декодер KERNLOG.BIN v2; boot-mark сервис (MAILBOX 0xA0001000); чтение журналов карты (stdlib only) | — |
 | sapp1-layout.json | там же | Карта: отвечают 0xA0000000-0xDFFFFFFF; zImage 0xa2000000, dtb 0xa8000000, initramfs 0xa8100000; LCD-планы @0xdfc00000 | — |
 | exemu2/ex_feed.py | `mv10/tmp/exemu2/` | Косимулятор EX MCU (STM32F4): подача кадров USART2 RX 0x40004400 (IRQ 38), CDSC_FLAG 0x2000F8C6, cmd landing zones | watch-точки вручную; нет таймеров |
 | egdis/flow/boot_scan/ptrscan/xref.py | `mv10/tmp/` | Capstone-дизасм EG (VA=file+0x10020000); recursive-descent flood ARM+Thumb; сканы HWBOOT; поиск указателей на строки | хардкод путей — копировать и править |
 | firewere/tools | `firewere/tools/` | Ghidra-пайплайн: import_ghidra, gen_type_seed, reexport_typed, merge_atlas_symbols, check_tree, cc_check, build_image, qemu_recon_evidence | analyzeHeadless — не на сетевом диске |
-| mv10/tools | `mv10/tools/` | compare_irq_mb86s7x, dump_ranges, dump_sysconf, find_bl_xrefs, find_secondary_core_start, tron_media_inventory | под T-Kernel/M10V |
-| nikon-z50-display.c + prepare_z50.py | `emulator/emulator/` | Модель QEMU (4945 строк): cortex-a15×2, catch-all z50_unknown_ops, SDHCI+SD, режим Z50_BOOTLOADER из HWBOOT-дампа, GPIO service-boot bit9 | нет strict-stop/halt-window/session.json (см. §5) |
+| mv10/tools | [`mv10/tools/`](../../../mv10-workspace/tools/) | compare_irq_mb86s7x, dump_ranges, dump_sysconf, find_bl_xrefs, find_secondary_core_start, tron_media_inventory | под T-Kernel/M10V |
+| nikon-z50-display.c + prepare_z50.py | [`emulator/emulator/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator) | Модель QEMU (4945 строк): cortex-a15×2, catch-all z50_unknown_ops, SDHCI+SD, режим Z50_BOOTLOADER из HWBOOT-дампа, GPIO service-boot bit9 | нет strict-stop/halt-window/session.json (см. §5) |
 
 ## 13. Лакуны
 

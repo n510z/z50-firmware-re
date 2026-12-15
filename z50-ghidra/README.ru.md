@@ -7,8 +7,8 @@
 В этом репозитории собрано всё, чем прошивка Nikon Z50 (EXPEED 6, C2.60) разбиралась в
 Ghidra: как образ раскладывался на 47 052 функции headless-прогонами, как функции
 находились (атлас образа, строки, xref-развороты, дифф с прошивками камер-доноров,
-дифференциальный прогон в Unicorn), как строились индекс `index/INDEX.csv` и карты
-символов `symbols/`, и от чего зависит каждый скрипт. Образы прошивки, проекты Ghidra и
+дифференциальный прогон в Unicorn), как строились индекс [`index/INDEX.csv`](index/INDEX.csv) и карты
+символов [`symbols/`](symbols/), и от чего зависит каждый скрипт. Образы прошивки, проекты Ghidra и
 дерево декомпилята (47 тысяч файлов) в репозиторий не входят — входят только
 воспроизводимые скрипты, индексы и карты; как перегенерировать индекс, см. «Быстрый
 старт» ниже.
@@ -49,9 +49,9 @@ Ghidra: как образ раскладывался на 47 052 функции 
 | [docs/how-it-was-found.ru.md](docs/how-it-was-found.ru.md) | сквозная методология: откуда образы, как искались функции, пирамида проверок, уроки |
 | [docs/references/](docs/references/README.ru.md) | две архивных записки: серверный прогон 2026-11-01 и типизация дерева (52,2 % → 94,6 % strict, вынос ARM926) |
 | [docs/archive/](docs/archive/README.ru.md) | архив исходных отчётов исследований: дословные русские оригиналы и полные английские переводы (адреса, журналы экспериментов, пробы) |
-| [index/](index/README.ru.md) | `INDEX.csv` — индекс декомпилята EG (51 615 функций, 13 колонок), `functions-exm.jsonl` — выгрузка EX MCU (1 664 функции), описание формата |
-| [scripts/](scripts/README.ru.md) | все скрипты пайплайна: атлас (`eg_atlas.py`), затравки/выгрузка (`local/`, `server/`), сборка дерева и проверка (`import_ghidra.py`, `cc_*.py`), граф вызовов (`repair_callgraph.py`), целевой разбор (`targeted/`) |
-| [symbols/](symbols/README.ru.md) | карты символов и модулей: `verified.json` (416 функций с классами доказательности), `symbols.json` (3 147 имён), карты модулей главного CPU и ARM926, заголовки T-Kernel 2.0 и карта svc-обёрток |
+| [index/](index/README.ru.md) | [`INDEX.csv`](index/INDEX.csv) — индекс декомпилята EG (51 615 функций, 13 колонок), [`functions-exm.jsonl`](index/functions-exm.jsonl) — выгрузка EX MCU (1 664 функции), описание формата |
+| [scripts/](scripts/README.ru.md) | все скрипты пайплайна: атлас ([`eg_atlas.py`](scripts/eg_atlas.py)), затравки/выгрузка ([`local/`](scripts/local/), [`server/`](scripts/server/)), сборка дерева и проверка ([`import_ghidra.py`](scripts/import_ghidra.py), `cc_*.py`), граф вызовов ([`repair_callgraph.py`](scripts/repair_callgraph.py)), целевой разбор ([`targeted/`](scripts/targeted/)) |
+| [symbols/](symbols/README.ru.md) | карты символов и модулей: [`verified.json`](symbols/verified.json) (416 функций с классами доказательности), [`symbols.json`](symbols/symbols.json) (3 147 имён), карты модулей главного CPU и ARM926, заголовки T-Kernel 2.0 и карта svc-обёрток |
 
 ## Быстрый старт
 
@@ -92,7 +92,7 @@ bash run.sh <EG.bin> [threads] [full|quick]
   `.gitignore`, в дерево не попадают никогда;
 - проектов Ghidra (`*.gpr`, `*.rep`) и локальных установок (`jdk/`, `toolchain/`);
 - дерева декомпилята `firmware/auto/` (47 тысяч файлов) — регенерируется
-  `import_ghidra.py` за минуты из выгрузки;
+  [`import_ghidra.py`](scripts/import_ghidra.py) за минуты из выгрузки;
 - выгрузок (`functions.jsonl`, `c/`), графа вызовов (`build/callgraph.json`) и атласа
   (`reports/eg-atlas/*.sqlite`) — строятся скриптами; для EX MCU опубликована выгрузка
   [index/functions-exm.jsonl](index/functions-exm.jsonl).
@@ -119,7 +119,7 @@ bash run.sh <EG.bin> [threads] [full|quick]
 Ghidra — National Security Agency ([github.com/NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra));
 Eclipse Temurin JDK — Adoptium; Capstone и Unicorn — движки дизассемблирования и эмуляции;
 T-Kernel 2.0 headers — TRON Forum (T-License 2.x, сохранены как есть); numpy; MSYS2.
-В списках целей `scripts/targeted/targets/` отмечены аналоги из открытого проекта
+В списках целей [`scripts/targeted/targets/`](scripts/targeted/targets/) отмечены аналоги из открытого проекта
 WonderLantern z7-qemu.
 
 ## Лицензия и права
@@ -131,14 +131,14 @@ WonderLantern z7-qemu.
 репозитория.
 
 - Четыре скрипта несут заголовок `SPDX-License-Identifier: GPL-3.0-or-later`:
-  `scripts/eg_atlas.py`, `scripts/eg_query.py`, `scripts/server/diffexec.py` и `scripts/server/match.py`;
+  [`scripts/eg_atlas.py`](scripts/eg_atlas.py), [`scripts/eg_query.py`](scripts/eg_query.py), [`scripts/server/diffexec.py`](scripts/server/diffexec.py) и [`scripts/server/match.py`](scripts/server/match.py);
   заголовки сохранены и совпадают с лицензией репозитория.
 
 Файлы, несущие другую лицензию, сохраняют её и не переквалифицируются:
 
 | Файлы | Лицензия | Происхождение |
 | --- | --- | --- |
-| [symbols/tkernel/](symbols/README.ru.md) — заголовки T-Kernel 2.0 | T-License 2.x (формулировка заголовков файлов) | © Ken Sakamura, TRON Forum ([tron.org](https://www.tron.org/)); сторонние файлы сохранены с исходными заголовками |
+| [symbols/tkernel/](symbols/tkernel/) · [описание](symbols/README.ru.md) — заголовки T-Kernel 2.0 | T-License 2.x (формулировка заголовков файлов) | © Ken Sakamura, TRON Forum ([tron.org](https://www.tron.org/)); сторонние файлы сохранены с исходными заголовками |
 
 Всё остальное — результаты собственного исследования прошивки; Ghidra-C —
 реконструкция, не исходный код Nikon. Торговые марки Nikon принадлежат Nikon.
@@ -148,6 +148,6 @@ WonderLantern z7-qemu.
 
 ## Первоисточники
 
-workspace: firewere\tools\ (скрипты пайплайна), firewere\symbols\ (карты символов), firewere\docs\TYPING-B1-RU.md, AI-NAVIGATION-RU.md, TREE-MAP.md, 2026-11-05…2026-11-12
+workspace: firewere\tools\ (скрипты пайплайна), firewere\symbols\ (карты символов), firewere\docs\TYPING-B1-RU.md, [AI-NAVIGATION-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), TREE-MAP.md, 2026-11-05…2026-11-12
 workspace: git\src\tools\ghidra-server\, git\src\tools\ghidra\ (серверные и целевые скрипты), 2026-11-01…2026-11-05
 workspace: emulator\tools\eg_atlas.py, eg_query.py, ghidra_server.ps1; emulator\docs\research\GHIDRA-SERVER-RU.md, Z50-RECONSTRUCTION-BLUEPRINT-RU.md, 2026-11-01…2026-11-05

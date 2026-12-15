@@ -25,35 +25,35 @@ series continues in the sibling repository
 
 | File | What it is |
 |---|---|
-| `build_usbwrite.py` | S147-USBW: RAM write (FEE3) and remote call (FEE4) over the Nikon service channel, on top of the exact S148-USBW image |
-| `build_rmt152.py` | S152-RMT: see the camera screen and press its keys from the PC, on top of the exact S148-USBW |
-| `build_rmt153.py` | S153-TCH: touch events from the PC through the touch-panel service's own publisher |
-| `build_s149.py` | S149-MEM: memory layout for a taller IMP output frame, on top of the exact S148-USBW image |
-| `build_log155.py` | S155-LOG: a passive power-on journal in RAM on top of the exact S153-TCH image (EG1630WM.BIN) |
-| `build_log156.py` | S156-LOG: the S155 journal without exclusive accesses (S155 on EG1630WN bricked the camera) |
-| `build_sapp.py` | SAPP recovery for a Z50 bricked by EG1630WN (the S155-LOG ldrex hooks) |
-| `build_sapp8.py` | SAPPFIX v13: a one-sector SAPP for the bricked Z50 (EG1630WN in NOR) |
-| `build_sapp_boot.py` | SAPPBOOT.BIN — full EG recovery: loads the S144 firmware via an MMU redirect |
-| `build_sapp_filelog.py` | Card logger + optional RAM recovery, using the dumped DSC BootLoader API |
-| `build_sapp_full.py` | SAPPFULL.BIN — EG + SC_Top pre-init + a GIC heartbeat |
-| `build_sapp_lcd.py` | SAPPLCD.BIN — a minimal MMU+LCD test payload |
-| `build_sapp_recovery.py` | A RAM recovery candidate; restores all WN hooks; never writes NOR |
-| `build_sappblnk.py` | SAPPBLNK.BIN — a minimal probe: does code from the card run at all, without touching DDR |
-| `build_sappnor.py` | SAPPNOR.BIN — does the camera's NOR read back at 0x10000000 after the boot loader's card path |
-| `build_sapppll.py` | SAPPPLL.BIN — does the first PLL of 0x10023CC4 lock after the boot loader's card path |
-| `build_sapppll2.py` | SAPPPLL2.BIN — which way does PLL 0x20024000 lock |
-| `build_sappstep.py` | SAPPSTEP.BIN — a step probe (one sector, copied by the loader's CPU path like SAPPBLNK) |
-| `fat32img.py` | Minimal FAT32 card images for emulator tests of the boot loader's card path |
-| `loader_e2e_probe.py` | The full card-path check: the camera's own DSC BootLoader (HWBOOT dump) runs in QEMU from reset |
-| `sapp_e2e_probe.py` | The end-to-end SAPP check: broken WN in NOR, CPUs start in the SAPP payload at its load address |
-| `sapp_pio_log.py` | An experimental single-sector SDHCI logger; deliberately no filesystem writer |
-| `read_sapp_filelog.py` | Decodes the single-sector SAPP PIO journal; Python standard library only |
-| `test_sapp_filelog.py` | Executes actual payload instructions with mocked ROM I/O and SDHCI registers (Unicorn) |
-| `test_sapp_recovery.py` | Executes the actual payload on a Cortex-A7, compares RAM, checks each core's MMU (Unicorn) |
-| `log155.c` | The C source of the S155-LOG journal: every hook trampoline saves r0–r3, r12, lr and calls the logger |
-| `log156.c` | The C source of the S156-LOG journal — the same journal without exclusive accesses |
-| `rmt152.c` | The C source of S152-RMT: remote screen and keys; three handlers reached from the operation-table dispatchers |
-| `rmt153.c` | The C source of S153-TCH: a touch event through the touch-panel service's publisher, on top of S152-RMT rev. 2 (EG1630WL) |
+| [`build_usbwrite.py`](build_usbwrite.py) | S147-USBW: RAM write (FEE3) and remote call (FEE4) over the Nikon service channel, on top of the exact S148-USBW image |
+| [`build_rmt152.py`](build_rmt152.py) | S152-RMT: see the camera screen and press its keys from the PC, on top of the exact S148-USBW |
+| [`build_rmt153.py`](build_rmt153.py) | S153-TCH: touch events from the PC through the touch-panel service's own publisher |
+| [`build_s149.py`](build_s149.py) | S149-MEM: memory layout for a taller IMP output frame, on top of the exact S148-USBW image |
+| [`build_log155.py`](build_log155.py) | S155-LOG: a passive power-on journal in RAM on top of the exact S153-TCH image (EG1630WM.BIN) |
+| [`build_log156.py`](build_log156.py) | S156-LOG: the S155 journal without exclusive accesses (S155 on EG1630WN bricked the camera) |
+| [`build_sapp.py`](build_sapp.py) | SAPP recovery for a Z50 bricked by EG1630WN (the S155-LOG ldrex hooks) |
+| [`build_sapp8.py`](build_sapp8.py) | SAPPFIX v13: a one-sector SAPP for the bricked Z50 (EG1630WN in NOR) |
+| [`build_sapp_boot.py`](build_sapp_boot.py) | SAPPBOOT.BIN — full EG recovery: loads the S144 firmware via an MMU redirect |
+| [`build_sapp_filelog.py`](build_sapp_filelog.py) | Card logger + optional RAM recovery, using the dumped DSC BootLoader API |
+| [`build_sapp_full.py`](build_sapp_full.py) | SAPPFULL.BIN — EG + SC_Top pre-init + a GIC heartbeat |
+| [`build_sapp_lcd.py`](build_sapp_lcd.py) | SAPPLCD.BIN — a minimal MMU+LCD test payload |
+| [`build_sapp_recovery.py`](build_sapp_recovery.py) | A RAM recovery candidate; restores all WN hooks; never writes NOR |
+| [`build_sappblnk.py`](build_sappblnk.py) | SAPPBLNK.BIN — a minimal probe: does code from the card run at all, without touching DDR |
+| [`build_sappnor.py`](build_sappnor.py) | SAPPNOR.BIN — does the camera's NOR read back at 0x10000000 after the boot loader's card path |
+| [`build_sapppll.py`](build_sapppll.py) | SAPPPLL.BIN — does the first PLL of 0x10023CC4 lock after the boot loader's card path |
+| [`build_sapppll2.py`](build_sapppll2.py) | SAPPPLL2.BIN — which way does PLL 0x20024000 lock |
+| [`build_sappstep.py`](build_sappstep.py) | SAPPSTEP.BIN — a step probe (one sector, copied by the loader's CPU path like SAPPBLNK) |
+| [`fat32img.py`](fat32img.py) | Minimal FAT32 card images for emulator tests of the boot loader's card path |
+| [`loader_e2e_probe.py`](loader_e2e_probe.py) | The full card-path check: the camera's own DSC BootLoader (HWBOOT dump) runs in QEMU from reset |
+| [`sapp_e2e_probe.py`](sapp_e2e_probe.py) | The end-to-end SAPP check: broken WN in NOR, CPUs start in the SAPP payload at its load address |
+| [`sapp_pio_log.py`](sapp_pio_log.py) | An experimental single-sector SDHCI logger; deliberately no filesystem writer |
+| [`read_sapp_filelog.py`](read_sapp_filelog.py) | Decodes the single-sector SAPP PIO journal; Python standard library only |
+| [`test_sapp_filelog.py`](test_sapp_filelog.py) | Executes actual payload instructions with mocked ROM I/O and SDHCI registers (Unicorn) |
+| [`test_sapp_recovery.py`](test_sapp_recovery.py) | Executes the actual payload on a Cortex-A7, compares RAM, checks each core's MMU (Unicorn) |
+| [`log155.c`](log155.c) | The C source of the S155-LOG journal: every hook trampoline saves r0–r3, r12, lr and calls the logger |
+| [`log156.c`](log156.c) | The C source of the S156-LOG journal — the same journal without exclusive accesses |
+| [`rmt152.c`](rmt152.c) | The C source of S152-RMT: remote screen and keys; three handlers reached from the operation-table dispatchers |
+| [`rmt153.c`](rmt153.c) | The C source of S153-TCH: a touch event through the touch-panel service's publisher, on top of S152-RMT rev. 2 (EG1630WL) |
 
 ## How to run
 

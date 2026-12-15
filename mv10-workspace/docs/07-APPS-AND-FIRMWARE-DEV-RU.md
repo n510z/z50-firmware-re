@@ -1,7 +1,7 @@
 # 07. Разработка: приложения NKA, правки прошивки, проверка
 
-Дата: 2026-11-14. Источники: `emulator/docs/research/APPS-PLATFORM-RU.md`, `firewere/docs/TKERNEL2-MANUAL-RU.md`
-§13, §16, §17, `firewere/docs/LOADER-AND-APPS-RU.md`, `../apps/README-RU.md`.
+Дата: 2026-11-14. Источники: [`emulator/docs/research/APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md), [`firewere/docs/TKERNEL2-MANUAL-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL2-MANUAL-RU.md)
+§13, §16, §17, [`firewere/docs/LOADER-AND-APPS-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/LOADER-AND-APPS-RU.md), [`../apps/README-RU.md`](../apps/README-RU.md).
 
 ## 1. Два способа доставить код
 
@@ -53,7 +53,7 @@ Thumb), таблица релокаций (смещения 32-битных сл
 | `z50_text.h` | текст: шрифт 5×7, клетка 24×32, 30×15 знаков |
 | `z50_audio.h` | звук 48 кГц (на камере не подтверждён) |
 | `exclusive.h` | `ui_suspend`, `ui_resume` |
-| `bt/btpad.h`, `bt/padmap.h` | Bluetooth-геймпад |
+| [`bt/btpad.h`](../apps/nes146/nes/bt/btpad.h), [`bt/padmap.h`](../apps/nes146/nes/bt/padmap.h) | Bluetooth-геймпад |
 
 Общие заголовки лежат в `emulator/tools/nka/`. В `mv10/apps/nes146/nes/` — только исходники NES и папка `bt/`;
 сборка `mv10/apps` берёт `z50.h` и остальные из `emulator/tools/nka/`, поэтому без папки `emulator` она не соберётся.
@@ -114,11 +114,11 @@ Thumb), таблица релокаций (смещения 32-битных сл
 - Запуститься в фоторежиме.
 - Выбрать один из нескольких файлов: имя одно.
 - Перезапустить камеру (`tm_exit` не проверен).
-- Работать с сетью напрямую: она на ARM926 (`05-ARM926-RU.md`).
+- Работать с сетью напрямую: она на ARM926 ([`05-ARM926-RU.md`](05-ARM926-RU.md)).
 
 ## 3. Ядро: что помнить
 
-- Номера системных вызовов свои (`firewere/docs/TKERNEL-Z50-SVC-MAP-RU.md`). `tk_sus_tsk` = `0x80180100`,
+- Номера системных вызовов свои ([`firewere/docs/TKERNEL-Z50-SVC-MAP-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL-Z50-SVC-MAP-RU.md)). `tk_sus_tsk` = `0x80180100`,
   `tk_rsm_tsk` = `0x80190100` [Q].
 - Два ядра: запрет диспетчеризации и запрет прерываний не дают взаимного исключения. Нужен мьютекс ядра или
   `ldrex/strex`.
@@ -126,7 +126,7 @@ Thumb), таблица релокаций (смещения 32-битных сл
 - Меньше число — выше приоритет. Свои фоновые задачи — 120…140.
 - При выходе задачи ядро освобождает только мьютексы.
 - Системный стек задачи по умолчанию 2 КБ: свои задачи создавать с явным стеком 4–8 КБ.
-- Полный справочник — `firewere/docs/TKERNEL2-MANUAL-RU.md` (120 КБ).
+- Полный справочник — [`firewere/docs/TKERNEL2-MANUAL-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL2-MANUAL-RU.md) (120 КБ).
 
 ## 4. Правка прошивки EG
 
@@ -181,7 +181,7 @@ Thumb), таблица релокаций (смещения 32-битных сл
 1. Перед новой сборкой с кодом для ARM926 — выключить камеру и вынуть батарею.
 2. Каждый опыт оставляет журнал на карте: `A:\BTPAD.TXT`, `A:\NESLOG.TXT`.
 3. Журнал сохраняется перед каждым рискованным шагом, а не в конце.
-4. Копия журнала — в `evidence/camera/<сборка>-<дата>.txt`, разбор — в `apps/README-RU.md`.
+4. Копия журнала — в `evidence/camera/<сборка>-<дата>.txt`, разбор — в [`apps/README-RU.md`](../apps/README-RU.md).
 5. При зависании — снять батарею. Всё в ОЗУ и регистрах сбрасывается выключением.
 
 ## 7. Рабочее место

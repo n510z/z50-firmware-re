@@ -2,7 +2,7 @@
 
 [English version](ZF-STAGE3-REGISTER-TRACE.md)
 
-> Архивный документ. Первоисточник: `Z:\proshivka\zf-research\STAGE3-REGISTER-TRACE-RU.md`, 2026-11-12.
+> Архивный документ. Первоисточник: [`Z:\proshivka\zf-research\STAGE3-REGISTER-TRACE-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE3-REGISTER-TRACE-RU.md), 2026-11-12.
 
 Продолжение статического исследования. Прошивка камеры не изменялась; запись тестового видео и работа новых форматов не проверены.
 

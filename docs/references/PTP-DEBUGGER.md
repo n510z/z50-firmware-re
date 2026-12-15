@@ -2,7 +2,7 @@
 
 [Русская версия](PTP-DEBUGGER.ru.md)
 
-> Archival document. Original: `Z:\proshivka\emulator\docs\research\PTP-DEBUGGER-RU.md`, 2026-11-02.
+> Archival document. Original: [`Z:\proshivka\emulator\docs\research\PTP-DEBUGGER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/PTP-DEBUGGER-RU.md), 2026-11-02.
 
 Goal: explore the 4K pipeline online over the cable, without SD-card reflashes per
 question. Safety requirement: write to memory and call functions **in video mode only**,

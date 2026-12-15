@@ -4,7 +4,7 @@
 
 This folder holds every tool used to take the Nikon Z50 firmware (EXPEED 6, C2.60) apart in
 Ghidra: the image atlas, seeds and exports of the headless runs, the build of the decompile
-tree and the `INDEX.csv` index, the symbol maps, compiler checks of the tree, the call graph
+tree and the [`INDEX.csv`](../index/INDEX.csv) index, the symbol maps, compiler checks of the tree, the call graph
 and targeted dissection of individual functions. The scripts read firmware images from a
 local run directory; the images themselves never enter the repository. The full pipeline
 description is [docs/pipeline.md](../docs/pipeline.md), the dependencies are in
@@ -22,11 +22,11 @@ camera), `Q` = [QEMU] (executed by native code in QEMU), `U` = [UNI] (executed i
 |---|---|
 | [eg_atlas.py](eg_atlas.py) | whole-image atlas (calls, literals, constants, strings) into SQLite; numpy |
 | [eg_query.py](eg_query.py) | atlas queries: `func`, `callers`, `callees`, `xref`, `const`, `str`, `path`, `dis`; capstone for `dis` |
-| [build_symbols.py](build_symbols.py) | the unified symbol map `symbols/symbols.json` from verified + RTTI + emulator atlas + svc |
-| [gen_type_seed.py](gen_type_seed.py) | `type_seed.json` for `Z50TypeSeed.java`: names, `tk_*` signatures, structures, ARM entries |
-| [import_ghidra.py](import_ghidra.py) | Ghidra export → the `firmware/auto/<module>/` tree, prototypes, `_MODULE.md`, `INDEX.csv` |
+| [build_symbols.py](build_symbols.py) | the unified symbol map [`symbols/symbols.json`](../symbols/symbols.json) from verified + RTTI + emulator atlas + svc |
+| [gen_type_seed.py](gen_type_seed.py) | `type_seed.json` for [`Z50TypeSeed.java`](local/Z50TypeSeed.java): names, `tk_*` signatures, structures, ARM entries |
+| [import_ghidra.py](import_ghidra.py) | Ghidra export → the `firmware/auto/<module>/` tree, prototypes, `_MODULE.md`, [`INDEX.csv`](../index/INDEX.csv) |
 | [reexport_typed.py](reexport_typed.py) | local typed re-export: builds the seeds itself and calls Ghidra twice |
-| [apply_callgraph.py](apply_callgraph.py) | grafts `build/callgraph.json` into the tree (`_MODULE.md` sections, `INDEX.csv` columns) |
+| [apply_callgraph.py](apply_callgraph.py) | grafts `build/callgraph.json` into the tree (`_MODULE.md` sections, [`INDEX.csv`](../index/INDEX.csv) columns) |
 | [repair_callgraph.py](repair_callgraph.py) | the call map: edge classes `static`/`tail`/`fp`/`irq`/`runtime` → `build/callgraph.json` |
 | [fix_thunk_protos.py](fix_thunk_protos.py) | thunk prototypes from their definitions and call sites |
 | [check_tree.py](check_tree.py) | structural check of the tree (header, braces, non-empty) |
@@ -39,8 +39,8 @@ camera), `Q` = [QEMU] (executed by native code in QEMU), `U` = [UNI] (executed i
 | [proto_consensus.py](proto_consensus.py) | prototypes from the majority arity of the calls (`--apply`) |
 | [proto_sync_defs.py](proto_sync_defs.py) | synchronisation of prototypes with definitions (`--apply`) |
 | [src_check.py](src_check.py) | compile check of the curated `firmware/src` modules |
-| [stats.py](stats.py) | statistics over `INDEX.csv` |
-| [merge_atlas_symbols.py](merge_atlas_symbols.py) | merges verified labels of the emulator atlas into `symbols/verified.json` |
+| [stats.py](stats.py) | statistics over [`INDEX.csv`](../index/INDEX.csv) |
+| [merge_atlas_symbols.py](merge_atlas_symbols.py) | merges verified labels of the emulator atlas into [`symbols/verified.json`](../symbols/verified.json) |
 | [name_tkernel_svcs.py](name_tkernel_svcs.py) | names of the Z50 kernel svc wrappers by the "−6" rule (`--dry-run`) |
 | [tk_svc_map.py](tk_svc_map.py) | svc wrapper map from a binary scan and the T-Kernel 2.0 headers |
 | [gap_entries_scan.py](gap_entries_scan.py) | Thumb function starts in the gaps between tree functions; capstone |
@@ -55,21 +55,21 @@ camera), `Q` = [QEMU] (executed by native code in QEMU), `U` = [UNI] (executed i
 |---|---|---|
 | [local/](local/README.md) | Java seed/export scripts and Python helpers of the local (typed) run, including EX MCU and ARM926 | [local/README.md](local/README.md) |
 | [server/](server/README.md) | the Linux server run (run.sh, all.sh, status page, match, diffexec) | [server/README.md](server/README.md) |
-| [targeted/](targeted/README.md) | targeted dissection of individual functions (`Z50Export.java`, `Z50Inspect.java`) and the `targets/` lists | [targeted/README.md](targeted/README.md) |
+| [targeted/](targeted/README.md) | targeted dissection of individual functions ([`Z50Export.java`](targeted/Z50Export.java), [`Z50Inspect.java`](targeted/Z50Inspect.java)) and the [`targets/`](targeted/targets/) lists | [targeted/README.md](targeted/README.md) |
 
 ### server/extra — alternative server launch scripts
 
 Three scripts alongside the main server run ([server/](server/README.md)):
 [all.sh](server/extra/all.sh) — the "everything at once" variant: three parallel jobs over the
-analysed project (A — `Z50MmioFlow.java` over the full project: MMIO stores and value sources;
-B — full Ghidra runs of the sibling EGs z30/z6/z7 with `match.py` matched against Z50;
-C — the differential Unicorn sweep `diffexec.py`, table `0x1136b184`, width 3840 vs 3328);
+analysed project (A — [`Z50MmioFlow.java`](server/Z50MmioFlow.java) over the full project: MMIO stores and value sources;
+B — full Ghidra runs of the sibling EGs z30/z6/z7 with [`match.py`](server/match.py) matched against Z50;
+C — the differential Unicorn sweep [`diffexec.py`](server/diffexec.py), table `0x1136b184`, width 3840 vs 3328);
 [fix_entries.py](server/extra/fix_entries.py) — cleaning the atlas seed entries before the
 headless analysis: reclassification of ARM entries mislabelled as Thumb and of entries that
 landed 2 bytes before the function (the reason — the audit of the 2026-11-09 run: ~1 000
 `halt_baddata` functions and ~7 000 "into garbage" call sites);
 [make_entries.py](server/extra/make_entries.py) — writes the seed list (address, prologue,
-callers, module) from the `eg_atlas.py` SQLite database.
+callers, module) from the [`eg_atlas.py`](eg_atlas.py) SQLite database.
 
 ## Usage
 
@@ -95,7 +95,7 @@ capstone ([eg_query.py](eg_query.py) for `dis`, [gap_entries_scan.py](gap_entrie
 scripts run inside Ghidra 12.2 (JDK 25). The full "script → dependency → inputs" table is
 [docs/dependencies.md](../docs/dependencies.md), §1. The decoded firmware image (and any
 other container content) is not part of the repository; the ARM926 scripts need the extracted
-blob (`prep_arm926.py` cuts it out of the stock image). The emulator workspace is needed only
+blob ([`prep_arm926.py`](local/prep_arm926.py) cuts it out of the stock image). The emulator workspace is needed only
 by [paths.py](paths.py), [merge_atlas_symbols.py](merge_atlas_symbols.py) and
 [tk_svc_map.py](tk_svc_map.py) (a workspace-only dependency, not included in the repository).
 

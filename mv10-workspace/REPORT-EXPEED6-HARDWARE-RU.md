@@ -29,7 +29,7 @@ EXPEED 6 — отдельный заказной кристалл Nikon той �
 1. **Таблица имён прерываний** [Д] — `evidence/irq-name-table-z50-z6-z30.txt`. В EG по смещению ~0x532296 лежит таблица записей по 0x20 байт. Состав одинаков в Z50 C2.60, Z6 C3.80 и Z30 C1.20 (у Z6/Z30 добавлены только `TM` и `CD`) — значит, у всех трёх один кристалл. Источники: `CA7_CPU0_*`, `CA7_CPU1_*` (и только два), `A926_COM_RX/TX`, `A926_DUAL_INPUT_TIMER`, `FASP_XDMAC_0..3`, `IPCU_0..15`, `EXT_INT_0..15`, `SIF_0..7`, `PPC_0..4`, `MIPU_0..1`, `IPU`, `IIP`, `IDMAC_0..1`, `JPEG_CODEC`, `JPEG_ENC`, **`H264`**, `LCD`, `HIF`, `MIF`, `DSI`, `MVD`, `BDEC`, `MPO`, `PSPR`, `RAW`, `RAWRS`, `DAFI`, `SFLT`, `SDI_0..1`, `LLI`, `MXIC`, `GEVG_*`, `HDMI`, `HDMAC1_0..7`, `HDMAC_0..7`, `ADC`, `AUDIO_IF`, `TIMER_0..11`, `UART_0..2`, `SIO_0..10`, `I2C_0..3`, `DSP_0..2`, `SD_0`, `SD_11`, `USB`, `PCIE_*`, `TL4_0..1`, `PMU`.
 2. **Тип ядра** [Д] — `evidence/z50-cp15-boot-disasm.txt`. Загрузочный код (0x10020324) читает CBAR и берёт GIC distributor = CBAR+0x1000, CPU interface = CBAR+0x2000. Это раскладка Cortex-A7/A15, а не A9/A5 (у тех +0x100). Код использует ARM Generic Timer (CNTFRQ, CNTP_CTL), которого нет у A5/A9. По 0x1002BCDC в ACTLR ставится бит SMP и сбрасываются биты 13–14 — у Cortex-A7 это поле L1PCTL. Вместе с именами `CA7_CPU0/1` это даёт Cortex-A7. Регистр MIDR прошивка не читает, поэтому ревизию ядра и частоту статикой получить нельзя. «Cortex-A15» в QEMU-моделях проекта — выбор модели, а не кремний.
 3. **Число ядер** [Д] — в таблице прерываний только CPU0 и CPU1; в SYSCONF T-Kernel `TSysPrNum`/`TKerPrNum` = 2 (по документам проекта); 745 чтений MPIDR в коде (`evidence/cp15-register-reads.txt`).
-4. **ARM926** [Д] — блок кода ARM926EJ-S внутри EG (0x119EC030–0x11C32EF0, см. `firewere/docs/ARM926-RU.md`), в нём строка «SOFTUNE REALOS/ARM … FUJITSU SEMICONDUCTOR LIMITED 1999». Это ОС реального времени Fujitsu и прямой след происхождения чипа.
+4. **ARM926** [Д] — блок кода ARM926EJ-S внутри EG (0x119EC030–0x11C32EF0, см. [`firewere/docs/ARM926-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/ARM926-RU.md)), в нём строка «SOFTUNE REALOS/ARM … FUJITSU SEMICONDUCTOR LIMITED 1999». Это ОС реального времени Fujitsu и прямой след происхождения чипа.
 5. **Нет HEVC** [Д] — ни линии прерывания, ни драйвера, ни одной строки HEVC/H265/VPU. Для сравнения, в Z8 (EXPEED 7, `evidence/irq-name-table-z8-expeed7.txt`) в такой же таблице есть `W521C` (кодер Chips&Media WAVE521C: HEVC+AVC), `HEVC_STL`, `PRORES`, `TENC/TDEC`, `GPU`, `XM6_*`, `YUV_COMP`. Формат таблицы и многие имена (IPCU, EXT_INT, SIF, PPC, MIPU, IPU, MVD, MPO, RAWRS, SFLT, HDMAC, TL4) те же: EXPEED 6 и EXPEED 7 — одна линия заказных чипов Nikon, а H.265 появился только в EXPEED 7.
 6. **Не SC2000** [Д] — сверка с `sources/GoPro-Research/GoPro HERO8/linux/sc2000.dts` и `sources/linux-mainline-milbeaut/milbeaut-m10v.dtsi`: другие номера прерываний, другие базовые адреса, другой состав ядер. В RTOS GoPro есть задачи `H265*`, `cevadsp`, блоки ISP `SEN/SRO/B2B/B2R/R2Y/CNR/LTM/GTM`; у Nikon блоки называются иначе (`SIF/PPC/MIPU/IPU/IIP`), и пары им в SC2000 нет.
 
@@ -47,7 +47,7 @@ EXPEED 6 — отдельный заказной кристалл Nikon той �
   - **Больше 4K — только в пределах 36 864 МБ на кадр** (≈9,4 Мпикс), например 4096×2304. 5K (5120×2880 = 57 600 МБ) не проходит. Согласуется с опытом S105: 3840×2560 (40 960 МБ) роняет камеру [К].
   - **Open gate 3:2 — да, но не во весь сенсор.** По кодеру потолок около 3744×2496 (36 504 МБ) при ≤26 к/с или 3648×2432 при 25 к/с — не проверено. Раньше мешает ISP: ширина второго ресайзера обязана быть 4000, пул 3984×2240 [К]. Уже работает 3248×2160 [К].
 - **H.265 — аппаратно нет.** Программный HEVC на двух Cortex-A7 дал бы доли кадра в секунду в 4K. Драйвер HEVC из Z8/Z9 управляет блоком WAVE521C, которого в EXPEED 6 нет, — переносить нечего.
-- **10 бит / 4:2:2 в файл** — не доказано и маловероятно: буферы записи рассчитаны как W×H×1,5 [Д, `zf-research/STAGE4-BUFFERS-HEVC-LIMITS-RU.md`]. 10 бит по HDMI у Z6 есть (тот же чип), у Z50 путь не восстановлен [Г].
+- **10 бит / 4:2:2 в файл** — не доказано и маловероятно: буферы записи рассчитаны как W×H×1,5 [Д, [`zf-research/STAGE4-BUFFERS-HEVC-LIMITS-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE4-BUFFERS-HEVC-LIMITS-RU.md)]. 10 бит по HDMI у Z6 есть (тот же чип), у Z50 путь не восстановлен [Г].
 
 ### Сенсор и ISP
 - Полный кадр 5600×3728; 4K берётся из 5600×3174, 1080p — из 5600×1058 [К]. Модель сенсора и интерфейс не подтверждены («IMX321» из документов ничем не подкреплён).
@@ -103,10 +103,10 @@ EXPEED 6 — отдельный заказной кристалл Nikon той �
 
 | Путь | Что это |
 |---|---|
-| `evidence/irq-name-table-z50-z6-z30.txt` | Таблицы имён прерываний трёх камер |
-| `evidence/irq-name-table-z8-expeed7.txt` | То же для Z8 (EXPEED 7) |
-| `evidence/z50-cp15-boot-disasm.txt`, `cp15-register-reads.txt` | Загрузочный код и чтения системных регистров |
-| `evidence/scripts/` | Скрипты для воспроизведения |
+| [`evidence/irq-name-table-z50-z6-z30.txt`](evidence/irq-name-table-z50-z6-z30.txt) | Таблицы имён прерываний трёх камер |
+| [`evidence/irq-name-table-z8-expeed7.txt`](evidence/irq-name-table-z8-expeed7.txt) | То же для Z8 (EXPEED 7) |
+| [`evidence/z50-cp15-boot-disasm.txt`](evidence/z50-cp15-boot-disasm.txt), [`cp15-register-reads.txt`](evidence/cp15-register-reads.txt) | Загрузочный код и чтения системных регистров |
+| [`evidence/scripts/`](evidence/scripts/) | Скрипты для воспроизведения |
 | `sources/stubby-1.60.1` | Загрузчик Socionext для SC2000/GP1/M8M |
 | `sources/GoPro-Research` | Исследования GP1 (DTS, логи RTOS, утилиты) |
 | `sources/linux-mainline-milbeaut` | Драйверы M10V из Linux (HDMAC, XDMAC, таймер, USIO, SDHCI) |
@@ -189,7 +189,7 @@ EXPEED 6 — отдельный заказной кристалл Nikon той �
 |---|---|---|---|
 | Ядро | `etc/sysdepend/std_smp_ca7mpcore`, заголовки `include/mptk_*.h` — SMP T-Kernel для Cortex-A7 MPCore | строка `SMP T-Kernel Version 1.00.01` | то же ядро и тот же порт |
 | Таблица SYSCONF | `config/kernel_cfg.cfg`: TSysPrNum, TKerPrNum, TMaxTskId … TEV_GDI, TEV_FFLock, TRealMemEnd, TSmpcallIpiIrq, TSmpcallIpiLevel, TAbtStkSz … TInitTskPri | те же ключи в том же порядке по адресу `0x10552080`, сразу перед таблицей имён прерываний | формат конфигурации идентичен; значения свои (в Z50 видны 512, 768, 256, `0xFFFFFFFF`, TInitTskPri 250) |
-| `T_CTSK` | `mptk_syscall.h`: exinf, tskatr, task, itskpri, stksz, sstksz, stkptr, uatb, lsid, resid, domid, assprc, oname[8] | `smp_ctsk` в `firewere/docs/TKERNEL2-MANUAL-RU.md`, 0x38 байт | совпадает поле в поле |
+| `T_CTSK` | `mptk_syscall.h`: exinf, tskatr, task, itskpri, stksz, sstksz, stkptr, uatb, lsid, resid, domid, assprc, oname[8] | `smp_ctsk` в [`firewere/docs/TKERNEL2-MANUAL-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL2-MANUAL-RU.md), 0x38 байт | совпадает поле в поле |
 | Драйвер SD | `fj/file_mng/media_driver/include/sd0_driver_info.h`, `sd1_driver_info.h`: SD0_Card_Init, SD0_Send_Command00/06/11, SD0_Send_ACommand41, SD0_Err_Recovery, SD0_Mount_Retry и т. д. | те же имена строками по адресам `0x11af5184`–`0x11af53xx` (внутри блока ARM926, рядом со строкой SOFTUNE REALOS/ARM) | в Z50 стоит тот же SD-драйвер Fujitsu/Socionext, причём на стороне ARM926 |
 | FotoNation | `hostfw/ip/ahip`, `DocCommon` | строка «Copyright (c) 2011-2028, FotoNation», сборка Dec 7 2018 | тот же поставщик детекции лиц; версия и API не сверялись |
 

@@ -1,8 +1,8 @@
 # 03. LUT: как прикрутить к нашей прошивке
 
 Дата: 2026-11-14. Готового LUT на Z50 нет. Здесь — четыре пути, что по каждому известно и что делать первым.
-Источники: `../GUIDE-NEW-FINDINGS-RU.md` §7–8, `../sources/wonder-lantern-z30/docs/lut-postprocess-research.md`
-и `lut-device-test-plan.md`, `emulator/emulator/README-RU.md`.
+Источники: [`../GUIDE-NEW-FINDINGS-RU.md`](../GUIDE-NEW-FINDINGS-RU.md) §7–8, `../sources/wonder-lantern-z30/docs/lut-postprocess-research.md`
+и `lut-device-test-plan.md`, [`emulator/emulator/README-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/README-RU.md).
 
 ## 1. Почему в видео нельзя «просто применить LUT»
 

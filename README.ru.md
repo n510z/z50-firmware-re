@@ -9,9 +9,9 @@
 Справочник по устройству прошивки камеры Nikon Z50 (EXPEED 6, C2.60): как устроен
 контейнер прошивки и его XOR-схема, как модуль патчится и пересобирается, как камера
 отлаживается по USB-кабелю без перепрошивок и какая ОС работает внутри главного модуля.
-К документам прилагаются небольшие инструменты (`tools/usb/`, `tools/container/`,
-`tools/evidence-tools/`), таблицы-доказательства из байтов образа (`evidence/`),
-первичные исследовательские записки (`docs/references/`) и фото живых USB-сессий.
+К документам прилагаются небольшие инструменты ([`tools/usb/`](tools/usb/), [`tools/container/`](tools/container/),
+[`tools/evidence-tools/`](tools/evidence-tools/)), таблицы-доказательства из байтов образа ([`evidence/`](evidence/)),
+первичные исследовательские записки ([`docs/references/`](docs/references/)) и фото живых USB-сессий.
 
 **Честная рамка.** Здесь нет исходников Nikon. Реконструированный C — это вывод
 декомпиляции, имена функций — исследовательские аннотации. «Расшифровка» контейнера —
@@ -61,23 +61,23 @@
 | [docs/references/](docs/references/README.ru.md) | Первичные курированные записки, на которых построены документы выше (рус. оригиналы + англ. переводы) |
 | [docs/archive/](docs/archive/README.ru.md) | архив исходных отчётов исследований: дословные русские оригиналы и полные английские переводы (адреса, журналы экспериментов, пробы) |
 | [evidence/](evidence/README.ru.md) | 17 текстовых таблиц-доказательств: IRQ, CP15/старт EG, IPCU и Bluetooth-стек ядра ARM926, EGL/OpenVG, общие идентификаторы с SDK m10v |
-| [evidence/camera/](evidence/README.ru.md) | 40 журналов живых сессий на камере: HWPROBE, btscan v2–v7, NES S146–S150, LUTLAB, SAPP-RESUME r1–r13, SAPP-FILELOG |
-| [evidence/zf/](evidence/README.ru.md) | 17 текстовых файлов данных этапов исследования Zf (выходы скриптов `tools/zf-research/`) |
-| [tools/usb/](tools/README.ru.md) | Хостовый PTP/WPD-транспорт и отладчик (`z50_ptp.py`, `z50_debug.py`, `z50_probe.py`, `z50_record_test.py`, `z50_firmware_identity.py`) |
-| [tools/container/](tools/README.ru.md) | Скрипты анализа контейнера и прошивок-доноров (`analyze_donors.py`, `chain_rebuild.py`, …) |
-| [tools/evidence-tools/](tools/evidence-tools/README.ru.md) | Скрипты, которыми получены таблицы `evidence/` (дизассемблировка диапазонов, скан BL/BLX, SYSCONF, сравнение IRQ с DTS, PDF) |
+| [evidence/camera/](evidence/camera/) · [описание](evidence/README.ru.md) | 40 журналов живых сессий на камере: HWPROBE, btscan v2–v7, NES S146–S150, LUTLAB, SAPP-RESUME r1–r13, SAPP-FILELOG |
+| [evidence/zf/](evidence/zf/) · [описание](evidence/README.ru.md) | 17 текстовых файлов данных этапов исследования Zf (выходы скриптов [`tools/zf-research/`](tools/zf-research/)) |
+| [tools/usb/](tools/usb/) · [описание](tools/README.ru.md) | Хостовый PTP/WPD-транспорт и отладчик ([`z50_ptp.py`](tools/usb/z50_ptp.py), [`z50_debug.py`](tools/usb/z50_debug.py), [`z50_probe.py`](tools/usb/z50_probe.py), [`z50_record_test.py`](tools/usb/z50_record_test.py), [`z50_firmware_identity.py`](tools/usb/z50_firmware_identity.py)) |
+| [tools/container/](tools/container/) · [описание](tools/README.ru.md) | Скрипты анализа контейнера и прошивок-доноров ([`analyze_donors.py`](tools/container/analyze_donors.py), [`chain_rebuild.py`](tools/container/chain_rebuild.py), …) |
+| [tools/evidence-tools/](tools/evidence-tools/README.ru.md) | Скрипты, которыми получены таблицы [`evidence/`](evidence/) (дизассемблировка диапазонов, скан BL/BLX, SYSCONF, сравнение IRQ с DTS, PDF) |
 | [tools/fwpatch/](tools/fwpatch/README.ru.md) | 29 строителей изменённых модулей и SAPP-образов серии S147–S156 поверх собственного расшифрованного стока владельца; образы прошивки не входят |
 | [tools/zf-research/](tools/zf-research/README.ru.md) | 35 скриптов этапов исследования прошивки Zf (stage2…stage11); отчёты — [docs/references/ZF-*](docs/references/README.ru.md) |
 | [tools/nikon-fw-key-tool/](tools/nikon-fw-key-tool/README.ru.md) | Дословные копии пяти файлов стороннего проекта (GPL-3.0): извлечение ключей, расшифровка, пересборка, решение дайджеста ([docs/xor-and-keys.ru.md](docs/xor-and-keys.ru.md), [docs/container-format.ru.md](docs/container-format.ru.md)) |
 | [tools/research-scripts/](tools/research-scripts/README.ru.md) | 24 разовых исследовательских скрипта: SAPPSTP-серия, дизассемблеры EG, эмуляция EX-MCU EX1630, разбор DSC BootLoader |
-| `images/usb-live/` | Фото живых USB-отладочных сессий (встроены в [docs/usb-debugging.ru.md](docs/usb-debugging.ru.md) `5) |
+| [`images/usb-live/`](images/usb-live/) | Фото живых USB-отладочных сессий (встроены в [docs/usb-debugging.ru.md, §5](docs/usb-debugging.ru.md#5-фото-живых-сессий)) |
 
 **Ghidra, индексы и символы — в соседнем репозитории
 [z50-ghidra](z50-ghidra/README.ru.md).** Туда перенесены: установка Ghidra 12.2
 headless (`docs/ghidra-setup`), методика «как всё искалось» (`docs/how-it-was-found`),
 конвейер headless-экспорта/импорта (`tools/ghidra/`), полный индекс декомпилята EG
-C2.60 (`index/INDEX.csv`, 51 615 строк) и карты символов (`symbols/`, включая
-рукотворную карту верифицированных адресов `verified.json` и таблицы svc T-Kernel).
+C2.60 ([`index/INDEX.csv`](z50-ghidra/index/INDEX.csv), 51 615 строк) и карты символов ([`symbols/`](z50-ghidra/symbols/), включая
+рукотворную карту верифицированных адресов [`verified.json`](z50-ghidra/symbols/verified.json) и таблицы svc T-Kernel).
 
 ## Весь конвейер одним абзацем
 
@@ -85,13 +85,13 @@ C2.60 (`index/INDEX.csv`, 51 615 строк) и карты символов (`sy
    константному заполнению пробелами на четырёх стоковых образах или взять
    опубликованные универсальные таблицы. Тело расшифровывается построчным XOR
    на 256-байтные секторы; каталог модулей, CRC16 каждого модуля и CRC16 пакета
-   валидируют результат (`docs/xor-and-keys.ru.md`).
+   валидируют результат ([`docs/xor-and-keys.ru.md`](docs/xor-and-keys.ru.md)).
 2. **Декомпилировать.** Ghidra headless по расшифрованному модулю EG
    (класс `ARM:LE:32:v7`, база `0x10020000`, ~47 тыс. функций) — рецепт установки,
    конвейер экспорта и серверный прогон описаны в соседнем репозитории
    [z50-ghidra](z50-ghidra/README.ru.md).
-3. **Проиндексировать.** Выгрузка превращается в обозримое дерево плюс `INDEX.csv`
-   (тоже [z50-ghidra](z50-ghidra/README.ru.md), `index/INDEX.csv`). Адреса ищутся
+3. **Проиндексировать.** Выгрузка превращается в обозримое дерево плюс [`INDEX.csv`](z50-ghidra/index/INDEX.csv)
+   (тоже [z50-ghidra](z50-ghidra/README.ru.md), [`index/INDEX.csv`](z50-ghidra/index/INDEX.csv)). Адреса ищутся
    в индексе — дерево декомпилята из 47 тыс. файлов греппать не нужно.
 4. **Аннотировать.** Проверять кандидатов статически (байты, svc-коды, цепочки
    строк/xref'ов), затем в Unicorn, затем в QEMU, затем на камере. Каждому адресу —
@@ -99,10 +99,10 @@ C2.60 (`index/INDEX.csv`, 51 615 строк) и карты символов (`sy
    [`../z50-ghidra/symbols/verified.json`](z50-ghidra/symbols/verified.json).
 5. **Патчить.** Править байты модуля по смещениям внутри модуля, пересчитать два
    CRC16, сохранить длину модуля, назвать пакет как Nikon — камера принимает модуль
-   по одному module-CRC16 (`docs/module-pipeline.ru.md`).
+   по одному module-CRC16 ([`docs/module-pipeline.ru.md`](docs/module-pipeline.ru.md)).
 6. **Отлаживать живьём.** Один раз прошить отладочную сборку; дальше читать RAM/MMIO
    по штатному USB PTP-каналу (или подкомандам FEE0–FEE7), пока камера работает
-   (`docs/usb-debugging.ru.md`).
+   ([`docs/usb-debugging.ru.md`](docs/usb-debugging.ru.md)).
 
 Кадры живых USB-сессий — снимки, сделанные **самой камерой** (штатные номера
 DSC_nnnn), пока по кабелю шли FEE-чтения: съёмка и запись файлов идут одновременно
@@ -123,7 +123,7 @@ DSC_nnnn), пока по кабелю шли FEE-чтения: съёмка и �
 | [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator/blob/main/README.ru.md) | нативная модель QEMU |
 | [z50-sapp](https://github.com/n510z/z50-sapp/blob/main/README.ru.md) | спасательный канал SAPP |
 | [z50-ghidra](z50-ghidra/README.ru.md) | Ghidra: декомпиляция, индексы, символы |
-| [z50-apps-menu](https://github.com/n510z/z50-apps-menu/blob/main/README.ru.md) | платформа NKA-приложений (документация `z50_console.py`) |
+| [z50-apps-menu](https://github.com/n510z/z50-apps-menu/blob/main/README.ru.md) | платформа NKA-приложений (документация [`z50_console.py`](mv10-workspace/apps/usb/z50_console.py)) |
 | [z50-h264-codec](https://github.com/n510z/z50-h264-codec/blob/main/README.ru.md) | реверс видеокодировщика |
 | [z50-cpu-perf](https://github.com/n510z/z50-cpu-perf/blob/main/README.ru.md) | факты о CPU и производительности |
 | [nikon-research-landscape](https://github.com/n510z/z50-open-gate/blob/main/collection/nikon-research-landscape/README.ru.md) | обзор GitHub-сцены |
@@ -132,7 +132,7 @@ DSC_nnnn), пока по кабелю шли FEE-чтения: съёмка и �
 ## Благодарности (чужая работа, на которой всё построено)
 
 - **WonderLantern/nikon-fw-key-tool** — восстановление XOR-таблиц, расшифровка/пересборка
-  с корректными CRC; пять файлов проекта скопированы в `tools/nikon-fw-key-tool/`
+  с корректными CRC; пять файлов проекта скопированы в [`tools/nikon-fw-key-tool/`](tools/nikon-fw-key-tool/)
   дословно (GPL-3.0, текст лицензии лежит там же).
 - **11ly322/nextz5-fw** — аппаратно доказано: digest контейнера обходится, «голый» модуль
   принимается по одному module-CRC16; маски T1/T2/T3 универсальны для Z5/Z6/Z7II/Z50/Z6II/Z8.
@@ -141,7 +141,7 @@ DSC_nnnn), пока по кабелю шли FEE-чтения: съёмка и �
 - **Origami-Forever/nikon-z50-3x3-grid** — независимый data-only патч для нашей Z50 C2.60,
   размер EG-модуля которого совпадает с нашей пересборкой байт-в-байт.
 - **summershrimp/NikonUnlock**, **Ekrynox/Nikon-Ekrynox-SDK** — MIT-лицензированные образцы
-  WPD/PTP-транспорта, по которым написан наш собственный `tools/usb/z50_ptp.py`.
+  WPD/PTP-транспорта, по которым написан наш собственный [`tools/usb/z50_ptp.py`](tools/usb/z50_ptp.py).
 - **tonyisgd/nikon-zf-firmware-probe** — отрицательный результат по новой (EXPEED 7) упаковке.
 
 ## Лицензия и права
@@ -153,8 +153,8 @@ DSC_nnnn), пока по кабелю шли FEE-чтения: съёмка и �
 покрыты лицензией репозитория.
 
 - Четырнадцать собственных файлов несут SPDX-заголовок `GPL-3.0-or-later` (заголовки
-  сохранены без изменений): `tools/usb/z50_debug.py`, `z50_ptp.py`, `z50_probe.py`,
-  `z50_record_test.py` и десять файлов `tools/fwpatch/`: `build_log155.py`, `build_log156.py`,
+  сохранены без изменений): [`tools/usb/z50_debug.py`](tools/usb/z50_debug.py), [`z50_ptp.py`](tools/usb/z50_ptp.py), [`z50_probe.py`](tools/usb/z50_probe.py),
+  [`z50_record_test.py`](tools/usb/z50_record_test.py) и десять файлов [`tools/fwpatch/`](tools/fwpatch/): `build_log155.py`, `build_log156.py`,
   `build_rmt152.py`, `build_rmt153.py`, `build_s149.py`, `build_usbwrite.py`, `log155.c`,
   `log156.c`, `rmt152.c`, `rmt153.c`; заголовок совпадает с лицензией репозитория.
 
@@ -162,7 +162,7 @@ DSC_nnnn), пока по кабелю шли FEE-чтения: съёмка и �
 
 | Файлы | Лицензия | Происхождение |
 | --- | --- | --- |
-| `tools/nikon-fw-key-tool/` — пять дословных копий файлов стороннего проекта (рядом лежит текст лицензии upstream, `LICENSE`) | GPL-3.0 | **WonderLantern/nikon-fw-key-tool** |
+| [`tools/nikon-fw-key-tool/`](tools/nikon-fw-key-tool/) — пять дословных копий файлов стороннего проекта (рядом лежит текст лицензии upstream, `LICENSE`) | GPL-3.0 | **WonderLantern/nikon-fw-key-tool** |
 
 - Образцы MIT `NikonUnlock` и `Nikon-Ekrynox-SDK` сюда не копируются (по ним
   написан собственный транспорт); остальные сторонние проекты — по ссылкам в
@@ -181,7 +181,7 @@ DSC_nnnn), пока по кабелю шли FEE-чтения: съёмка и �
 
 - workspace: `Z:\proshivka\firewere\` — дерево декомпилята (`firmware\auto`, 47 тыс.
   файлов), карты символов, тулинг; `firmware\INDEX.csv` теперь лежит в z50-ghidra как
-  `index/INDEX.csv`.
+  [`index/INDEX.csv`](z50-ghidra/index/INDEX.csv).
 - workspace: `Z:\proshivka\z50-work\` — стоковые образы и инструмент пересборки цепочки;
   клон `nikon-fw-key-tool`.
 - workspace: `Z:\proshivka\zf-research\` — исследование прошивок-доноров (распакованные
@@ -189,9 +189,9 @@ DSC_nnnn), пока по кабелю шли FEE-чтения: съёмка и �
 - workspace: `Z:\proshivka\emulator\` — модель QEMU, движок отладочных сборок,
   исследовательские записки (`docs\research\` — оригинал `docs/references/PTP-DEBUGGER`);
 - workspace: `Z:\proshivka\mv10\` — таблицы-доказательства (`evidence\` — оригиналы
-  `evidence/`), скрипты их получения (`tools\` — оригиналы `tools/evidence-tools/`)
+  [`evidence/`](evidence/)), скрипты их получения (`tools\` — оригиналы [`tools/evidence-tools/`](tools/evidence-tools/))
   и материалы Socionext (`socionext-docs\`) для сопоставлений (ноябрь 2026).
-- workspace: `Z:\proshivka\git\src\tools\` — USB-инструменты (оригиналы `tools/usb/`),
+- workspace: `Z:\proshivka\git\src\tools\` — USB-инструменты (оригиналы [`tools/usb/`](tools/usb/)),
   серверные рецепты Ghidra (теперь в z50-ghidra), исходники NKA-приложений.
 
 ## Обновление 16.12.2026

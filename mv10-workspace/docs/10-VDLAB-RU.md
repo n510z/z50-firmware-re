@@ -2,7 +2,7 @@
 
 Дата: 2026-11-15 (V2; V1 от 2026-11-14 закрыта после внешней проверки; камерный сеанс 2026-11-15
 проверил S146 и нашёл её последний дефект → S147-USBW). Классы доказательств — как в
-`DEV-GUIDE-RU.md`: [U] Unicorn-стенд, [М] мок-транспорт ПК, [К] камера.
+[`DEV-GUIDE-RU.md`](../DEV-GUIDE-RU.md): [U] Unicorn-стенд, [М] мок-транспорт ПК, [К] камера.
 
 Компоненты: приложение **VDLAB 2** (видео-режимы, автолесенка максимума кодера, запуск NKA с карты,
 RAM-инструменты, **экран USB BRIDGE** — управление камерой с ПК без ручных цифр), патч прошивки
@@ -47,9 +47,9 @@ Unicorn (test_usbwrite.py), а не только сверяет байты.
 
 | Компонент | Файлы | Проверка |
 |---|---|---|
-| VDLAB 2 | `apps/vdlab/vdlab.c` → `apps/out/vdlab/SNAKE.NKA` (15 976 Б, sha `809985fb…`) | test_vdlab.py **10/10 [U]** |
-| S147-USBW | `apps/fwpatch/build_usbwrite.py` → `apps/out/usbw/EG1630WH.BIN` (31 426 234 Б, sha `2ffd2155…`, CRC-остаток 0, изменены ровно 4 слова) | test_usbwrite.py **17/17 [U]**; FEE7/FEE4-канал и чтения — [К] на S146 |
-| ПК-консоль | `apps/usb/z50_console.py` | test_usb_console.py **15/15 [М]** (мок-камера) |
+| VDLAB 2 | [`apps/vdlab/vdlab.c`](../apps/vdlab/vdlab.c) → `apps/out/vdlab/SNAKE.NKA` (15 976 Б, sha `809985fb…`) | test_vdlab.py **10/10 [U]** |
+| S147-USBW | [`apps/fwpatch/build_usbwrite.py`](../apps/fwpatch/build_usbwrite.py) → `apps/out/usbw/EG1630WH.BIN` (31 426 234 Б, sha `2ffd2155…`, CRC-остаток 0, изменены ровно 4 слова) | test_usbwrite.py **17/17 [U]**; FEE7/FEE4-канал и чтения — [К] на S146 |
+| ПК-консоль | [`apps/usb/z50_console.py`](../apps/usb/z50_console.py) | test_usb_console.py **15/15 [М]** (мок-камера) |
 
 Камера: журнал `E:\VDLAB.TXT` (2026-11-15) подтвердил на S144 запуск V1, поиск таблицы
 (`TABLE VIEW CCA459CC` — PA этой камеры 0xCCA00000), чистый выход; `PTR=0` в простое лёг в основу

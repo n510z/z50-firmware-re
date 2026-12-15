@@ -14,14 +14,14 @@ the public tron.org REST API).
 
 | File | What it does | How the data is obtained |
 |---|---|---|
-| `compare_irq_mb86s7x.py` | Compares the SPI numbers of the MB86S70/73 DTS (LKML) with the Z50 interrupt table | parsing the DTS HTML + reading `evidence/irq-name-table-z50-z6-z30.txt` |
-| `dump_ranges.py` | Disassembles given ARM/Thumb ranges of the EG image | capstone over an image file |
-| `dump_sysconf.py` | Prints the text SYSCONF table of T-Kernel (0x10552080: TSysPrNum/TKerPrNum and neighbours) | direct byte reads of the image |
-| `extract_pdfs.py` | Full text extraction of selected SoC PDFs (by page list) into text files | PyMuPDF (`fitz`) |
-| `find_bl_xrefs.py` | All direct BL/BLX calls to given addresses in the image | byte-level scan of ARM code words |
-| `find_secondary_core_start.py` | Literals of the secondary-core mailbox 0x04008FFC and the 0xBABEBABE magic + disassembly of their surroundings | struct search + capstone |
-| `identify_pdfs.py` | Identification of a PDF collection: metadata, page count, first-page text | PyMuPDF (`fitz`) |
-| `tron_media_inventory.py` | Inventory of tron.org media files (WordPress REST API) and a diff against a local `links.tsv` crawl | `curl` to the public API |
+| [`compare_irq_mb86s7x.py`](compare_irq_mb86s7x.py) | Compares the SPI numbers of the MB86S70/73 DTS (LKML) with the Z50 interrupt table | parsing the DTS HTML + reading [`evidence/irq-name-table-z50-z6-z30.txt`](../../evidence/irq-name-table-z50-z6-z30.txt) |
+| [`dump_ranges.py`](dump_ranges.py) | Disassembles given ARM/Thumb ranges of the EG image | capstone over an image file |
+| [`dump_sysconf.py`](dump_sysconf.py) | Prints the text SYSCONF table of T-Kernel (0x10552080: TSysPrNum/TKerPrNum and neighbours) | direct byte reads of the image |
+| [`extract_pdfs.py`](extract_pdfs.py) | Full text extraction of selected SoC PDFs (by page list) into text files | PyMuPDF (`fitz`) |
+| [`find_bl_xrefs.py`](find_bl_xrefs.py) | All direct BL/BLX calls to given addresses in the image | byte-level scan of ARM code words |
+| [`find_secondary_core_start.py`](find_secondary_core_start.py) | Literals of the secondary-core mailbox 0x04008FFC and the 0xBABEBABE magic + disassembly of their surroundings | struct search + capstone |
+| [`identify_pdfs.py`](identify_pdfs.py) | Identification of a PDF collection: metadata, page count, first-page text | PyMuPDF (`fitz`) |
+| [`tron_media_inventory.py`](tron_media_inventory.py) | Inventory of tron.org media files (WordPress REST API) and a diff against a local `links.tsv` crawl | `curl` to the public API |
 
 ## Usage
 

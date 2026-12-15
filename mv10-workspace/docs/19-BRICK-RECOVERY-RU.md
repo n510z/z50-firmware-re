@@ -119,7 +119,7 @@ DIY-путь: разборка (iFixit/сервис-мануал) → найти
 |---|---|
 | Дампы бут-области NOR (256 КБ × 2) | `../evidence/camera/HWBOOT-{3,4}-2026-11-14.BIN` |
 | Спецификация SAPP (полная) | док 17; `../tmp/boot-reverse-notes.md` |
-| Зонд / SAPPFIX / сборщики | `../apps/out/sapp/`, `../apps/fwpatch/build_sapp.py` |
+| Зонд / SAPPFIX / сборщики | `../apps/out/sapp/`, [`../apps/fwpatch/build_sapp.py`](../apps/fwpatch/build_sapp.py) |
 | EX MCU: отчёты реверса | `../tmp/research-2026-11-16/AGENT-{EXMCU-REVERSE,CDSCFLAG-BUTTONS,EXEMU-UNICORN}.txt` |
 | EX MCU: эмулятор, дампы RAM, пин-таблицы, логи GPIO | `../tmp/exemu/` (run_ex1630.py, ram-dump.bin, pin-descriptors.csv, power-tables.txt, *.log) |
 | Прошивка EX MCU | `Z:\proshivka\emulator\firmware\extracted\ex1630_021000.bi` |

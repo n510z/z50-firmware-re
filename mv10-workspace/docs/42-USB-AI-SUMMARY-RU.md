@@ -132,7 +132,7 @@ GEVNTCOUNT всегда 0, прерываний 0. Без адреса собы�
 5. **IPL «DSC BootLoader»** (первые 128 КБ, `mv10/evidence/camera/HWBOOT-4-2026-11-14.BIN`): что он оставляет
    основной прошивке и чего нет под SAPP (SAPP запускается из того же ROM, но IPL, возможно, не доходит до части шагов).
 6. **Сверка с Sony ZV-E10** (тот же USB-блок, `mv10/sources/sony-zve10-gpl-2.02/.../usb_otg.c` стр. 304–327,
-   `mv10/docs/40-SONY-ZVE10-USB-REPOS-RU.md`): USB30DRD_ACLK, IPRESET2 биты 9/10, TXVREFTUNE, ADPADDR/ADPDATA.
+   [`mv10/docs/40-SONY-ZVE10-USB-REPOS-RU.md`](40-SONY-ZVE10-USB-REPOS-RU.md)): USB30DRD_ACLK, IPRESET2 биты 9/10, TXVREFTUNE, ADPADDR/ADPDATA.
    Найти на Z50 точные эквиваленты именно ACLK шины (не путать с клоками ядра), в т.ч. в NIC/GPV.
 7. Дешёвая проверка на камере, если понадобится: приложение NKA в стоке без кабеля пишет GEVNTADR и читает обратно
    (покажет, «мёртв ли BMU у стока до кабеля» по записи, а не по чтению). Шаблон — `линукс/sapp/session-2026-11-22/usbclk.c`
@@ -153,9 +153,9 @@ GEVNTCOUNT всегда 0, прерываний 0. Без адреса собы�
 
 | Что | Путь |
 |---|---|
-| Журнал хода USB-работы | `mv10/docs/41-USB-HANDOFF-RU.md` (§10–10.9) |
+| Журнал хода USB-работы | [`mv10/docs/41-USB-HANDOFF-RU.md`](41-USB-HANDOFF-RU.md) (§10–10.9) |
 | Среда сборки, хронология r1–r26 | `линукс/buildenv/README-RU.md` |
 | Прогоны с камеры | `линукс/out/camera-runs/runNN-*`, `usbclk*` |
-| USBTRACE2/3 (стоковые журналы) | `линукс/usbtrace/`, `camera-runs/run1-*`, `run2-usbtrace3-*` |
+| USBTRACE2/3 (стоковые журналы) | [`линукс/usbtrace/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/usbtrace), `camera-runs/run1-*`, `run2-usbtrace3-*` |
 | Комплекты r39–r43 | `линукс/out/linux-rNN`, `out/release-sapp2-rNN` |
 | Скрипты сессий | `линукс/sapp/session-2026-11-22*`, `session-2026-11-23-r42`, `-r43` |

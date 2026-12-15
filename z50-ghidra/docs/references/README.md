@@ -31,7 +31,7 @@ repository (a note in the header of each file). Reproducing the typed re-export 
 ## Dependencies
 
 The notes reference the same tools as the main set: Ghidra 12.2, JDK 25, the gcc check
-(`cc_check.py`), QEMU for experiment E-04 (the model — the sibling repository
+([`cc_check.py`](../../scripts/cc_check.py)), QEMU for experiment E-04 (the model — the sibling repository
 [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator/blob/main/README.md)). The full table —
 [docs/dependencies.md](../dependencies.md), §1.
 

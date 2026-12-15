@@ -14,14 +14,14 @@
 
 | Файл | Что делает | Как получаются данные |
 |---|---|---|
-| `compare_irq_mb86s7x.py` | Сравнивает SPI-номера из DTS MB86S70/73 (LKML) с таблицей прерываний Z50 | разбор HTML DTS + чтение `evidence/irq-name-table-z50-z6-z30.txt` |
-| `dump_ranges.py` | Дизассемблирует диапазоны ARM/Thumb из образа EG | capstone по файлу образа |
-| `dump_sysconf.py` | Печатает текстовую таблицу SYSCONF T-Kernel (0x10552080: TSysPrNum/TKerPrNum и соседи) | прямое чтение байтов образа |
-| `extract_pdfs.py` | Полное извлечение текста выбранных PDF о SoC (по списку страниц) в текстовые файлы | PyMuPDF (`fitz`) |
-| `find_bl_xrefs.py` | Все прямые вызовы BL/BLX заданных адресов в образе | побайтовый разбор ARM-кодовых слов |
-| `find_secondary_core_start.py` | Литералы почтового ящика вторичных ядер 0x04008FFC и магии 0xBABEBABE + дизассемблирование окружения | struct-поиск + capstone |
-| `identify_pdfs.py` | Идентификация PDF-коллекции: метаданные, число страниц, текст первых страниц | PyMuPDF (`fitz`) |
-| `tron_media_inventory.py` | Инвентарь медиафайлов tron.org (WordPress REST API) и дифф с локальной выгрузкой `links.tsv` | `curl` к публичному API |
+| [`compare_irq_mb86s7x.py`](compare_irq_mb86s7x.py) | Сравнивает SPI-номера из DTS MB86S70/73 (LKML) с таблицей прерываний Z50 | разбор HTML DTS + чтение [`evidence/irq-name-table-z50-z6-z30.txt`](../../evidence/irq-name-table-z50-z6-z30.txt) |
+| [`dump_ranges.py`](dump_ranges.py) | Дизассемблирует диапазоны ARM/Thumb из образа EG | capstone по файлу образа |
+| [`dump_sysconf.py`](dump_sysconf.py) | Печатает текстовую таблицу SYSCONF T-Kernel (0x10552080: TSysPrNum/TKerPrNum и соседи) | прямое чтение байтов образа |
+| [`extract_pdfs.py`](extract_pdfs.py) | Полное извлечение текста выбранных PDF о SoC (по списку страниц) в текстовые файлы | PyMuPDF (`fitz`) |
+| [`find_bl_xrefs.py`](find_bl_xrefs.py) | Все прямые вызовы BL/BLX заданных адресов в образе | побайтовый разбор ARM-кодовых слов |
+| [`find_secondary_core_start.py`](find_secondary_core_start.py) | Литералы почтового ящика вторичных ядер 0x04008FFC и магии 0xBABEBABE + дизассемблирование окружения | struct-поиск + capstone |
+| [`identify_pdfs.py`](identify_pdfs.py) | Идентификация PDF-коллекции: метаданные, число страниц, текст первых страниц | PyMuPDF (`fitz`) |
+| [`tron_media_inventory.py`](tron_media_inventory.py) | Инвентарь медиафайлов tron.org (WordPress REST API) и дифф с локальной выгрузкой `links.tsv` | `curl` к публичному API |
 
 ## Использование
 

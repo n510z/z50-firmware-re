@@ -3,15 +3,15 @@
 Дата: 2026-11-13. Статус: **v5 на камере 2026-11-13: Bluetooth включается из приложения, поиск находит 8BitDo Pro 2. v6 на камере: сопряжение не запускалось (нажатие ▶ до пробы не дошло). v7 — сопряжение само и по OK — собрана и проверена в стенде, на камере не запускалась.** Кнопки — не сделаны.
 
 Приложение NKA вызывает штатные функции прошивки, которые сама камера не использует
-(разбор — `../ARM926-BT-LAB-RU.md`, разделы 6–7): поиск устройств, приём событий, запрос имени.
+(разбор — [`../ARM926-BT-LAB-RU.md`](../ARM926-BT-LAB-RU.md), разделы 6–7): поиск устройств, приём событий, запрос имени.
 Цель пробы — узнать, работает ли поиск на настоящей камере и видит ли она геймпад 8BitDo Pro 2.
 
 ## Файлы
 | Файл | Что это |
 |---|---|
-| `btscan/btscan.c` | исходник |
-| `build_btscan.py` | сборка (использует `emulator/tools/build_nka.py` только на чтение) |
-| `test_btscan.py` | стенд Unicorn |
+| [`btscan/btscan.c`](btscan/btscan.c) | исходник |
+| [`build_btscan.py`](build_btscan.py) | сборка (использует [`emulator/tools/build_nka.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/build_nka.py) только на чтение) |
+| [`test_btscan.py`](test_btscan.py) | стенд Unicorn |
 | `out/BTSCAN.NKA` | приложение v7, 8328 байт, sha256 `164a6eeb…ac51fcbf` |
 | `out/card/SNAKE.NKA` | тот же файл под именем, которое ждёт загрузчик камеры |
 | `out/btscan-screen.png`, `out/btscan-test.json` | снимок экрана и отчёт стенда |
@@ -281,7 +281,7 @@ attempt 3  SETSECURITY(3,1) → 1008:0, QUERYSDP → 400A status=0004000F
 
 ## Готовый эмулятор NES с геймпадом — сборка S145
 В `emulator` уже собран NES с приёмом геймпада: HID-хост дописывается в память ARM926 (`tools/nka/bt/hidh926.c`,
-`btpad.h`, `padmap.h`; разбор `emulator/docs/research/BT-GAMEPAD-RU.md`). Он использует найденное здесь (подготовка
+`btpad.h`, `padmap.h`; разбор [`emulator/docs/research/BT-GAMEPAD-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/BT-GAMEPAD-RU.md)). Он использует найденное здесь (подготовка
 mode 0, запуск классики, поиск) и открывает каналы HID 0x11/0x13 сам. На камере не проверен.
 Копия для карты: `out/nes-s145/SNAKE.NKA` (SHA-256 `d4018d39…6e27e50e5`), инструкция `out/nes-s145/README-RU.txt`.
 Из опыта v7 к ней: подключаться, пока геймпад в режиме сопряжения; после неудачи — снова Pair на геймпаде.
@@ -378,40 +378,40 @@ LINKING/CONTROL/INTERRUPT отвечает 2 без нового запроса,
 ## HWPROBE 1 (2026-11-14) — зонд железа
 
 Приложение только для чтения: регистры процессора, GIC, таблица страниц, частота ядра, скорость памяти, объём ОЗУ,
-пулы `malloc`. Отчёт — `A:\HWPROBE.TXT`. Описание, порядок запуска и риски — `../docs/08-HWPROBE-AND-LINUX-RU.md`.
+пулы `malloc`. Отчёт — `A:\HWPROBE.TXT`. Описание, порядок запуска и риски — [`../docs/08-HWPROBE-AND-LINUX-RU.md`](../docs/08-HWPROBE-AND-LINUX-RU.md).
 
 - Исходник `hwprobe/hwprobe.c`, сборка `python -B build_hwprobe.py` → `out/hwprobe/SNAKE.NKA`.
 - Стенд `test_hwprobe.py`: 12 проверок, модели ОЗУ 512 / 1024 / 2048 МБ [U]. Отчёт стенда — `out/hwprobe/bench-1024.txt`.
-- На камере HWPROBE 1/2 работают (2026-11-14), см. ../docs/08-HWPROBE-AND-LINUX-RU.md §7–8.
+- На камере HWPROBE 1/2 работают (2026-11-14), см. [../docs/08-HWPROBE-AND-LINUX-RU.md](../docs/08-HWPROBE-AND-LINUX-RU.md) §7–8.
 
 ## HWPROBE 3 (2026-11-14) — зонд железа, третья версия
 
 Добавлено к HWPROBE 2: этап 14 работает (таблица векторов копируется в выровненный буфер), этап 15 — выгрузка
 `0x10000000–0x1003FFFF` в `A:\HWBOOT.BIN` (первые 128 КБ в файле обновления отсутствуют), этап 16 — 8 замеров частоты,
 этап 17 — только чтение регистров блоков `0x2002xxxx`/`0x2004xxxx`, которые программирует ядро прошивки.
-Подробности и результаты HWPROBE 2 — `../docs/08-HWPROBE-AND-LINUX-RU.md` §8.
+Подробности и результаты HWPROBE 2 — [`../docs/08-HWPROBE-AND-LINUX-RU.md`](../docs/08-HWPROBE-AND-LINUX-RU.md) §8.
 
 - Исходник `hwprobe/hwprobe.c` (HWPROBE 2 — `hwprobe/hwprobe2.c.bak`), сборка `python -B build_hwprobe.py` →
   `out/hwprobe/SNAKE.NKA` (HWPROBE 2 — `out/hwprobe2/SNAKE.NKA`).
 - Стенд `test_hwprobe.py`: 26 проверок, модели ОЗУ 512 / 1024 / 2048 МБ, все проходят [U]. Нужен unicorn на `PYTHONPATH`.
 - Сверка выгрузки на ПК: `python -I -B check_hwboot.py HWBOOT.BIN <z50-eg-stock.bin> HWPROBE.TXT`.
-- На камере работает (2026-11-14): Secure доказан, 400 МГц постоянно, первые 128 КБ = загрузчик «DSC BootLoader»; итоги — ../docs/08-HWPROBE-AND-LINUX-RU.md §8.4.
+- На камере работает (2026-11-14): Secure доказан, 400 МГц постоянно, первые 128 КБ = загрузчик «DSC BootLoader»; итоги — [../docs/08-HWPROBE-AND-LINUX-RU.md](../docs/08-HWPROBE-AND-LINUX-RU.md) §8.4.
 
 ## HWPROBE 4 (2026-11-14) — чтение блока TOP и тест предвыборки
 
 К HWPROBE 3 добавлены этап 18 (только чтение 80 слов TOP `0x2B200000`, блока сброса `0x2B000000`, `0x28000000`) и этап 19
 (скорость памяти с заводским `ACTLR`, с включённой предвыборкой данных L1 и после возврата заводского значения).
-Подробности — `../docs/08-HWPROBE-AND-LINUX-RU.md` §8.5.
+Подробности — [`../docs/08-HWPROBE-AND-LINUX-RU.md`](../docs/08-HWPROBE-AND-LINUX-RU.md) §8.5.
 
 - Исходник `hwprobe/hwprobe.c` (HWPROBE 3 — `hwprobe/hwprobe3.c.bak`), сборка `python -B build_hwprobe.py` →
   `out/hwprobe/SNAKE.NKA` (HWPROBE 3 — `out/hwprobe3/SNAKE.NKA`).
 - Стенд `test_hwprobe.py`: 29 проверок, все проходят [U]; эффект предвыборки в Unicorn не виден.
-- На камере работает (2026-11-14): предвыборка L1 ускоряет копирование 139 → 398 МБ/с, чтение 169 → 562 МБ/с; PLL в TOP не найден (../docs/08-HWPROBE-AND-LINUX-RU.md §8.6).
+- На камере работает (2026-11-14): предвыборка L1 ускоряет копирование 139 → 398 МБ/с, чтение 169 → 562 МБ/с; PLL в TOP не найден ([../docs/08-HWPROBE-AND-LINUX-RU.md](../docs/08-HWPROBE-AND-LINUX-RU.md) §8.6).
 
 ## VTEST (2026-11-14) — битрейт, GOP и скорость карты на лету
 
 Меняет битрейт и GOP в RAM-копии таблицы видеорежимов (до выключения камеры, флеш не трогает) и меряет скорость
-записи карты. Подробности — `../docs/09-ENCODER-RU.md` §5.
+записи карты. Подробности — [`../docs/09-ENCODER-RU.md`](../docs/09-ENCODER-RU.md) §5.
 
 - Исходник `vtest/vtest.c`, сборка `python -B build_vtest.py` → `out/vtest/SNAKE.NKA`.
 - Стенд `test_vtest.py` (`--boot-table` — сценарий таблицы только для чтения), все проверки проходят [U].
@@ -426,7 +426,7 @@ python -B build_enctest.py → out/enctest/SNAKE.NKA; стенд 	est_enctest.py
 ## VDLAB 2 (2026-11-15) — лаборатория + USB BRIDGE: управление камерой с ПК
 
 Объединяет VTEST + ENCTEST + собственный загрузчик NKA + RAM-инструменты + почтовый мост для
-ПК-консоли; полное описание, дефекты V1 и риски — `../docs/10-VDLAB-RU.md`.
+ПК-консоли; полное описание, дефекты V1 и риски — [`../docs/10-VDLAB-RU.md`](../docs/10-VDLAB-RU.md).
 
 - Исходник `vdlab/vdlab.c`, сборка `python -B build_vdlab.py` → `out/vdlab/SNAKE.NKA`
   (15 976 байт, sha `809985fb…`).
@@ -451,7 +451,7 @@ VDLAB 2 обнаруживается** — но FEE3-запись умирала
 +0xC-диспетчер «FEE3 → принято (1)»; копию делает +0x14 (GET_RXBUF → ARM-memcpy 0x1017306C — тот
 же, что у стока F02E → dsb+cache_clean → ответ). Поведенческий стенд `test_usbwrite.py` [U]
 **17/17**. На камере ждёт проверки FEE3-запись и bridge-команды; порядок опытов —
-../docs/10-VDLAB-RU.md §6.
+[../docs/10-VDLAB-RU.md](../docs/10-VDLAB-RU.md) §6.
 
 ## ПК-консоль usb/z50_console.py (2026-11-15)
 
@@ -483,9 +483,9 @@ bsetting` (нужен VDLAB 2 с открытым экраном USB и прош
 на своём месте (регистр положения слоя `LCD +0x0600`).
 ПК: цветной живой вид на своём месте, `swipe`, `pinch`, долгое касание, `shell` (одно подключение).
 ПК-программа `usb/z50_remote.py`: `info`, `screenshot`, `watch` (окно: клавиатура + щелчок мышью =
-касание), `key`, `dial`, `raw`, `tap`, `touches`, `plane`. Подробности — `../docs/04-USB-RU.md` §8.8.
+касание), `key`, `dial`, `raw`, `tap`, `touches`, `plane`. Подробности — [`../docs/04-USB-RU.md`](../docs/04-USB-RU.md) §8.8.
 
 **S155-LOG** (`fwpatch/build_log155.py` + `log155.c` → `out/usbw/EG1630WN.BIN`, поверх WM): журнал включения
 камеры в ОЗУ `0xd0388000` — 18 перехватов (APPCTL, машина питания, ответы MCU, служба дисплея, интерфейс).
 Чтение по USB: `usb/z50_bootlog.py`. Стенд `test_log155.py` [U] 43/43, QEMU-загрузка и `photo_safe` пройдены,
-журнал в QEMU — `emulator/bootlog_qemu.py`. На камере ещё не стояла. Подробно — `docs/15-EMULATOR-RU.md` §7.9.
+журнал в QEMU — `emulator/bootlog_qemu.py`. На камере ещё не стояла. Подробно — [`docs/15-EMULATOR-RU.md`](../docs/15-EMULATOR-RU.md) §7.9.

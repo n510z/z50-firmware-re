@@ -27,22 +27,22 @@
 
 | Скрипт | Когда | Аргументы | Результат |
 |---|---|---|---|
-| `SeedPre.java` ([scripts/local](../scripts/local/README.ru.md)) | до анализа, EX MCU | — | функции на Thumb-прологах и обработчиках векторов |
+| [`SeedPre.java`](../scripts/local/SeedPre.java) ([scripts/local](../scripts/local/README.ru.md)) | до анализа, EX MCU | — | функции на Thumb-прологах и обработчиках векторов |
 | `Z50FullSeed.java` ([scripts/server](../scripts/server/README.ru.md)) | до анализа, EG | `<work> <entries.tsv>` | блоки scatter-ОЗУ (строки `0x14000/0x14010/0x14020` образа: источник, назначение, размер, признак `0x1002006c`), режим Thumb и метки модулей для ~31 тыс. входов, дизассемблирование, создание функций; пишет `phase.txt` |
 | `Z50FullSeed.java` ([scripts/local](../scripts/local/README.ru.md)) | до анализа, EG (типизированный прогон) | `<work> <entries.tsv> <arm_entries.txt>` | то же, но сначала разбирает ARM-входы в ARM-режиме; Thumb-входы внутри ARM-кода пропускает |
-| `Z50Arm926Seed.java` | до анализа, ARM926 | `<work> <thumb.txt> <arm.txt>` | ARM-входы, затем Thumb-входы |
-| `Z50TypeSeed.java` | до/после анализа | `<type_seed.json>` | имена (`USER_DEFINED`), сигнатуры `tk_*`, структуры, режим ARM |
-| `Z50ParamIdOn.java` | до анализа | — | включает Decompiler Parameter ID |
-| `Z50VarArgs.java` | до экспорта | `<varargs.tsv>` | `named × undefined4 + …` функциям printf-типа |
+| [`Z50Arm926Seed.java`](../scripts/local/Z50Arm926Seed.java) | до анализа, ARM926 | `<work> <thumb.txt> <arm.txt>` | ARM-входы, затем Thumb-входы |
+| [`Z50TypeSeed.java`](../scripts/local/Z50TypeSeed.java) | до/после анализа | `<type_seed.json>` | имена (`USER_DEFINED`), сигнатуры `tk_*`, структуры, режим ARM |
+| [`Z50ParamIdOn.java`](../scripts/local/Z50ParamIdOn.java) | до анализа | — | включает Decompiler Parameter ID |
+| [`Z50VarArgs.java`](../scripts/local/Z50VarArgs.java) | до экспорта | `<varargs.tsv>` | `named × undefined4 + …` функциям printf-типа |
 | `Z50FullExport.java` | после анализа | `<outdir> <threads>` — серверный вариант; `<work> <threads>` — локальный | параллельная декомпиляция, `functions.jsonl`, `c/` |
-| `Z50MmioFlow.java` | после анализа, сервер | `<work> <threads>` | `mmio_flow.jsonl` |
+| [`Z50MmioFlow.java`](../scripts/server/Z50MmioFlow.java) | после анализа, сервер | `<work> <threads>` | `mmio_flow.jsonl` |
 
 ### 1.2 Два варианта `Z50FullExport.java`
 
 Оба лежат в репозитории и называются одинаково (Ghidra ищет скрипт по имени класса),
 различаются папкой и содержимым.
 
-| | `scripts/server/Z50FullExport.java` | `scripts/local/Z50FullExport.java` |
+| | [`scripts/server/Z50FullExport.java`](../scripts/server/Z50FullExport.java) | [`scripts/local/Z50FullExport.java`](../scripts/local/Z50FullExport.java) |
 |---|---|---|
 | Первый аргумент | рабочий каталог, выход в `<work>/export/` | каталог выхода напрямую |
 | Сигнатура | `getPrototypeString()` — например `undefined __stdcall FUN_x(int param_1, …)` | `getSignature(false).toString()` |
@@ -166,9 +166,9 @@ C-файл каждой функции: `c/<старшие 4 hex-цифры ад
 
 | Шаг | Скрипт | Что делает |
 |---|---|---|
-| 1 | — | `symbols/verified.json`: рукотворные метки с классом доказательности (416 функций, 22 объекта ОЗУ, 36 регистров, 15 сообщений, 3 PTP-операции) |
-| 2 | [scripts/build_symbols.py](../scripts/build_symbols.py) | verified → RTTI-имена из выгрузки → смыслы из атласа эмулятора → svc-обёртки; результат `symbols/symbols.json` (3 147 записей) |
-| 3 | [scripts/merge_atlas_symbols.py](../scripts/merge_atlas_symbols.py) | вливает проверенные метки атласа и ABI T-Kernel в `verified.json` (существующие записи не перебивает) |
+| 1 | — | [`symbols/verified.json`](../symbols/verified.json): рукотворные метки с классом доказательности (416 функций, 22 объекта ОЗУ, 36 регистров, 15 сообщений, 3 PTP-операции) |
+| 2 | [scripts/build_symbols.py](../scripts/build_symbols.py) | verified → RTTI-имена из выгрузки → смыслы из атласа эмулятора → svc-обёртки; результат [`symbols/symbols.json`](../symbols/symbols.json) (3 147 записей) |
+| 3 | [scripts/merge_atlas_symbols.py](../scripts/merge_atlas_symbols.py) | вливает проверенные метки атласа и ABI T-Kernel в [`verified.json`](../symbols/verified.json) (существующие записи не перебивает) |
 | 4 | [scripts/name_tkernel_svcs.py](../scripts/name_tkernel_svcs.py) | имена обёрток `svc` ядра по правилу «−6» (`--dry-run` для просмотра) |
 | 5 | [scripts/tk_svc_map.py](../scripts/tk_svc_map.py) | `<eg.bin> <заголовки T-Kernel> <исходники ядра> <out.md>`: карта обёрток по бинарному скану и официальным заголовкам |
 
@@ -189,7 +189,7 @@ C-файл каждой функции: `c/<старшие 4 hex-цифры ад
 | [scripts/gen_data_protos.py](../scripts/gen_data_protos.py) | extern-декларации данных (`data_decls.h`, `build/data_decls.json`) |
 | [scripts/proto_consensus.py](../scripts/proto_consensus.py), [scripts/proto_sync_defs.py](../scripts/proto_sync_defs.py) | согласование прототипов с определениями (`--apply`) |
 | [scripts/src_check.py](../scripts/src_check.py) | компиляция курированных модулей `firmware/src` |
-| [scripts/stats.py](../scripts/stats.py) | статистика по `INDEX.csv` |
+| [scripts/stats.py](../scripts/stats.py) | статистика по [`INDEX.csv`](../index/INDEX.csv) |
 
 Метрика strict = файл компилируется вместе со всеми прототипами и декларациями. Это
 мера синтаксической целостности декомпилята, а не готовность к линковке. История:
@@ -224,7 +224,7 @@ C-файл каждой функции: `c/<старшие 4 hex-цифры ад
 |---|---|---|
 | [scripts/gap_entries_scan.py](../scripts/gap_entries_scan.py) | `<eg.bin> <INDEX.csv> <out.tsv>` | ищет начала Thumb-функций в промежутках между функциями дерева (`0x10020000…0x10560000`): инструкция сразу после терминатора (`bx lr`, `pop {..pc}`, `b`, `ldr pc`, литеральный пул), которая является прологом `push {..lr}` или на которую есть ссылка (указатель `addr|1` или Thumb `BL`) |
 | [scripts/gap_entries_filter.py](../scripts/gap_entries_filter.py) | `<eg.bin> <gap.tsv> <out.tsv>` | отбрасывает кандидаты, похожие на ASCII-текст, и те, где линейный разбор не доходит до терминатора за `0x400` байт |
-| [scripts/local/cam_missing_entries.py](../scripts/local/README.ru.md) | — | входы главного CPU, вызывающие `Arm926Cam_*`, по ближайшему прологу → `symbols/main-extra-entries.txt` |
+| [scripts/local/cam_missing_entries.py](../scripts/local/README.ru.md) | — | входы главного CPU, вызывающие `Arm926Cam_*`, по ближайшему прологу → [`symbols/main-extra-entries.txt`](../symbols/main-extra-entries.txt) |
 
 Найденные входы добавляются к `entries.tsv` перед следующим прогоном Ghidra.
 

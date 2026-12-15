@@ -2,7 +2,7 @@
 
 [English version](ZF-STAGE10-LIVE-USB.md)
 
-> Архивный документ. Первоисточник: `Z:\proshivka\zf-research\STAGE10-LIVE-USB-RU.md`, 2026-11-13.
+> Архивный документ. Первоисточник: [`Z:\proshivka\zf-research\STAGE10-LIVE-USB-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE10-LIVE-USB-RU.md), 2026-11-13.
 
 Камера определилась как Nikon Z 50, стандартная строка версии `V2.60`.
 Отладочный интерфейс отвечает magic `S70R`, gate=1; свойство D1A6=1

@@ -14,15 +14,15 @@
 
 | Компонент | Версия, использовавшаяся в работе | Где взять | SHA-256 | Требуется для |
 |---|---|---|---|---|
-| Ghidra | 12.2 PUBLIC, сборка 2026-10-16 (`application.version=12.2`, `application.java.min=25`, ревизия `8ca9077040cc…`) | `https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip` (резолвится скриптом `ghidra_url.py`) | не записан | все Java-скрипты; установка — `fetch_ghidra.ps1`, `fetch.ps1`, `run.sh` |
+| Ghidra | 12.2 PUBLIC, сборка 2026-10-16 (`application.version=12.2`, `application.java.min=25`, ревизия `8ca9077040cc…`) | `https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip` (резолвится скриптом [`ghidra_url.py`](../scripts/server/ghidra_url.py)) | не записан | все Java-скрипты; установка — [`fetch_ghidra.ps1`](../scripts/fetch_ghidra.ps1), [`fetch.ps1`](../scripts/local/fetch.ps1), [`run.sh`](../scripts/server/run.sh) |
 | JDK | Eclipse Temurin 25: `25.0.5.1+2-LTS` (Windows x64, 2026-11-17), `25.0.5+8` (вторая машина), Linux x64 (сервер, сборка не записана) | `https://api.adoptium.net/v3/binary/latest/25/ga/<os>/<arch>/jdk/hotspot/normal/eclipse` | не записан | Ghidra 12.2 (`application.java.min=25`) |
 | Python | 3.12 на машине локального прогона; Ghidra 12.2 объявляет поддержку 3.9–3.15 | `https://www.python.org/` | — | все Python-скрипты (только стандартная библиотека, кроме перечисленного ниже) |
-| numpy | версия не записана | `https://numpy.org/` | — | `eg_atlas.py` |
-| capstone | версия не записана | `https://www.capstone-engine.org/` | — | `server/match.py`, `eg_query.py` (команда `dis`), `gap_entries_scan.py`, `gap_entries_filter.py`, `local/ipcu_map.py` |
-| unicorn | версия не записана | `https://www.unicorn-engine.org/` | — | `server/diffexec.py`; на сервере ставился как `pip install unicorn capstone` |
-| gcc (MSYS2 mingw64, хостовый x86_64) | версия не записана | `https://www.msys2.org/` | — | `cc_check.py`, `cc_error_audit.py`, `cc_perfile.py`, `src_check.py` |
-| PowerShell 5+ и OpenSSH (`ssh`, `scp`) | — | штатные компоненты Windows | — | `fetch_ghidra.ps1`, `fetch.ps1`, `server/ghidra_server.ps1` |
-| `tar`, `wget`, `unzip`, `sha256sum` | — | Ubuntu 24.04 | — | `server/run.sh`, `server/all.sh` |
+| numpy | версия не записана | `https://numpy.org/` | — | [`eg_atlas.py`](../scripts/eg_atlas.py) |
+| capstone | версия не записана | `https://www.capstone-engine.org/` | — | [`server/match.py`](../scripts/server/match.py), [`eg_query.py`](../scripts/eg_query.py) (команда `dis`), [`gap_entries_scan.py`](../scripts/gap_entries_scan.py), [`gap_entries_filter.py`](../scripts/gap_entries_filter.py), [`local/ipcu_map.py`](../scripts/local/ipcu_map.py) |
+| unicorn | версия не записана | `https://www.unicorn-engine.org/` | — | [`server/diffexec.py`](../scripts/server/diffexec.py); на сервере ставился как `pip install unicorn capstone` |
+| gcc (MSYS2 mingw64, хостовый x86_64) | версия не записана | `https://www.msys2.org/` | — | [`cc_check.py`](../scripts/cc_check.py), [`cc_error_audit.py`](../scripts/cc_error_audit.py), [`cc_perfile.py`](../scripts/cc_perfile.py), [`src_check.py`](../scripts/src_check.py) |
+| PowerShell 5+ и OpenSSH (`ssh`, `scp`) | — | штатные компоненты Windows | — | [`fetch_ghidra.ps1`](../scripts/fetch_ghidra.ps1), [`fetch.ps1`](../scripts/local/fetch.ps1), [`server/ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) |
+| `tar`, `wget`, `unzip`, `sha256sum` | — | Ubuntu 24.04 | — | [`server/run.sh`](../scripts/server/run.sh), [`server/all.sh`](../scripts/server/all.sh) |
 
 GNU ARM Embedded (`arm-none-eabi-`) и QEMU в работе использовались (сборка курированных
 модулей, запуск сборок), но ни один скрипт этого репозитория их не требует.
@@ -31,55 +31,55 @@ GNU ARM Embedded (`arm-none-eabi-`) и QEMU в работе использова
 
 | Переменная | Кто читает | Смысл |
 |---|---|---|
-| `Z50_REVERSE` | `reexport_typed.py` | каталог тулчейна с `ghidra*` и `jdk*` (иначе `toolchain/reverse` внутри репозитория) |
-| `Z50_GHIDRA_WORK` | `reexport_typed.py`, `repair_callgraph.py` | локальный рабочий каталог Ghidra (проект, кэш, экспорт); по умолчанию `%USERPROFILE%\z50-ghidra` |
-| `Z50_GHIDRA_EXPORT` | `import_ghidra.py`, `build_symbols.py`, `repair_callgraph.py` | каталог выгрузки `functions.jsonl` + `c/` (иначе `build/ghidra-typed/export`) |
-| `Z50_ATLAS_DB` | `reexport_typed.py`, `repair_callgraph.py`, `ghidra_server.ps1` | база атласа SQLite |
-| `Z50_EMU_ROOT` | `paths.py` | корень рабочей среды эмулятора (стоковый образ, атлас, `python-libs`, toolchain); иначе соседний каталог `../emulator` |
-| `Z50_MSYS_BIN`, `Z50_MSYS_SYSTEM` | `paths.py` | каталог `bin` с `gcc.exe` |
-| `Z50_GCC` | `cc_check.py`, `src_check.py` | путь к `gcc.exe` первым кандидатом |
+| `Z50_REVERSE` | [`reexport_typed.py`](../scripts/reexport_typed.py) | каталог тулчейна с `ghidra*` и `jdk*` (иначе `toolchain/reverse` внутри репозитория) |
+| `Z50_GHIDRA_WORK` | [`reexport_typed.py`](../scripts/reexport_typed.py), [`repair_callgraph.py`](../scripts/repair_callgraph.py) | локальный рабочий каталог Ghidra (проект, кэш, экспорт); по умолчанию `%USERPROFILE%\z50-ghidra` |
+| `Z50_GHIDRA_EXPORT` | [`import_ghidra.py`](../scripts/import_ghidra.py), [`build_symbols.py`](../scripts/build_symbols.py), [`repair_callgraph.py`](../scripts/repair_callgraph.py) | каталог выгрузки `functions.jsonl` + `c/` (иначе `build/ghidra-typed/export`) |
+| `Z50_ATLAS_DB` | [`reexport_typed.py`](../scripts/reexport_typed.py), [`repair_callgraph.py`](../scripts/repair_callgraph.py), [`ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) | база атласа SQLite |
+| `Z50_EMU_ROOT` | [`paths.py`](../scripts/paths.py) | корень рабочей среды эмулятора (стоковый образ, атлас, `python-libs`, toolchain); иначе соседний каталог `../emulator` |
+| `Z50_MSYS_BIN`, `Z50_MSYS_SYSTEM` | [`paths.py`](../scripts/paths.py) | каталог `bin` с `gcc.exe` |
+| `Z50_GCC` | [`cc_check.py`](../scripts/cc_check.py), [`src_check.py`](../scripts/src_check.py) | путь к `gcc.exe` первым кандидатом |
 | `Z50_PYTHON_LIBS` | `gap_entries_*.py` | каталог с модулем `capstone`, если он не установлен |
-| `Z50_TREE` | `cc_check.py`, `fix_thunk_protos.py`, `gen_data_protos.py`, `arity_report.py` | `arm926` — работать с деревом ARM926 |
-| `Z50_PYTHON` | `server/ghidra_server.ps1` | интерпретатор Python для `make_entries.py` (иначе `python` из `PATH`) |
-| `DIFF_SEEDS`, `DIFF_SKIP_FUNCS`, `DIFF_OUT` | `server/diffexec.py` | число затравок (по умолчанию 48), пропуск первых N кандидатов для возобновления, имя файла результата |
-| `WORKDIR`, `ENTRIES`, `TAG`, `GHIDRA_HEADLESS_MAXMEM` | `server/run.sh` | каталог работы, список входов, приставка имён, куча JVM (по умолчанию 128G) |
+| `Z50_TREE` | [`cc_check.py`](../scripts/cc_check.py), [`fix_thunk_protos.py`](../scripts/fix_thunk_protos.py), [`gen_data_protos.py`](../scripts/gen_data_protos.py), [`arity_report.py`](../scripts/arity_report.py) | `arm926` — работать с деревом ARM926 |
+| `Z50_PYTHON` | [`server/ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) | интерпретатор Python для `make_entries.py` (иначе `python` из `PATH`) |
+| `DIFF_SEEDS`, `DIFF_SKIP_FUNCS`, `DIFF_OUT` | [`server/diffexec.py`](../scripts/server/diffexec.py) | число затравок (по умолчанию 48), пропуск первых N кандидатов для возобновления, имя файла результата |
+| `WORKDIR`, `ENTRIES`, `TAG`, `GHIDRA_HEADLESS_MAXMEM` | [`server/run.sh`](../scripts/server/run.sh) | каталог работы, список входов, приставка имён, куча JVM (по умолчанию 128G) |
 
 ### 1.3 Какой скрипт что требует
 
 | Скрипт | Помимо стандартной библиотеки | Входы из рабочей среды |
 |---|---|---|
-| `eg_atlas.py` | numpy | расшифрованный образ EG |
-| `eg_query.py` | capstone (только `dis`) | база атласа; образ — для `dis`; `reports/z50.svd`, `reports/z50-reg-writers.json` — для `reg` (не входят) |
-| `fetch_ghidra.ps1`, `local/fetch.ps1` | PowerShell, интернет | — |
-| `reexport_typed.py` | Ghidra, JDK | стоковый образ; база атласа |
-| `import_ghidra.py` | — | выгрузка; `symbols/*.json`; `firmware/include/{ghidra_types.h,tk_defs.h}`; при наличии `build/callgraph.json` |
-| `build_symbols.py` | — | `symbols/verified.json`, `symbols/modules.json`; выгрузка (RTTI-имена); при наличии `docs/firmware-atlas/atlas.json`, `docs/reports/tkernel-svc-wrappers.json` рабочей среды эмулятора |
-| `gen_type_seed.py` | — | `verified.json`, `symbols.json`, `symbols/tkernel/syscall.h`; заголовки T-Kernel 2.0 `dbgspt.h`, `sysmgr.h`, `tmonitor.h` (**зависимость только рабочей среды, не входит**); `build/arm_entries.txt` |
-| `gen_data_protos.py` | — | дерево, `INDEX.csv`, `symbols*.json`, `all_protos.h`, `firmware/include` |
-| `cc_check.py`, `cc_error_audit.py`, `cc_perfile.py`, `src_check.py` | gcc | дерево, `protos/all_protos.h`, `build/data_decls*.json`, `firmware/include` |
-| `repair_callgraph.py` | — | атлас, выгрузка, `symbols.json`, `symbols/tkernel/z50-svc.json`, `INDEX.csv`, дерево |
-| `apply_callgraph.py`, `fix_thunk_protos.py`, `check_tree.py`, `stats.py`, `proto_consensus.py`, `proto_sync_defs.py`, `arity_report.py`, `detect_varargs.py` | — | дерево, прототипы, `INDEX.csv` |
-| `merge_atlas_symbols.py`, `name_tkernel_svcs.py` | — | `verified.json`, `symbols.json`; стоковый образ; атлас и `tkernel-abi-s27.json` рабочей среды эмулятора; `third_party` с исходниками |
-| `tk_svc_map.py` | — | образ, заголовки T-Kernel, исходники ядра |
-| `gap_entries_scan.py`, `gap_entries_filter.py` | capstone | образ, `INDEX.csv` |
-| `local/prep_arm926.py`, `local/fix_entries.py`, `local/Z50*.java` | Ghidra, JDK | стоковый образ, `entries.tsv`, `symbols/*-extra-entries.txt` |
-| `local/cam_missing_entries.py`, `local/ipcu_map.py` | capstone (`ipcu_map.py`) | образ, дерево, `INDEX*.csv`, `arm926.bin` |
-| `server/run.sh`, `all.sh`, `ghidra_url.py`, `make_entries.py`, `status_server.py` | утилиты Linux, Python 3 | образ, база атласа |
-| `server/match.py` | capstone | два образа, две выгрузки `functions.jsonl` |
-| `server/diffexec.py` | unicorn | стоковый образ, `functions.jsonl` |
-| `server/ghidra_server.ps1` | PowerShell, OpenSSH | доступ к серверу по ключу |
-| `targeted/Z50Export.java`, `targeted/Z50Inspect.java` | Ghidra | образ; список целей `targets/*-targets.txt` |
+| [`eg_atlas.py`](../scripts/eg_atlas.py) | numpy | расшифрованный образ EG |
+| [`eg_query.py`](../scripts/eg_query.py) | capstone (только `dis`) | база атласа; образ — для `dis`; `reports/z50.svd`, `reports/z50-reg-writers.json` — для `reg` (не входят) |
+| [`fetch_ghidra.ps1`](../scripts/fetch_ghidra.ps1), [`local/fetch.ps1`](../scripts/local/fetch.ps1) | PowerShell, интернет | — |
+| [`reexport_typed.py`](../scripts/reexport_typed.py) | Ghidra, JDK | стоковый образ; база атласа |
+| [`import_ghidra.py`](../scripts/import_ghidra.py) | — | выгрузка; `symbols/*.json`; `firmware/include/{ghidra_types.h,tk_defs.h}`; при наличии `build/callgraph.json` |
+| [`build_symbols.py`](../scripts/build_symbols.py) | — | [`symbols/verified.json`](../symbols/verified.json), [`symbols/modules.json`](../symbols/modules.json); выгрузка (RTTI-имена); при наличии `docs/firmware-atlas/atlas.json`, `docs/reports/tkernel-svc-wrappers.json` рабочей среды эмулятора |
+| [`gen_type_seed.py`](../scripts/gen_type_seed.py) | — | [`verified.json`](../symbols/verified.json), [`symbols.json`](../symbols/symbols.json), [`symbols/tkernel/syscall.h`](../symbols/tkernel/syscall.h); заголовки T-Kernel 2.0 `dbgspt.h`, `sysmgr.h`, `tmonitor.h` (**зависимость только рабочей среды, не входит**); `build/arm_entries.txt` |
+| [`gen_data_protos.py`](../scripts/gen_data_protos.py) | — | дерево, [`INDEX.csv`](../index/INDEX.csv), `symbols*.json`, `all_protos.h`, `firmware/include` |
+| [`cc_check.py`](../scripts/cc_check.py), [`cc_error_audit.py`](../scripts/cc_error_audit.py), [`cc_perfile.py`](../scripts/cc_perfile.py), [`src_check.py`](../scripts/src_check.py) | gcc | дерево, `protos/all_protos.h`, `build/data_decls*.json`, `firmware/include` |
+| [`repair_callgraph.py`](../scripts/repair_callgraph.py) | — | атлас, выгрузка, [`symbols.json`](../symbols/symbols.json), [`symbols/tkernel/z50-svc.json`](../symbols/tkernel/z50-svc.json), [`INDEX.csv`](../index/INDEX.csv), дерево |
+| [`apply_callgraph.py`](../scripts/apply_callgraph.py), [`fix_thunk_protos.py`](../scripts/fix_thunk_protos.py), [`check_tree.py`](../scripts/check_tree.py), [`stats.py`](../scripts/stats.py), [`proto_consensus.py`](../scripts/proto_consensus.py), [`proto_sync_defs.py`](../scripts/proto_sync_defs.py), [`arity_report.py`](../scripts/arity_report.py), [`detect_varargs.py`](../scripts/detect_varargs.py) | — | дерево, прототипы, [`INDEX.csv`](../index/INDEX.csv) |
+| [`merge_atlas_symbols.py`](../scripts/merge_atlas_symbols.py), [`name_tkernel_svcs.py`](../scripts/name_tkernel_svcs.py) | — | [`verified.json`](../symbols/verified.json), [`symbols.json`](../symbols/symbols.json); стоковый образ; атлас и `tkernel-abi-s27.json` рабочей среды эмулятора; `third_party` с исходниками |
+| [`tk_svc_map.py`](../scripts/tk_svc_map.py) | — | образ, заголовки T-Kernel, исходники ядра |
+| [`gap_entries_scan.py`](../scripts/gap_entries_scan.py), [`gap_entries_filter.py`](../scripts/gap_entries_filter.py) | capstone | образ, [`INDEX.csv`](../index/INDEX.csv) |
+| [`local/prep_arm926.py`](../scripts/local/prep_arm926.py), [`local/fix_entries.py`](../scripts/local/fix_entries.py), `local/Z50*.java` | Ghidra, JDK | стоковый образ, `entries.tsv`, `symbols/*-extra-entries.txt` |
+| [`local/cam_missing_entries.py`](../scripts/local/cam_missing_entries.py), [`local/ipcu_map.py`](../scripts/local/ipcu_map.py) | capstone ([`ipcu_map.py`](../scripts/local/ipcu_map.py)) | образ, дерево, `INDEX*.csv`, `arm926.bin` |
+| [`server/run.sh`](../scripts/server/run.sh), `all.sh`, [`ghidra_url.py`](../scripts/server/ghidra_url.py), `make_entries.py`, [`status_server.py`](../scripts/server/status_server.py) | утилиты Linux, Python 3 | образ, база атласа |
+| [`server/match.py`](../scripts/server/match.py) | capstone | два образа, две выгрузки `functions.jsonl` |
+| [`server/diffexec.py`](../scripts/server/diffexec.py) | unicorn | стоковый образ, `functions.jsonl` |
+| [`server/ghidra_server.ps1`](../scripts/server/ghidra_server.ps1) | PowerShell, OpenSSH | доступ к серверу по ключу |
+| [`targeted/Z50Export.java`](../scripts/targeted/Z50Export.java), [`targeted/Z50Inspect.java`](../scripts/targeted/Z50Inspect.java) | Ghidra | образ; список целей `targets/*-targets.txt` |
 
 ### 1.4 Данные, без которых скрипты не работают
 
 | Данные | Откуда | В репозитории |
 |---|---|---|
 | Расшифрованный образ EG C2.60 (`z50-eg-stock.bin`, sha256 `57e834fa…`), модуль EX MCU, образы доноров | официальные пакеты Nikon + расшифровка ([container-format](../../docs/container-format.ru.md), [xor-and-keys](../../docs/xor-and-keys.ru.md)) | нет (и не будет) |
-| SQLite-атлас | `eg_atlas.py` | нет (строится за секунды) |
-| Выгрузка Ghidra (`functions.jsonl`, `c/`, `refs.jsonl`, `strings.jsonl`) | Java-скрипты | нет; для EX MCU есть `index/functions-exm.jsonl` |
-| Карты символов и модулей | — | да, `symbols/` |
-| Индекс дерева | `import_ghidra.py` | да, `index/INDEX.csv` |
-| Списки целей | — | да, `scripts/targeted/targets/` |
+| SQLite-атлас | [`eg_atlas.py`](../scripts/eg_atlas.py) | нет (строится за секунды) |
+| Выгрузка Ghidra (`functions.jsonl`, `c/`, `refs.jsonl`, `strings.jsonl`) | Java-скрипты | нет; для EX MCU есть [`index/functions-exm.jsonl`](../index/functions-exm.jsonl) |
+| Карты символов и модулей | — | да, [`symbols/`](../symbols/) |
+| Индекс дерева | [`import_ghidra.py`](../scripts/import_ghidra.py) | да, [`index/INDEX.csv`](../index/INDEX.csv) |
+| Списки целей | — | да, [`scripts/targeted/targets/`](../scripts/targeted/targets/) |
 | Заголовки T-Kernel 2.0 (T-License) | пакет T-Kernel 2.0 (TRON Forum) | частично: `symbols/tkernel/{tkernel.h,syscall.h,tkfncd.h,tdfncd.h}` |
 
 ## 2. Карты зависимостей кода: callers, callees, xrefs
@@ -90,17 +90,17 @@ GNU ARM Embedded (`arm-none-eabi-`) и QEMU в работе использова
 
 | Вопрос | Источник | Как |
 |---|---|---|
-| Существует ли функция по адресу, её модуль, размер, сигнатура, сколько у неё вызывающих и вызываемых | `index/INDEX.csv` | найти строку по `addr` (hex без `0x`, без бита Thumb) — [INDEX-FORMAT](../index/INDEX-FORMAT.ru.md) |
-| Список вызывающих и вызываемых (адреса) | `functions.jsonl` выгрузки; для EX MCU — `index/functions-exm.jsonl` | поле `callers` / `callees` (десятичные адреса входов) — пример ниже |
+| Существует ли функция по адресу, её модуль, размер, сигнатура, сколько у неё вызывающих и вызываемых | [`index/INDEX.csv`](../index/INDEX.csv) | найти строку по `addr` (hex без `0x`, без бита Thumb) — [INDEX-FORMAT](../index/INDEX-FORMAT.ru.md) |
+| Список вызывающих и вызываемых (адреса) | `functions.jsonl` выгрузки; для EX MCU — [`index/functions-exm.jsonl`](../index/functions-exm.jsonl) | поле `callers` / `callees` (десятичные адреса входов) — пример ниже |
 | Кто вызывает кого: дерево вверх и вниз | атлас | `eg_query.py callers 0xАДРЕС -d N`, `eg_query.py callees 0xАДРЕС -d N` (N по умолчанию 2) |
 | Карточка функции: вход, пролог, вызывающие, вызываемые, литералы, константы | атлас | `eg_query.py func 0xАДРЕС` |
 | Кто ссылается на адрес или значение (литерал `ldr rX,[pc,#…]`, `adr`, `movw+movt`) | атлас | `eg_query.py xref 0xЗНАЧЕНИЕ --span N`; `eg_query.py const N` — точно равные константе |
 | Кто использует строку | атлас; `strings.jsonl` + `refs.jsonl` выгрузки | `eg_query.py str ТЕКСТ`; в `refs.jsonl` — записи с `"to":<десятичный адрес строки>` |
 | Кратчайший путь вызовов от A к B | атлас | `eg_query.py path 0xA 0xB -d N` |
 | Дизассемблирование с подставленными литералами | атлас (Capstone) | `eg_query.py dis 0xАДРЕС -n 0x60` |
-| Прямые и **косвенные** вызовы конкретной функции | `targeted/Z50Inspect.java` | `calls.tsv`: `CALL`, `CALLIND`, `BRANCHIND` с выражением цели |
+| Прямые и **косвенные** вызовы конкретной функции | [`targeted/Z50Inspect.java`](../scripts/targeted/Z50Inspect.java) | `calls.tsv`: `CALL`, `CALLIND`, `BRANCHIND` с выражением цели |
 | Кандидаты в косвенные вызовы (адрес функции взят как данные), хвостовые вызовы, обработчики прерывений | `build/callgraph.json` | классы рёбер `fp`, `tail`, `irq` — [pipeline.ru.md](pipeline.ru.md), §6 |
-| Какие записи в память зависят от поля таблицы | `server/diffexec.py` | дифференциальный прогон в Unicorn — [server-run.ru.md](server-run.ru.md), §4 |
+| Какие записи в память зависят от поля таблицы | [`server/diffexec.py`](../scripts/server/diffexec.py) | дифференциальный прогон в Unicorn — [server-run.ru.md](server-run.ru.md), §4 |
 
 Атлас строится так: `python scripts/eg_atlas.py --firmware <EG.bin>` →
 `reports/eg-atlas/<первые 12 знаков sha256 образа>.sqlite` (для стокового образа —
@@ -208,16 +208,16 @@ python -c "import json,sys;[print(hex(r['entry']),[hex(c) for c in r['callers']]
 
 | Адрес | Что | Откуда известно |
 |---|---|---|
-| `0x10172fb4`, `0x10173018`, `0x10172348`, `0x1017235a` | `memcpy`, `bzero`, `malloc`, `free` [UNI]; в `INDEX.csv` у `memcpy` 1263 вызывающих, у `bzero` 3202 | `verified.json`; контракты записаны в `import_ghidra.py` |
-| `0x10036000` | `tk_def_int` — по её вызовам с литералом рядом строятся рёбра `irq` графа вызовов | `repair_callgraph.py` |
-| `0x10036090`, `0x10036334` | обёртки `tk_dly_tsk`, `tk_set_flg` (правило «−6»); карта svc — `symbols/tkernel/z50-svc.json`, 132 записи | `name_tkernel_svcs.py`, `tk_svc_map.py` |
-| `0x102f9874` | задача-загрузчик прошивки ARM926: `copy(0xc1000000, 0x119ec030, *(u32*)0x11c32ef0)`, копирование векторов в `0x04008000`, флаг `AM926EF` `0xc1d49418` [STATIC] | `import_ghidra.py`, записка [typing-b1](references/typing-b1.ru.md) §4e |
-| `0x1030b402`, `0x1030b382` | `Arm926Ipcu_Call(service, cmd, args, sync)`, `Arm926Ipcu_RegisterHandler(service, fn)` — вызовы между главным CPU и ARM926 [HYP] | `symbols.json` (`manual`), `local/ipcu_map.py` |
-| `0x101e60e4`…`0x101e6306` | 19 акцессоров геометрии — корни кандидатов `diffexec.py` | `server/diffexec.py` |
-| `0x1136b184`, `0x1136b1b4`, `0x1136b1c0` | таблица размеров видео; слова ширины 4K (3840), заменяемые на 3328 | `server/diffexec.py`, `server/Z50MmioFlow.java` |
-| `0x1136e4dc`, `0x1136e564`, `0x1136e828` | таблицы ресайзера T1/T2/T3 — по 17 дескрипторов областей `{base, count}` | `gen_type_seed.py`, `modules.json` |
-| `0x11a04a80`, `0x10172e70`, `0x11a7d414`, `0x11aac558`, `0x101aaf4a` | лог-функции printf-типа (variadic); полное описание — в записке [typing-b1](references/typing-b1.ru.md) §4b [STATIC] | `detect_varargs.py`, `build/varargs.tsv` (28 записей) |
-| `0x102924fa`, `0x102e3642` | `file_write`, `file_path_open` [STATIC] | `verified.json` |
+| `0x10172fb4`, `0x10173018`, `0x10172348`, `0x1017235a` | `memcpy`, `bzero`, `malloc`, `free` [UNI]; в [`INDEX.csv`](../index/INDEX.csv) у `memcpy` 1263 вызывающих, у `bzero` 3202 | [`verified.json`](../symbols/verified.json); контракты записаны в [`import_ghidra.py`](../scripts/import_ghidra.py) |
+| `0x10036000` | `tk_def_int` — по её вызовам с литералом рядом строятся рёбра `irq` графа вызовов | [`repair_callgraph.py`](../scripts/repair_callgraph.py) |
+| `0x10036090`, `0x10036334` | обёртки `tk_dly_tsk`, `tk_set_flg` (правило «−6»); карта svc — [`symbols/tkernel/z50-svc.json`](../symbols/tkernel/z50-svc.json), 132 записи | [`name_tkernel_svcs.py`](../scripts/name_tkernel_svcs.py), [`tk_svc_map.py`](../scripts/tk_svc_map.py) |
+| `0x102f9874` | задача-загрузчик прошивки ARM926: `copy(0xc1000000, 0x119ec030, *(u32*)0x11c32ef0)`, копирование векторов в `0x04008000`, флаг `AM926EF` `0xc1d49418` [STATIC] | [`import_ghidra.py`](../scripts/import_ghidra.py), записка [typing-b1](references/typing-b1.ru.md) §4e |
+| `0x1030b402`, `0x1030b382` | `Arm926Ipcu_Call(service, cmd, args, sync)`, `Arm926Ipcu_RegisterHandler(service, fn)` — вызовы между главным CPU и ARM926 [HYP] | [`symbols.json`](../symbols/symbols.json) (`manual`), [`local/ipcu_map.py`](../scripts/local/ipcu_map.py) |
+| `0x101e60e4`…`0x101e6306` | 19 акцессоров геометрии — корни кандидатов [`diffexec.py`](../scripts/server/diffexec.py) | [`server/diffexec.py`](../scripts/server/diffexec.py) |
+| `0x1136b184`, `0x1136b1b4`, `0x1136b1c0` | таблица размеров видео; слова ширины 4K (3840), заменяемые на 3328 | [`server/diffexec.py`](../scripts/server/diffexec.py), [`server/Z50MmioFlow.java`](../scripts/server/Z50MmioFlow.java) |
+| `0x1136e4dc`, `0x1136e564`, `0x1136e828` | таблицы ресайзера T1/T2/T3 — по 17 дескрипторов областей `{base, count}` | [`gen_type_seed.py`](../scripts/gen_type_seed.py), [`modules.json`](../symbols/modules.json) |
+| `0x11a04a80`, `0x10172e70`, `0x11a7d414`, `0x11aac558`, `0x101aaf4a` | лог-функции printf-типа (variadic); полное описание — в записке [typing-b1](references/typing-b1.ru.md) §4b [STATIC] | [`detect_varargs.py`](../scripts/detect_varargs.py), `build/varargs.tsv` (28 записей) |
+| `0x102924fa`, `0x102e3642` | `file_write`, `file_path_open` [STATIC] | [`verified.json`](../symbols/verified.json) |
 
 20 входов записи видео, которые разбирает `targeted/Z50Export.java`:
 `0x1014cdb6` quality_property_callback, `0x1014ce4e` quality_disabled_callback,
@@ -248,9 +248,9 @@ movie_mode_rows (30 строк × 28 байт), `0xc1f76ec0` record_start_state,
 | scatter-ОЗУ | строки `0x14000/0x14010/0x14020` образа (источник, назначение, размер, признак `0x1002006c`) — копируются в блоки `scatter_*` в Ghidra | код главного CPU в ОЗУ (от `0xc0000000`) |
 | EX MCU (Cortex-M4) | отдельный модуль контейнера, 512 КиБ, база flash `0x08000000` | на функции с адресами ОЗУ `0x2003xxxx` ссылаются переходники `thunk_EXT_FUN_2003…`; самих функций в образе flash нет; как EX MCU связан с главным CPU, в этом репозитории не исследовано |
 | Прошивка ARM926 | блоб EG `0x119ec030…0x11c32ef0` (`0x246ec0`), линк `0xc1000000…0xc1246ec0`; код до `0xc110c000` | копируется задачей `0x102f9874`; обмен через IPCU: сообщение `{seq, service 0..7, cmd, arg[4], sync}`, на стороне ARM926 — `FUN_c1018876` (вызов) и `FUN_c101886e` (регистрация обработчика) [STATIC] |
-| CAM API сервиса 2 IPCU | 115 команд; на главном CPU — `Arm926Cam_*` (`0x1030bf…0x1030cc`) и `Arm926CamReq_*` (`0x102fa344…0x102fb018`) | имена в `symbols.json` (`cam-api`, `cam-main`) и `symbols-arm926.json` |
+| CAM API сервиса 2 IPCU | 115 команд; на главном CPU — `Arm926Cam_*` (`0x1030bf…0x1030cc`) и `Arm926CamReq_*` (`0x102fa344…0x102fb018`) | имена в [`symbols.json`](../symbols/symbols.json) (`cam-api`, `cam-main`) и [`symbols-arm926.json`](../symbols/symbols-arm926.json) |
 | Груз для чипа Wi-Fi/BT | за концом кода ARM926: `bt_patch_bcm4345c0.hcd` (`0xc110cf94…0xc111cdf9`), `wlan_43455c0_sta.bin` и `wlan_43455c0_apsta.bin` (база загрузки `0x00198000`, версия 7.45.244), NVRAM платы (`0xc1226e16…0xc122777b`) — Murata 1MW = Broadcom BCM43455c0 | ARM926 загружает их в чип; это сторонние прошивки, в дерево не входят и в репозиторий не копируются |
-| Модули ARM926 | 76 диапазонов `symbols/modules-arm926.json` — по строкам исходников и тегам логов (`drv/*`, `bt/*`, `net/*`, `app/*`, `test/*`: iperf 2.0.2 и Wi-Fi Test Suite DUT, `lib/libc`) | границы между соседними модулями без якорей приблизительны (окно 4 КиБ) |
+| Модули ARM926 | 76 диапазонов [`symbols/modules-arm926.json`](../symbols/modules-arm926.json) — по строкам исходников и тегам логов (`drv/*`, `bt/*`, `net/*`, `app/*`, `test/*`: iperf 2.0.2 и Wi-Fi Test Suite DUT, `lib/libc`) | границы между соседними модулями без якорей приблизительны (окно 4 КиБ) |
 
 Формат контейнера и решётка CRC16 описаны в
 [container-format](../../docs/container-format.ru.md) и

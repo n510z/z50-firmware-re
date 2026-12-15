@@ -24,35 +24,35 @@ USB-канал, через который работают S147/S148 — в
 
 | Файл | Что это |
 |---|---|
-| `build_usbwrite.py` | S147-USBW: запись в RAM (FEE3) и удалённый вызов (FEE4) через сервисный канал Nikon, поверх точного образа S148-USBW |
-| `build_rmt152.py` | S152-RMT: видеть экран камеры и нажимать её клавиши с ПК, поверх точного S148-USBW |
-| `build_rmt153.py` | S153-TCH: события тач-панели с ПК через собственный издатель сервиса тач-панели |
-| `build_s149.py` | S149-MEM: раскладка памяти для более высокого выходного кадра IMP, поверх точного S148-USBW |
-| `build_log155.py` | S155-LOG: пассивный журнал питания в RAM поверх точного образа S153-TCH (EG1630WM.BIN) |
-| `build_log156.py` | S156-LOG: журнал S155 без эксклюзивных доступов (S155 на EG1630WN замостил камеру) |
-| `build_sapp.py` | SAPP-восстановление для Z50, замощённой EG1630WN (хуки ldrex от S155-LOG) |
-| `build_sapp8.py` | SAPPFIX v13: односекторный SAPP для замощённой Z50 (EG1630WN в NOR) |
-| `build_sapp_boot.py` | SAPPBOOT.BIN — полное восстановление EG: загружает прошивку S144 через MMU-редирект |
-| `build_sapp_filelog.py` | Карточный логгер + опциональное восстановление RAM через сдампленный API DSC BootLoader |
-| `build_sapp_full.py` | SAPPFULL.BIN — EG + пре-инициализация SC_Top + пульс GIC |
-| `build_sapp_lcd.py` | SAPPLCD.BIN — минимальный тестовый payload MMU+LCD |
-| `build_sapp_recovery.py` | Кандидат RAM-восстановления; восстанавливает все хуки WN; NOR не пишет никогда |
-| `build_sappblnk.py` | SAPPBLNK.BIN — минимальная проба: исполняется ли код с карты вообще, не трогая DDR |
-| `build_sappnor.py` | SAPPNOR.BIN — читается ли NOR камеры на 0x10000000 после карточного пути загрузчика |
-| `build_sapppll.py` | SAPPPLL.BIN — защёлкивается ли первая PLL 0x10023CC4 после карточного пути загрузчика |
-| `build_sapppll2.py` | SAPPPLL2.BIN — в какую сторону защёлкивается PLL 0x20024000 |
-| `build_sappstep.py` | SAPPSTEP.BIN — пошаговая проба (один сектор, копируется путём CPU загрузчика, как SAPPBLNK) |
-| `fat32img.py` | Минимальные FAT32-образы карты для эмуляторных тестов карточного пути загрузчика |
-| `loader_e2e_probe.py` | Сквозная проверка карточного пути: собственный DSC BootLoader камеры (дамп HWBOOT) в QEMU с ресета |
-| `sapp_e2e_probe.py` | Сквозная проверка SAPP: сломанный WN в NOR, ядра стартуют в SAPP-payload по его адресу загрузки |
-| `sapp_pio_log.py` | Экспериментальный односекторный SDHCI-логгер; файловой записи нет намеренно |
-| `read_sapp_filelog.py` | Разбор односекторного PIO-журнала SAPP; только стандартная библиотека Python |
-| `test_sapp_filelog.py` | Исполнение реальных инструкций payload с моками ROM I/O и регистров SDHCI (Unicorn) |
-| `test_sapp_recovery.py` | Исполнение реального payload на Cortex-A7, сверка RAM, проверка MMU каждого ядра (Unicorn) |
-| `log155.c` | C-исходник журнала S155-LOG: каждый хук-трамплин сохраняет r0–r3, r12, lr и вызывает логгер |
-| `log156.c` | C-исходник журнала S156-LOG — тот же журнал без эксклюзивных доступов |
-| `rmt152.c` | C-исходник S152-RMT: удалённые экран и клавиши; три обработчика, достижимые из диспетчеров таблицы операций |
-| `rmt153.c` | C-исходник S153-TCH: событие тача через издателя сервиса тач-панели, поверх S152-RMT ред. 2 (EG1630WL) |
+| [`build_usbwrite.py`](build_usbwrite.py) | S147-USBW: запись в RAM (FEE3) и удалённый вызов (FEE4) через сервисный канал Nikon, поверх точного образа S148-USBW |
+| [`build_rmt152.py`](build_rmt152.py) | S152-RMT: видеть экран камеры и нажимать её клавиши с ПК, поверх точного S148-USBW |
+| [`build_rmt153.py`](build_rmt153.py) | S153-TCH: события тач-панели с ПК через собственный издатель сервиса тач-панели |
+| [`build_s149.py`](build_s149.py) | S149-MEM: раскладка памяти для более высокого выходного кадра IMP, поверх точного S148-USBW |
+| [`build_log155.py`](build_log155.py) | S155-LOG: пассивный журнал питания в RAM поверх точного образа S153-TCH (EG1630WM.BIN) |
+| [`build_log156.py`](build_log156.py) | S156-LOG: журнал S155 без эксклюзивных доступов (S155 на EG1630WN замостил камеру) |
+| [`build_sapp.py`](build_sapp.py) | SAPP-восстановление для Z50, замощённой EG1630WN (хуки ldrex от S155-LOG) |
+| [`build_sapp8.py`](build_sapp8.py) | SAPPFIX v13: односекторный SAPP для замощённой Z50 (EG1630WN в NOR) |
+| [`build_sapp_boot.py`](build_sapp_boot.py) | SAPPBOOT.BIN — полное восстановление EG: загружает прошивку S144 через MMU-редирект |
+| [`build_sapp_filelog.py`](build_sapp_filelog.py) | Карточный логгер + опциональное восстановление RAM через сдампленный API DSC BootLoader |
+| [`build_sapp_full.py`](build_sapp_full.py) | SAPPFULL.BIN — EG + пре-инициализация SC_Top + пульс GIC |
+| [`build_sapp_lcd.py`](build_sapp_lcd.py) | SAPPLCD.BIN — минимальный тестовый payload MMU+LCD |
+| [`build_sapp_recovery.py`](build_sapp_recovery.py) | Кандидат RAM-восстановления; восстанавливает все хуки WN; NOR не пишет никогда |
+| [`build_sappblnk.py`](build_sappblnk.py) | SAPPBLNK.BIN — минимальная проба: исполняется ли код с карты вообще, не трогая DDR |
+| [`build_sappnor.py`](build_sappnor.py) | SAPPNOR.BIN — читается ли NOR камеры на 0x10000000 после карточного пути загрузчика |
+| [`build_sapppll.py`](build_sapppll.py) | SAPPPLL.BIN — защёлкивается ли первая PLL 0x10023CC4 после карточного пути загрузчика |
+| [`build_sapppll2.py`](build_sapppll2.py) | SAPPPLL2.BIN — в какую сторону защёлкивается PLL 0x20024000 |
+| [`build_sappstep.py`](build_sappstep.py) | SAPPSTEP.BIN — пошаговая проба (один сектор, копируется путём CPU загрузчика, как SAPPBLNK) |
+| [`fat32img.py`](fat32img.py) | Минимальные FAT32-образы карты для эмуляторных тестов карточного пути загрузчика |
+| [`loader_e2e_probe.py`](loader_e2e_probe.py) | Сквозная проверка карточного пути: собственный DSC BootLoader камеры (дамп HWBOOT) в QEMU с ресета |
+| [`sapp_e2e_probe.py`](sapp_e2e_probe.py) | Сквозная проверка SAPP: сломанный WN в NOR, ядра стартуют в SAPP-payload по его адресу загрузки |
+| [`sapp_pio_log.py`](sapp_pio_log.py) | Экспериментальный односекторный SDHCI-логгер; файловой записи нет намеренно |
+| [`read_sapp_filelog.py`](read_sapp_filelog.py) | Разбор односекторного PIO-журнала SAPP; только стандартная библиотека Python |
+| [`test_sapp_filelog.py`](test_sapp_filelog.py) | Исполнение реальных инструкций payload с моками ROM I/O и регистров SDHCI (Unicorn) |
+| [`test_sapp_recovery.py`](test_sapp_recovery.py) | Исполнение реального payload на Cortex-A7, сверка RAM, проверка MMU каждого ядра (Unicorn) |
+| [`log155.c`](log155.c) | C-исходник журнала S155-LOG: каждый хук-трамплин сохраняет r0–r3, r12, lr и вызывает логгер |
+| [`log156.c`](log156.c) | C-исходник журнала S156-LOG — тот же журнал без эксклюзивных доступов |
+| [`rmt152.c`](rmt152.c) | C-исходник S152-RMT: удалённые экран и клавиши; три обработчика, достижимые из диспетчеров таблицы операций |
+| [`rmt153.c`](rmt153.c) | C-исходник S153-TCH: событие тача через издателя сервиса тач-панели, поверх S152-RMT ред. 2 (EG1630WL) |
 
 ## Как запускать
 

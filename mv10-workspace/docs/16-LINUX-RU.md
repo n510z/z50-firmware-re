@@ -3,11 +3,11 @@
 Дата: 2026-11-16 (развёртка дока 13 §2; агент-отчёт — `../tmp/research-2026-11-16/AGENT-LINUX-FULL.txt`).
 Классы: **[К]** камера (HWPROBE), **[S]** статика, **[Р]** расчёт, **[Г]** гипотеза.
 
-База: `docs/13-OC-LINUX-AUTOLOADER-RU.md` §2.2-2.3; измеренные факты `docs/08-HWPROBE-AND-LINUX-RU.md`
+База: [`docs/13-OC-LINUX-AUTOLOADER-RU.md`](13-OC-LINUX-AUTOLOADER-RU.md) §2.2-2.3; измеренные факты [`docs/08-HWPROBE-AND-LINUX-RU.md`](08-HWPROBE-AND-LINUX-RU.md)
 §7-8 + `evidence/camera/HWPROBE-3-2026-11-14.TXT`; mailbox `socionext-docs/CORES-2-OR-4-RU.md` §2;
 шаблон выключения MMU `sources/m10v_ca7_rtos/.../system/src/init.s`; ядро `sources/linux-mainline-milbeaut/`
 (platsmp.c, milbeaut_usio.c, timer-milbeaut.c, dtsi/evb.dts, sdhci-milbeaut.c, uniphier-sd.c);
-USB-мост `docs/10-VDLAB-RU.md` + `apps/usb/z50_console.py`; имена IRQ `evidence/irq-name-table-z50-z6-z30.txt`.
+USB-мост [`docs/10-VDLAB-RU.md`](10-VDLAB-RU.md) + `apps/usb/z50_console.py`; имена IRQ `evidence/irq-name-table-z50-z6-z30.txt`.
 
 ---
 
@@ -262,7 +262,7 @@ asm volatile("mov r0,#0; ldr r1,=0xFFFFFFFF; ldr r2,=0xF7F00000; ldr pc,=0xF8000
 
 | # | Шаг | Наблюдаемое / зачёт | Диагностика провала | Откат |
 |---|---|---|---|---|
-| 1 | Сборка ядра+DTB на ПК; `dtc`; прогон того же zImage под `qemu-system-arm -M virt` (usio-earlycon не совпадёт — доказывает целостность образа); юнит-тест паркинг-стаба и стоп-последовательности в двухъядерном Unicorn-харнессе проекта (`apps/test_hwprobe.py` моделирует GIC, страницу, оба ядра [U]) | ядро до промпта в QEMU; стаб проходит Unicorn | ошибки конфига/dts на ПК | не нужен |
+| 1 | Сборка ядра+DTB на ПК; `dtc`; прогон того же zImage под `qemu-system-arm -M virt` (usio-earlycon не совпадёт — доказывает целостность образа); юнит-тест паркинг-стаба и стоп-последовательности в двухъядерном Unicorn-харнессе проекта ([`apps/test_hwprobe.py`](../apps/test_hwprobe.py) моделирует GIC, страницу, оба ядра [U]) | ядро до промпта в QEMU; стаб проходит Unicorn | ошибки конфига/dts на ПК | не нужен |
 | 2 | Заливка пейлоада мостом (`z50_console.py write`, 32 КБ чанки), валидация+сверка, БЕЗ прыжка, ребут | readback == файлу; `A:\LINUX.TXT` — hdr ok | транспорт моста (таблица дефектов 10-док §0) | выключить |
 | 3 | Прыжок в 200-байтный «кернел» на 0xF8000000, циклически меняющий цвет OSD-плана (прямые записи 0x20144000) — без Linux | экран мигает цветами → передача с выкл. MMU жива и LCD жив | нет изменений: неверна последовательность MMU/SCTLR или аргументы прыжка; завис среди стоп-шагов: GIC/кэш | батарея |
 | 4 | То же + бит-бэнг «UART» на GPIO-паде или hex-коды цветом плана | читаемый паттерн | — | батарея |

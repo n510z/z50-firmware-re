@@ -91,11 +91,11 @@ pause with the gate open).
 
 | Tool | Home | Documentation |
 |---|---|---|
-| `z50_ptp.py`, `z50_debug.py`, `z50_probe.py`, `z50_record_test.py`, `z50_firmware_identity.py`, [INSTRUCTION.md](../tools/usb/INSTRUCTION.md) | workspace `git/src/tools/z50_usb/` (copies in `tools/usb/` here) | this repo |
-| `z50_console.py`, `z50_remote.py`, `z50_bootlog.py` | workspace `git/src/apps/usb/` | **z50-apps-menu** (the full console reference incl. the VDLAB `b*` bridge) |
+| [`z50_ptp.py`](../tools/usb/z50_ptp.py), [`z50_debug.py`](../tools/usb/z50_debug.py), [`z50_probe.py`](../tools/usb/z50_probe.py), [`z50_record_test.py`](../tools/usb/z50_record_test.py), [`z50_firmware_identity.py`](../tools/usb/z50_firmware_identity.py), [INSTRUCTION.md](../tools/usb/INSTRUCTION.md) | workspace `git/src/tools/z50_usb/` (copies in [`tools/usb/`](../tools/usb/) here) | this repo |
+| [`z50_console.py`](../mv10-workspace/apps/usb/z50_console.py), [`z50_remote.py`](../mv10-workspace/apps/usb/z50_remote.py), [`z50_bootlog.py`](../mv10-workspace/apps/usb/z50_bootlog.py) | workspace `git/src/apps/usb/` | **z50-apps-menu** (the full console reference incl. the VDLAB `b*` bridge) |
 | `pgdump` (MMIO page dumps via the `z50_stages.pgdump=1` flag; example: clock-block pages 0x04280000 in `r89-fault-…txt`) | workspace `линукс/` (not scanned automatically) | **z50-linux** |
-| `hwprobe` (the NKA hardware-probe app; VFP/NEON/clock) | workspace `mv10/apps/hwprobe/` | **z50-cpu-perf** |
-| the FEE0–FEE7 diagnostic builds (`build_usbwrite.py` etc.) | workspace `git/src/apps/fwpatch/`, `emulator/tools/` | this repo (pipeline — [module-pipeline.md](module-pipeline.md)) |
+| `hwprobe` (the NKA hardware-probe app; VFP/NEON/clock) | workspace [`mv10/apps/hwprobe/`](../mv10-workspace/apps/hwprobe/) | **z50-cpu-perf** |
+| the FEE0–FEE7 diagnostic builds (`build_usbwrite.py` etc.) | workspace `git/src/apps/fwpatch/`, [`emulator/tools/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools) | this repo (pipeline — [module-pipeline.md](module-pipeline.md)) |
 
 ## 5. Live-session photos
 

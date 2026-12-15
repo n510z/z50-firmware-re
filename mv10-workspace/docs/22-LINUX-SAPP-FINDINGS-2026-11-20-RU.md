@@ -53,7 +53,7 @@ https://community.gopro.com/s/article/Open-Source-Software
 содержит разделы **BOOTPARA, DRAMPARA, PARTPARA, M0, BOOT, LINUX, INITFS, ICONBIN, FDRVPARA** + RTOS:
 т.е. серийно сосуществуют **Linux (Poky 2.2, ядро 4.4.15) + RTOS + M0-раздел**. Локально:
 `sources/gr3x-fw-hack` (разбор, `docs/system.md`), `sources/cqkking_ricoh-gr4-4k-mod` (аудит корня),
-`sources/zhaoo_m10v` + `notes/zhaoo-m10v.md` (приёмы перехвата).
+`sources/zhaoo_m10v` + [`notes/zhaoo-m10v.md`](../notes/zhaoo-m10v.md) (приёмы перехвата).
 
 Что делает Linux-сторона GR IV (из `cqkking_ricoh-gr4-4k-mod/analysis/linux_rootfs_summary.md`):
 - демоны `camctld` (камера-контроллер, 2125 экспортов, gRPC+protobuf!), `sysmgrd`, `netmgrd`, `bled`,

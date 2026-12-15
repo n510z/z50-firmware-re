@@ -133,9 +133,9 @@ pre-capture); `YCX81/fenestra-z8` v62 (MOV-playback). DOOM на Z6II (qemu-expee
 [13](13-OC-LINUX-AUTOLOADER-RU.md); EX MCU — [18](18-EXMCU-POWER-RU.md), док 19 §9; карта IPCU —
 `evidence/arm926-ipcu-*.txt`; ядро-донор — `sources/hypoxic_GP2-linux-4.19.124`; mainline-вырезка —
 `sources/linux-mainline-milbeaut`; T-Kernel — `sources/tkernel/`, `sources/m10v_ca7_rtos`,
-`notes/tkernel-api-from-sources.md`; SMP-спека — `sources/tkernel/SMP-T-Kernel-spec-1.00.01-en.pdf`;
+[`notes/tkernel-api-from-sources.md`](../notes/tkernel-api-from-sources.md); SMP-спека — `sources/tkernel/SMP-T-Kernel-spec-1.00.01-en.pdf`;
 Ricoh-референс — `sources/gr3x-fw-hack`, `sources/cqkking_ricoh-gr4-4k-mod`, `sources/zhaoo_m10v`,
-`notes/zhaoo-m10v.md`; Z50-мод — `sources/wonder-lantern-z50-firmware`; феномен SD-плагинов —
+[`notes/zhaoo-m10v.md`](../notes/zhaoo-m10v.md); Z50-мод — `sources/wonder-lantern-z50-firmware`; феномен SD-плагинов —
 `sources/JKWTCN_z7ii-extensions`, `sources/WonderLantern_Fenestra`; PDF SoC — `socionext-docs/pdf/`
 (топ — `ru-M10V-public-register-sources-summary.pdf`, `SC2000-M10V-SNA-Info-spec-table-2018.pdf`).
 

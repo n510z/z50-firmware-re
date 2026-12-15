@@ -2,7 +2,7 @@
 
 [Русская версия](ZF-STAGE11-RECORDING-HARDWARE.ru.md)
 
-> Archival document. Original: `Z:\proshivka\zf-research\STAGE11-RECORDING-HARDWARE-RU.md`, 2026-11-13.
+> Archival document. Original: [`Z:\proshivka\zf-research\STAGE11-RECORDING-HARDWARE-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE11-RECORDING-HARDWARE-RU.md), 2026-11-13.
 
 13 November 2026. A real test was performed on a connected Z50.
 No new firmware was installed. No arbitrary memory writes and no MMIO reads

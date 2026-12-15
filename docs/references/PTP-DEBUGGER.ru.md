@@ -2,7 +2,7 @@
 
 [English version](PTP-DEBUGGER.md)
 
-> Архивный документ. Первоисточник: `Z:\proshivka\emulator\docs\research\PTP-DEBUGGER-RU.md`, 2026-11-02.
+> Архивный документ. Первоисточник: [`Z:\proshivka\emulator\docs\research\PTP-DEBUGGER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/PTP-DEBUGGER-RU.md), 2026-11-02.
 
 Цель: исследовать 4K-тракт онлайн по кабелю, без перепрошивок на флешку. Требование
 безопасности: писать в память и вызывать функции **только в видеорежиме**, фото-путь

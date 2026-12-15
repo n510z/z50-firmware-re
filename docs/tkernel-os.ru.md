@@ -3,8 +3,8 @@
 [English version](tkernel-os.md)
 
 Из чего состоит операционная система модуля EG Z50 C2.60, как это было доказано и как
-этим пользоваться. Первоисточники: `firewere/docs/TKERNEL-Z50-SVC-MAP-RU.md` (полная
-карта svc), `TKERNEL2-MANUAL-RU.md` (руководство), `tools/tk_svc_map.py` (генератор,
+этим пользоваться. Первоисточники: [`firewere/docs/TKERNEL-Z50-SVC-MAP-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL-Z50-SVC-MAP-RU.md) (полная
+карта svc), [`TKERNEL2-MANUAL-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL2-MANUAL-RU.md) (руководство), `tools/tk_svc_map.py` (генератор,
 в рабочей среде); таблицы — [`symbols/tkernel/` в соседнем репозитории
 z50-ghidra](../z50-ghidra/symbols/tkernel/).
 
@@ -78,8 +78,8 @@ fn(Z50) = fn(T-Kernel 2.0)          для fn(Z50) ≤ 0x0d
 
 - Регистратор сервисов `0x102f8904`, селектор групп `0x102f8a18`; **группа 2 = таблица
   PTP-операций `0x11387fe0`** [STATIC/QEMU] — это то, через что работает USB-канал
-  (`docs/usb-debugging.ru.md` §1).
-- Задачи и прерывания старта — data-driven таблица в `firewere/docs/BOOT-SEQUENCE.md`
+  ([`docs/usb-debugging.ru.md`](usb-debugging.ru.md) §1).
+- Задачи и прерывания старта — data-driven таблица в [`firewere/docs/BOOT-SEQUENCE.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/BOOT-SEQUENCE.md)
   (tk_cre_tsk/tk_sta_tsk сайты; ~70 INTID регистраций tk_def_int; известные INTID:
   87/92 SDES, 99 RAW-пачки, 106 завершение кодера, 132/133 блок 0x2016).
 

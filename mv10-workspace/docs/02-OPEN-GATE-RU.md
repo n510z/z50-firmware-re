@@ -120,12 +120,12 @@
 
 ## 9. Где читать подробно
 
-| Тема | Файл в `emulator/docs/research/` |
+| Тема | Файл в [`emulator/docs/research/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/docs/research) |
 |---|---|
-| Итог по 3:2 и законам | `S122-SUMMARY-RU.md`, `S125-RESEARCH-RU.md` |
+| Итог по 3:2 и законам | [`S122-SUMMARY-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/S122-SUMMARY-RU.md), [`S125-RESEARCH-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/S125-RESEARCH-RU.md) |
 | Покрытие матрицы, шаг 5/3 | `S127-RU.md`, `S131-RU.md` |
 | Просмотр и экран | `S134-RU.md`, `S139-RU.md` |
 | Меню | `S136-RU.md` |
 | Картинки ролика | `S143-RU.md` |
-| Адреса мест, где задаётся 3840×2160 | `emulator/emulator/OPEN-GATE-REAL-RESOLUTION-RU.md` |
-| Вся история | `OPEN-GATE-RU.md` (135 КБ) |
+| Адреса мест, где задаётся 3840×2160 | [`emulator/emulator/OPEN-GATE-REAL-RESOLUTION-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/OPEN-GATE-REAL-RESOLUTION-RU.md) |
+| Вся история | [`OPEN-GATE-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/OPEN-GATE-RU.md) (135 КБ) |

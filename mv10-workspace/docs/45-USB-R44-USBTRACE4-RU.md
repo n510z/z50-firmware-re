@@ -41,7 +41,7 @@
 
 ## 4. USBTRACE4 (EG1630XX) — прямой поиск момента оживления у стока
 
-Папка `линукс/usbtrace` (`README-USBTRACE4-RU.md`, `CURRENT-USBTRACE4.txt`). Коротко:
+Папка `линукс/usbtrace` ([`README-USBTRACE4-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/usbtrace/README-USBTRACE4-RU.md), `CURRENT-USBTRACE4.txt`). Коротко:
 - USBTRACE3 + 5 перехватов: 11 старт модуля/шлюз 0x103303c2, 12 включение USB 0x1033175e, 13 обработчик IRQ 237
   0x10330308 (кабель), 14 диспетчер событий 0x1036a164, 15 путь к init 0x1036aed8;
 - на каждом вызове хуков 2–15 (≈30 тыс. за сеанс) — тест записи GEVNTADR (старое значение сразу возвращается;
@@ -84,7 +84,7 @@ GDB-порт + дампы страниц → RAM_PD 0x58 биты 19/22/23/24/30
 С `--calibration-nor --paired-tg --sd-image` (новый флаг `boot_health.py --paired-tg`) питание впервые доходит до
 состояния 4, все этапы загрузки пройдены. Маска запрета записи (0x1034fb54 = PTP 0xD0A4) стала 0x4000 — ровно как
 живое чтение на камере в режиме видео. Кнопка REC (`emulator/rec_ui_probe.py`) запись пока не запускает: значок REC
-перечёркнут, время «--m--s», мигает «Err». Подробно: `emulator/S167-STATUS-RU.md`.
+перечёркнут, время «--m--s», мигает «Err». Подробно: [`emulator/S167-STATUS-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/S167-STATUS-RU.md).
 
 ## 8. Результаты на камере (23.11.2026) и r45
 

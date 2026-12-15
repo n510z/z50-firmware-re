@@ -43,40 +43,40 @@
 
 | Папка | Что это | С чего читать |
 |---|---|---|
-| `emulator` | QEMU-эмулятор Z50, сборщики прошивок S40–S144, USB-отладчик, платформа NKA до S145 | `AGENTS.md`, `docs/research/APPS-PLATFORM-RU.md`, `docs/research/S1xx-RU.md` |
+| `emulator` | QEMU-эмулятор Z50, сборщики прошивок S40–S144, USB-отладчик, платформа NKA до S145 | `AGENTS.md`, [`docs/research/APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md), `docs/research/S1xx-RU.md` |
 | `firewere` | реконструкция прошивки в исходники, справочники по ядру | `docs/AI-NAVIGATION-RU.md`, `docs/TKERNEL2-MANUAL-RU.md`, `docs/ARM926-RU.md` |
 | `mv10` | чип, внешние исходники, Bluetooth, NES с геймпадом S146–S151 | этот файл |
-| `zf-research`, `z50-work` | ранние исследования | `zf-research/STAGE4-BUFFERS-HEVC-LIMITS-RU.md` |
+| `zf-research`, `z50-work` | ранние исследования | [`zf-research/STAGE4-BUFFERS-HEVC-LIMITS-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE4-BUFFERS-HEVC-LIMITS-RU.md) |
 
 ### 3.2 `mv10`
 
 | Путь | Что |
 |---|---|
-| `docs/` | справочник по темам (таблица выше) |
-| `REPORT-EXPEED6-HARDWARE-RU.md` | доказательства по чипу, SYSCONF, стартовый код, сверка с SDK M10V |
-| `GUIDE-NEW-FINDINGS-RU.md` | OpenVG, LUT, предел кодера, Linux, приёмы из чужих репозиториев |
-| `ARM926-BT-LAB-RU.md` | стенд ARM926, команды и события Bluetooth, запуск стека |
-| `GAMEPAD-8BITDO-PRO2-RU.md` | план и разбор стека для геймпада |
-| `apps/README-RU.md` | журнал опытов BTSCAN v2–v7 и NES S145–S151 |
-| `apps/nes146/nes/` | исходники NES; `bt/hidh926.c` — код для ARM926, `bt/btpad.h` — сторона основного процессора |
+| [`docs/`](docs/) | справочник по темам (таблица выше) |
+| [`REPORT-EXPEED6-HARDWARE-RU.md`](REPORT-EXPEED6-HARDWARE-RU.md) | доказательства по чипу, SYSCONF, стартовый код, сверка с SDK M10V |
+| [`GUIDE-NEW-FINDINGS-RU.md`](GUIDE-NEW-FINDINGS-RU.md) | OpenVG, LUT, предел кодера, Linux, приёмы из чужих репозиториев |
+| [`ARM926-BT-LAB-RU.md`](ARM926-BT-LAB-RU.md) | стенд ARM926, команды и события Bluetooth, запуск стека |
+| [`GAMEPAD-8BITDO-PRO2-RU.md`](GAMEPAD-8BITDO-PRO2-RU.md) | план и разбор стека для геймпада |
+| [`apps/README-RU.md`](apps/README-RU.md) | журнал опытов BTSCAN v2–v7 и NES S145–S151 |
+| [`apps/nes146/nes/`](apps/nes146/nes/) | исходники NES; [`bt/hidh926.c`](apps/nes146/nes/bt/hidh926.c) — код для ARM926, [`bt/btpad.h`](apps/nes146/nes/bt/btpad.h) — сторона основного процессора |
 | `apps/build_*.py`, `apps/test_nes15x.py` | сборка и стенды |
 | `apps/out/nesNNN/SNAKE.NKA` | готовые файлы для карты; последняя — `nes151` |
-| `evidence/` | таблицы прерываний, карты команд ARM926, листинги старта; `camera/` — журналы с камеры; `scripts/` — скрипты |
-| `notes/` | разборы чужих проектов: T-Kernel, zhaoo/m10v, Pentax и Theta |
+| [`evidence/`](evidence/) | таблицы прерываний, карты команд ARM926, листинги старта; [`camera/`](evidence/camera/) — журналы с камеры; [`scripts/`](evidence/scripts/) — скрипты |
+| [`notes/`](notes/) | разборы чужих проектов: T-Kernel, zhaoo/m10v, Pentax и Theta |
 | `socionext-docs/` | PDF Socionext и три обзора |
 | `sources/` | 33 клона внешних репозиториев |
-| `tools/` | мелкие скрипты: SYSCONF, поиск ссылок, сравнение прерываний |
+| [`tools/`](tools/) | мелкие скрипты: SYSCONF, поиск ссылок, сравнение прерываний |
 
 ### 3.3 Куда идти по задаче
 
 | Задача | Документ |
 |---|---|
-| Написать приложение | `docs/07`, затем `emulator/docs/research/APPS-PLATFORM-RU.md` |
-| Вызвать функцию ядра | `firewere/docs/TKERNEL2-MANUAL-RU.md`, `TKERNEL-Z50-SVC-MAP-RU.md` |
-| Найти функцию прошивки по назначению | `firewere/docs/AI-NAVIGATION-RU.md`, атлас `emulator/reports/eg-atlas` |
-| Править тракт видео | `docs/02`, `emulator/docs/research/S125-RESEARCH-RU.md` |
-| Снять значения с живой камеры | `docs/04`, `emulator/tools/z50_usb/INSTRUCTION-RU.md` |
-| Bluetooth, Wi-Fi, сеть | `docs/05`, `firewere/docs/ARM926-RU.md` |
+| Написать приложение | `docs/07`, затем [`emulator/docs/research/APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md) |
+| Вызвать функцию ядра | [`firewere/docs/TKERNEL2-MANUAL-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL2-MANUAL-RU.md), [`TKERNEL-Z50-SVC-MAP-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL-Z50-SVC-MAP-RU.md) |
+| Найти функцию прошивки по назначению | [`firewere/docs/AI-NAVIGATION-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), атлас [`emulator/reports/eg-atlas`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/reports/eg-atlas) |
+| Править тракт видео | `docs/02`, [`emulator/docs/research/S125-RESEARCH-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/S125-RESEARCH-RU.md) |
+| Снять значения с живой камеры | `docs/04`, [`emulator/tools/z50_usb/INSTRUCTION-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/z50_usb/INSTRUCTION-RU.md) |
+| Bluetooth, Wi-Fi, сеть | `docs/05`, [`firewere/docs/ARM926-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/ARM926-RU.md) |
 | Перенести мод с Z30 или Z5 | `docs/06` §3, `sources/wonder-lantern-z30/docs/` |
 | Понять, возможна ли функция в принципе | `docs/01` §8 |
 
