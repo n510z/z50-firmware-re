@@ -2,7 +2,7 @@
 
 [Русская версия](ZF-STAGE2-Z6-Z8-Z9-422.ru.md)
 
-> Archival document. Original: Z:\proshivka\zf-research\STAGE2-Z6-Z8-Z9-422-RU.md, 2026-11-12.
+> Archival document. Original: [`Z:\proshivka\zf-research\STAGE2-Z6-Z8-Z9-422-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE2-Z6-Z8-Z9-422-RU.md), 2026-11-12.
 
 Date: 2026-11-12. A supplement to REPORT-RU.md. Static analysis of the original images; no camera
 patch was created.

@@ -2,7 +2,7 @@
 
 [Русская версия](result.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\evidence\camera\SAPP-FILELOG-R3-2026-11-17\RESULT-RU.md, 2026-11-17.
+> Archival document. Original: [`Z:\proshivka\mv10\evidence\camera\SAPP-FILELOG-R3-2026-11-17\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-FILELOG-R3-2026-11-17/RESULT-RU.md), 2026-11-17.
 
 Z50 camera (bricked after WN), started with Playback + Menu + OK while inserting the battery.
 Files on the card: SAPP.BIN sha256 66f89d0d…eb48, DIAGSTG.BIN 2a821591…ae48 (kit `mv10/apps/out/sapp/filelog-r3`).

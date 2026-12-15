@@ -2,7 +2,7 @@
 
 [Русская версия](result.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R7-2026-11-18\RESULT-RU.md, 2026-11-18.
+> Archival document. Original: [`Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R7-2026-11-18\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-RESUME-R7-2026-11-18/RESULT-RU.md), 2026-11-18.
 
 Kit: `mv10/apps/out/sapp/resume-r7` (SAPP.BIN 181e22c3…, DIAGSTG.BIN 143cf517…).
 

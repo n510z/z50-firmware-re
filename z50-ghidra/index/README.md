@@ -40,4 +40,4 @@ The detailed order — [docs/pipeline.md](../docs/pipeline.md), §9. The decompi
 
 ## Provenance
 
-workspace: firewere\firmware\INDEX.csv (the published copy of the tree index); the EX MCU export (%USERPROFILE%\z50-ghidra\out, run of 2026-11-30)
+workspace: firewere\firmware\INDEX.csv (local only) (the published copy of the tree index); the EX MCU export (%USERPROFILE%\z50-ghidra\out, run of 2026-11-30)

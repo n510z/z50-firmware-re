@@ -38,10 +38,10 @@ IRQ count=0; наличие /dev/ttyGS0 не означает, что Windows п
 - read_z50_card.py выводит адресные тесты, фактические sysctl из ядра, предупреждает об
   отсутствии адреса событий и отличает регистрацию ttyGS0 от связи с хостом.
 
-Сборка: `линукс/out/linux-r40/`; исходник `линукс/kernel/src/arch/arm/mach-milbeaut/z50-stages.c`.
-Полный bundle/патч/System.map: `линукс/out/release-sapp2-r40/`.
+Сборка: [`линукс/out/linux-r40/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/linux-r40); исходник [`линукс/kernel/src/arch/arm/mach-milbeaut/z50-stages.c`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/kernel/src/arch/arm/mach-milbeaut/z50-stages.c).
+Полный bundle/патч/System.map: [`линукс/out/release-sapp2-r40/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/release-sapp2-r40).
 ZIMAGE SHA256 f3edc5abb1e45cb0bca8f3db07d7b34fbf1e7a8b1d091d5640fafc8d7bfea5c9.
-Скрипты текущей сессии: `линукс/sapp/session-2026-11-22-r40/`, прошлой — соседний session-2026-11-22.
+Скрипты текущей сессии: [`линукс/sapp/session-2026-11-22-r40/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/sapp/session-2026-11-22-r40), прошлой — соседний session-2026-11-22.
 
 ## USBCLK 4 (SNAKE.NKA)
 

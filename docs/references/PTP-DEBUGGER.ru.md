@@ -128,16 +128,16 @@ Z50 по её списку операций уже поддерживает `0x9
 сравнить его значение в фото и в видео на камере и уже потом гейтить запись.
 
 Проверено 2026-11-02 (камера НЕ проверялась):
-- `emulator/test_usb_debug_s69.py` (Unicorn, 14 тестов, все прошли): пересборка
+- [`emulator/test_usb_debug_s69.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/test_usb_debug_s69.py) (Unicorn, 14 тестов, все прошли): пересборка
   байт-в-байт; в теле S57 изменено только слово `0x10328598`; перенесённая таблица
   повторяет 161 штатную запись; штатные геттер/поиск находят старые и новые коды,
   неизвестный FD01 — нет; chk по белым спискам; FEE1 без шлюза; FEE2 читает MMIO
   только словами, отказывает при закрытом шлюзе/невыровненном/чужом адресе; FEE0
   begin/data повторяют форму штатного 0x1034858a; r4–r11 и sp сохраняются, стек
   выровнен на 8 при вызовах. Внешние функции — заглушки, USB не моделируется.
-- `emulator/photo_safety_probe.py` → reports/s69-photo-safety.json: photo_safe true,
+- [`emulator/photo_safety_probe.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/photo_safety_probe.py) → reports/s69-photo-safety.json: photo_safe true,
   загрузка QEMU до контрольной точки, изменено только `0x10328598..9a`.
-- `emulator/s69_native_probe.py` → reports/s69-native-probe.json: в настоящем ядре QEMU
+- [`emulator/s69_native_probe.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/s69_native_probe.py) → reports/s69-native-probe.json: в настоящем ядре QEMU
   геттер отдаёт новую таблицу, поиск находит все коды, `0x10172412(0x2100)` вызывается
   из задачи без сбоя (в QEMU = 0 — это не доказательство про камеру), chk исполняется
   из дописанного блока, исключений нет.

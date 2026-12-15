@@ -62,5 +62,5 @@ JSON-карты самодостаточны (стандартная библи�
 
 ## Первоисточники
 
-workspace: firewere\symbols\verified.json, symbols.json, modules.json, modules-arm926.json, symbols-arm926.json, tkernel\*, 2026-11-12
-workspace: firewere\build\varargs.tsv, arm_entries.txt (списки входов), 2026-11-07…2026-11-12
+workspace: firewere\symbols\verified.json (только локально), symbols.json, modules.json, modules-arm926.json, symbols-arm926.json, tkernel\*, 2026-11-12
+workspace: firewere\build\varargs.tsv (только локально), arm_entries.txt (списки входов), 2026-11-07…2026-11-12

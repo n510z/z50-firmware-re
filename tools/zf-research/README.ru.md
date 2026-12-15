@@ -91,6 +91,6 @@ python tools/zf-research/stage2_scan.py --help
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\zf-research\` — скрипты этапов и отчёты (оригиналы
+- workspace: [`zf-research`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/zf-research) — скрипты этапов и отчёты (оригиналы
   `docs/references/ZF-*`);
 - даты файлов: 2026-11-12…2026-11-13 (из `FILES.tsv`).

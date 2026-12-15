@@ -103,9 +103,9 @@
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\mv10\evidence\` — оригиналы всех 17 файлов (ноябрь 2026,
+- workspace: [`mv10/evidence`](../mv10-workspace/evidence/) — оригиналы всех 17 файлов (ноябрь 2026,
   копированы в репозиторий без изменений содержимого);
-- workspace: `Z:\proshivka\mv10\tools\` — оригиналы скриптов ([`tools/evidence-tools/`](../tools/evidence-tools/));
+- workspace: [`mv10/tools`](../mv10-workspace/tools/) — оригиналы скриптов ([`tools/evidence-tools/`](../tools/evidence-tools/));
 - упоминаемые в шапках файлы payload'ов (`eg1630_026000.bi.payload`,
   `eg1620_038000.bi.payload`, `z30-eg-stock.bin`, payload eg2070 Z8) — рабочая среда,
   в репозиторий не входят.

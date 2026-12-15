@@ -281,9 +281,9 @@ describe the dependencies between the container modules.
 
 ## Provenance
 
-workspace: git\src\tools\ghidra-server\diffexec.py, match.py, Z50MmioFlow.java, Z50FullSeed.java; git\src\tools\ghidra\Z50Export.java, Z50Inspect.java, *-targets.txt, 2026-11-05
-workspace: emulator\tools\eg_atlas.py, eg_query.py, ghidra_server.ps1, 2026-11-05
-workspace: firewere\tools\*.py (script headers), firewere\build\varargs.tsv, arm_entries.txt, callgraph.json (size), 2026-11-07…2026-11-12
-workspace: firewere\symbols\verified.json, symbols.json, modules.json, modules-arm926.json, symbols-arm926.json, tkernel\z50-svc.json, 2026-11-12
-workspace: firewere\docs\AI-NAVIGATION-RU.md, TREE-MAP.md, TYPING-B1-RU.md, 2026-11-09
+workspace: [`git\src\tools\ghidra-server\diffexec.py`](../scripts/server/diffexec.py), match.py, Z50MmioFlow.java, Z50FullSeed.java; [`git\src\tools\ghidra\Z50Export.java`](../scripts/targeted/Z50Export.java), Z50Inspect.java, *-targets.txt, 2026-11-05
+workspace: [`emulator\tools\eg_atlas.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/eg_atlas.py), eg_query.py, ghidra_server.ps1, 2026-11-05
+workspace: [`firewere\tools\`](../scripts/) (`*.py`) (script headers), firewere\build\varargs.tsv, arm_entries.txt, callgraph.json (size), 2026-11-07…2026-11-12
+workspace: firewere\symbols\verified.json (local only), symbols.json, modules.json, modules-arm926.json, symbols-arm926.json, tkernel\z50-svc.json, 2026-11-12
+workspace: [`firewere\docs\AI-NAVIGATION-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), TREE-MAP.md, TYPING-B1-RU.md, 2026-11-09
 repository: z50-open-gate (README, docs/lut-hooks, lut-from-zero, lutlab-app, log-and-screen, apps/lutlab/README), z50-apps-menu (docs/menu-data-model, qemu-menus, tools, wo-a1-early-label, roadmap), z50-firmware-re (tools/container/chain_rebuild.py), 2026-12-05

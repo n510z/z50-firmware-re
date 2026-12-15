@@ -71,6 +71,6 @@ Public License версии 3; текст лицензии — `LICENSE` в эт
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\z50-work\` — локальный клон
+- workspace: [`z50-work`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/z50-work) — локальный клон
   `nikon-fw-key-tool`;
 - даты файлов: 2026-11-05 (из `FILES.tsv`).

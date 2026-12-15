@@ -2,7 +2,7 @@
 
 [English version](result.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\mv10\evidence\camera\SAPP-FILELOG-R3-2026-11-17\RESULT-RU.md, 2026-11-17.
+> Архивный документ. Первоисточник: [`Z:\proshivka\mv10\evidence\camera\SAPP-FILELOG-R3-2026-11-17\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-FILELOG-R3-2026-11-17/RESULT-RU.md), 2026-11-17.
 
 Камера Z50 (кирпич после WN), запуск Playback + Menu + OK при вставке АКБ.
 Файлы на карте: SAPP.BIN sha256 66f89d0d…eb48, DIAGSTG.BIN 2a821591…ae48 (комплект `mv10/apps/out/sapp/filelog-r3`).

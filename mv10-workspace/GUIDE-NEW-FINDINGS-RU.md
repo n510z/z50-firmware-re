@@ -1,7 +1,7 @@
 # Z50: что нового дали внешние репозитории и что из этого применимо к нашей прошивке
 
 Дата: 2026-11-13. Образ: `emulator/firmware/extracted/z50-eg-stock.bin` (C2.60, база `0x10020000`).
-Источники — клоны в `mv10/sources/`, заметки агентов — `mv10/notes/`, проверки по образу — `mv10/evidence/`.
+Источники — клоны в [`mv10/sources/`](https://github.com/n510z/z50-open-gate/blob/main/collection/nikon-research-landscape/docs/sources-mirror-index.ru.md), заметки агентов — [`mv10/notes/`](notes/), проверки по образу — [`mv10/evidence/`](evidence/).
 Классы: **[S]** проверено по байтам образа Z50, **[И]** из внешнего репозитория/документа (указан),
 **[П]** оценка или предположение, не проверено. Что уже описано в проекте, здесь не повторяется —
 только ссылки (`emulator/docs/...`).
@@ -221,7 +221,7 @@ Control и творческие Picture Control (Dream, Denim, Bleach…) в в�
 ### 7.1 Что найдено в Z50 — [S]
 
 - Сервис `PictureControlService.c` (`0x101e6ddc`, 56 функций в `0x101e605e..0x101e77ac`, по атласу
-  `emulator/reports/eg-atlas`) и `SettingDataService_PictureControl.c`; названия творческих стилей
+  [`emulator/reports/eg-atlas`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/reports/eg-atlas)) и `SettingDataService_PictureControl.c`; названия творческих стилей
   (`DREAM`, `BLEACH`, `MELANCHOLIC`, `DENIM`, `CHARCOAL`, `GRAPHITE` в `0x103439e8..`, `Camera Dream` и
   т. п. в `0x119eb5d8..`), строка `Creative Picture Control` (функция `0x1047de30`), `D-LIGHTING`, `CLARITY`.
 - Сервис ссылается на **записи стилей** в образе `0x11384c1c..0x1138747c`: записи по 0xB0 байт

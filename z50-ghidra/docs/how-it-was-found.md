@@ -237,8 +237,8 @@ Sibling repository `z50-firmware-re`: [container-format](../../docs/container-fo
 
 ## Provenance
 
-workspace: emulator\docs\research\Z50-RECONSTRUCTION-BLUEPRINT-RU.md (reconstruction draft, sessions S0–S111), 2026-11
-workspace: emulator\docs\AGENTS.md (build chronology S0–S122), 2026-11
-workspace: firewere\docs\TYPING-B1-RU.md, [AI-NAVIGATION-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), TREE-MAP.md, [TKERNEL-Z50-SVC-MAP-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL-Z50-SVC-MAP-RU.md), 2026-11-09…2026-11-10
-workspace: emulator\tools\eg_atlas.py, eg_query.py; firewere\tools\repair_callgraph.py, gap_entries_scan.py, 2026-11
+workspace: [`emulator\docs\research\Z50-RECONSTRUCTION-BLUEPRINT-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/Z50-RECONSTRUCTION-BLUEPRINT-RU.md) (reconstruction draft, sessions S0–S111), 2026-11
+workspace: [`emulator\docs\AGENTS.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/AGENTS.md) (build chronology S0–S122), 2026-11
+workspace: [`firewere\docs\TYPING-B1-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TYPING-B1-RU.md), [AI-NAVIGATION-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), TREE-MAP.md, [TKERNEL-Z50-SVC-MAP-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL-Z50-SVC-MAP-RU.md), 2026-11-09…2026-11-10
+workspace: [`emulator\tools\eg_atlas.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/eg_atlas.py), eg_query.py; [`firewere\tools\repair_callgraph.py`](../scripts/repair_callgraph.py), gap_entries_scan.py, 2026-11
 repository: original text of this document — docs/methodology.md of the z50-firmware-re repository (moved here and extended), 2026-12-05

@@ -2,7 +2,7 @@
 
 [Русская версия](ghidra-server.ru.md)
 
-> Archival document. Original: Z:\proshivka\emulator\docs\research\GHIDRA-SERVER-RU.md, 2026-11-01.
+> Archival document. Original: [`Z:\proshivka\emulator\docs\research\GHIDRA-SERVER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/GHIDRA-SERVER-RU.md), 2026-11-01.
 
 2026-11-01, vast.ai server: AMD EPYC 7B12, 128 threads (2.25 GHz), ~500 GB RAM, Ubuntu 24.04.
 Analysed: stock C2.60 (`firmware/extracted/z50-eg-stock.bin`, sha `57e834fa…`).

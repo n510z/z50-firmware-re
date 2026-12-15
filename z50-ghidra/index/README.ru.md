@@ -40,4 +40,4 @@ python scripts/reexport_typed.py --threads 8        # Ghidra + import_ghidra.py 
 
 ## Первоисточники
 
-workspace: firewere\firmware\INDEX.csv (опубликованная копия индекса дерева); выгрузка EX MCU (%USERPROFILE%\z50-ghidra\out, прогон 2026-11-30)
+workspace: firewere\firmware\INDEX.csv (только локально) (опубликованная копия индекса дерева); выгрузка EX MCU (%USERPROFILE%\z50-ghidra\out, прогон 2026-11-30)

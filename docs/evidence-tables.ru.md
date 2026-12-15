@@ -218,7 +218,7 @@ SDK — это независимая опора для [tkernel-os.ru.md](tkern
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\mv10\evidence\` — оригиналы таблиц (ноябрь 2026);
-- workspace: `Z:\proshivka\mv10\tools\` — оригиналы скриптов;
-- workspace: `Z:\proshivka\mv10\socionext-docs\downloads\` — публичные PDF/HTML
+- workspace: [`mv10/evidence`](../mv10-workspace/evidence/) — оригиналы таблиц (ноябрь 2026);
+- workspace: [`mv10/tools`](../mv10-workspace/tools/) — оригиналы скриптов;
+- workspace: [Указатель документации Socionext](https://github.com/n510z/z50-open-gate/tree/main/collection/nikon-research-landscape/docs/socionext-docs) — публичные PDF/HTML
   (DTS MB86S70/73 из LKML, документы Socionext), использованные для сопоставления.

@@ -1,5 +1,28 @@
 # Реверс-инжиниринг прошивки Nikon Z50: контейнер, XOR-ключи, конвейер модулей, USB-отладка, T-Kernel
 
+<!-- quick-start -->
+## Проверка на ПК · Offline check
+
+| Русский | English |
+|---|---|
+| Запустите тесты контейнера на синтетических данных с Python 3.12 и NumPy. Ожидайте `Ran 18 tests` и `OK`. Камера и файл прошивки не нужны. | Run synthetic container tests with Python 3.12 and NumPy. Expect `Ran 18 tests` and `OK`. No camera or firmware file is required. |
+| Для анализа реального пакета понадобится свой файл Nikon. Для сборки XZ используйте [z50-sd-mods](https://github.com/n510z/z50-sd-mods). | Supply your own Nikon package for real data. Use [z50-sd-mods](https://github.com/n510z/z50-sd-mods) for the XZ build. |
+
+**PowerShell · из корня проекта / from the repository root**
+
+```powershell
+Set-Location tools/nikon-fw-key-tool
+py -3.12 -m pip install numpy
+py -3.12 -m unittest discover -s tests -p test_validation.py
+```
+
+**RU** · [Контейнер](docs/container-format.ru.md) · [Модули](docs/module-pipeline.ru.md) · [Ghidra](z50-ghidra/README.ru.md)
+
+**EN** · [Container](docs/container-format.md) · [Modules](docs/module-pipeline.md) · [Ghidra](z50-ghidra/README.md)
+
+[Опыты по теме / Related tests (reports in Russian)](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/README.ru.md) · [Все 12 серий / All 12 series](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/README.ru.md)
+<!-- /quick-start -->
+
 [English version](README.md)
 
 [Ghidra и индексы функций](z50-ghidra/README.ru.md)
@@ -179,19 +202,19 @@ DSC_nnnn), пока по кабелю шли FEE-чтения: съёмка и �
 
 Материалы собраны из локальной рабочей среды; ниже её исходные пути для сверки:
 
-- workspace: `Z:\proshivka\firewere\` — дерево декомпилята (`firmware\auto`, 47 тыс.
+- workspace: [Реконструкция EG](https://github.com/n510z/z50-firmware-reconstruction/blob/main/README.ru.md) — дерево декомпилята (`firmware\auto`, 47 тыс.
   файлов), карты символов, тулинг; `firmware\INDEX.csv` теперь лежит в z50-ghidra как
   [`index/INDEX.csv`](z50-ghidra/index/INDEX.csv).
-- workspace: `Z:\proshivka\z50-work\` — стоковые образы и инструмент пересборки цепочки;
+- workspace: [`z50-work`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/z50-work) — стоковые образы и инструмент пересборки цепочки;
   клон `nikon-fw-key-tool`.
-- workspace: `Z:\proshivka\zf-research\` — исследование прошивок-доноров (распакованные
+- workspace: [`zf-research`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/zf-research) — исследование прошивок-доноров (распакованные
   каталоги Z6/Z8/Z9, отчёты по этапам — оригиналы `docs/references/ZF-*`).
-- workspace: `Z:\proshivka\emulator\` — модель QEMU, движок отладочных сборок,
+- workspace: [`emulator`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16) — модель QEMU, движок отладочных сборок,
   исследовательские записки (`docs\research\` — оригинал `docs/references/PTP-DEBUGGER`);
-- workspace: `Z:\proshivka\mv10\` — таблицы-доказательства (`evidence\` — оригиналы
+- workspace: [`mv10`](mv10-workspace/) — таблицы-доказательства (`evidence\` — оригиналы
   [`evidence/`](evidence/)), скрипты их получения (`tools\` — оригиналы [`tools/evidence-tools/`](tools/evidence-tools/))
   и материалы Socionext (`socionext-docs\`) для сопоставлений (ноябрь 2026).
-- workspace: `Z:\proshivka\git\src\tools\` — USB-инструменты (оригиналы [`tools/usb/`](tools/usb/)),
+- workspace: [`git/src/tools`](tools/usb/) — USB-инструменты (оригиналы [`tools/usb/`](tools/usb/)),
   серверные рецепты Ghidra (теперь в z50-ghidra), исходники NKA-приложений.
 
 ## Обновление 16.12.2026

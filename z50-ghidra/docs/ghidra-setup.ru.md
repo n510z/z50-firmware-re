@@ -226,7 +226,7 @@ ARM926 по формуле `link = addr − 0x119ec030 + 0xc1000000`; ARM-вхо
 
 ## Первоисточники
 
-workspace: C:\tmp\z50-ghidra\ (fetch.ps1, fetch.log, run.bat, headless.log, jdk\release, ghidra\Ghidra\application.properties), 2026-11-30
-workspace: firewere\tools\reexport_typed.py, firewere\tools\ghidra-server\Z50ParamIdOn.java, firewere\docs\TYPING-B1-RU.md, 2026-11-07…2026-11-11
-workspace: firewere\tools\arm926\run_arm926_ghidra.cmd, firewere\tools\arm926\prep_arm926.py, 2026-11-09
-workspace: git\src\tools\ghidra-server\run.sh, emulator\docs\research\GHIDRA-SERVER-RU.md, 2026-11-01
+workspace: C:\tmp\z50-ghidra\ (только локально) (fetch.ps1, fetch.log, run.bat, headless.log, jdk\release, ghidra\Ghidra\application.properties), 2026-11-30
+workspace: [`firewere\tools\reexport_typed.py`](../scripts/reexport_typed.py), [`firewere\tools\ghidra-server\Z50ParamIdOn.java`](../scripts/local/Z50ParamIdOn.java), [`firewere\docs\TYPING-B1-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TYPING-B1-RU.md), 2026-11-07…2026-11-11
+workspace: [`firewere\tools\arm926\run_arm926_ghidra.cmd`](../scripts/local/run_arm926_ghidra.cmd), [`firewere\tools\arm926\prep_arm926.py`](../scripts/local/prep_arm926.py), 2026-11-09
+workspace: [`git\src\tools\ghidra-server\run.sh`](../scripts/server/run.sh), [`emulator\docs\research\GHIDRA-SERVER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/GHIDRA-SERVER-RU.md), 2026-11-01

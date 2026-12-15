@@ -2,7 +2,7 @@
 
 [English version](result.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R4-2026-11-17\RESULT-RU.md, 2026-11-17.
+> Архивный документ. Первоисточник: [`Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R4-2026-11-17\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-RESUME-R4-2026-11-17/RESULT-RU.md), 2026-11-17.
 
 SAPP.BIN db572a52…, DIAGSTG.BIN df3cda42… (mv10/apps/out/sapp/resume-r4).
 Диод (со слов): 1–6, затем «8» (вероятно, одиночная + 7), затем диод погас; экрана нет более минуты.

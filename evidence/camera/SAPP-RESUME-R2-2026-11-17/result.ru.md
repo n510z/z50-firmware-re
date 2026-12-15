@@ -2,7 +2,7 @@
 
 [English version](result.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R2-2026-11-17\RESULT-RU.md, 2026-11-17.
+> Архивный документ. Первоисточник: [`Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R2-2026-11-17\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-RESUME-R2-2026-11-17/RESULT-RU.md), 2026-11-17.
 
 SAPP.BIN 7df0ff78…, DIAGSTG.BIN 2297fa3c… (mv10/apps/out/sapp/resume-r2).
 Диод (со слов): группы 1–6, затем горит.

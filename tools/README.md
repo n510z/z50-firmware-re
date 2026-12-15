@@ -121,19 +121,19 @@ file table and usage —
 
 ## Provenance
 
-- workspace: `Z:\proshivka\git\src\tools\z50_usb\` — the originals of [`tools/usb/`](usb/)
+- workspace: [`git/src/tools/z50_usb`](usb/) — the originals of [`tools/usb/`](usb/)
   (2026-11-02 onwards);
-- workspace: `Z:\proshivka\zf-research\` — the working copies of the donor scripts and
+- workspace: [`zf-research`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/zf-research) — the working copies of the donor scripts and
   their results (`analysis.json`, `codec-marker-comparison.json`, 2026-11-12);
-- workspace: `Z:\proshivka\emulator\tools\` — the builders invoked by
+- workspace: [`emulator/tools`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools) — the builders invoked by
   `chain_rebuild.py` (the S78–S101 chain, November 2026);
-- workspace: `Z:\proshivka\mv10\tools\` — the originals of [`tools/evidence-tools/`](evidence-tools/)
+- workspace: [`mv10/tools`](../mv10-workspace/tools/) — the originals of [`tools/evidence-tools/`](evidence-tools/)
   (November 2026);
 - workspace: the S147–S156/SAPP build series of the workspace — the originals
   of [`tools/fwpatch/`](fwpatch/) (2026-11-15…18);
-- workspace: `Z:\proshivka\zf-research\` — the originals of
+- workspace: [`zf-research`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/zf-research) — the originals of
   [`tools/zf-research/`](zf-research/) (2026-11-12…13);
-- workspace: `Z:\proshivka\z50-work\` — the `nikon-fw-key-tool` clone whose
+- workspace: [`z50-work`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/z50-work) — the `nikon-fw-key-tool` clone whose
   working copies make up [`tools/nikon-fw-key-tool/`](nikon-fw-key-tool/) (2026-11-05);
 - workspace: the SAPPSTP/EXEMU/fwupd series of the workspace — the originals
   of [`tools/research-scripts/`](research-scripts/) (2026-11-17…20).

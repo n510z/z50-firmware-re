@@ -46,4 +46,4 @@
 - Субагент эмулятора: виртуальное время для прогонов, исправления модели ресайзера, порт кодера из qemu-expeed,
   живой вид; итог будет в док 26.
 - Субагент сборки S150 (рецепт в прошивке, стенды Unicorn, без прошивки камеры); итог будет в док 27.
-- Перенос старого эмулятора с рабочего стола на `Z:\proshivka\from-c-desktop\`; отчёт `MIGRATION-REPORT-RU.md`.
+- Перенос старого эмулятора с рабочего стола на [`Z:\proshivka\from-c-desktop\`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/from-c-desktop); отчёт `MIGRATION-REPORT-RU.md`.

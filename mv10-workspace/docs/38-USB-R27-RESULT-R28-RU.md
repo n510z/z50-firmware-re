@@ -22,7 +22,7 @@ Linux не оставил ни ранних меток, ни журнала. Э�
 
 ## Исправление и следующий эксперимент
 
-В build_sapp_linux.py добавлен --eg-domain-only. Комплект `линукс/out/linux-r28/`.
+В build_sapp_linux.py добавлен --eg-domain-only. Комплект [`линукс/out/linux-r28/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/linux-r28).
 Сохранены PLL и доменная последовательность из EG; исключены GPIO replay, общие клоки,
 mailbox. Дополнительная отметка B2 перед доменом. Ядро/DTB не менялись относительно r27.
 Подробные команды, критерии и проверки — в README-RU.md комплекта.

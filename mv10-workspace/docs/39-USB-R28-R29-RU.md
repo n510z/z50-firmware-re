@@ -4,7 +4,7 @@
 
 ## r28: измерения
 
-`линукс/out/camera-runs/run28-20261122-150326/` содержит оригинальные журналы,
+[`линукс/out/camera-runs/run28-20261122-150326/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/camera-runs/run28-20261122-150326) содержит оригинальные журналы,
 Z50REPORT.TXT, KERNLOG.TXT, ANALYSIS-RU.md и stock-diff.txt.
 Linux запустился, домен 0x04281028 изменён 0x310041DE -> 0x310041D0,
 задержка 0x12D7 тиков, таймаута нет. Проверенная доменная последовательность недостаточна.
@@ -50,7 +50,7 @@ GEVNTADR=0, EP-параметры=0, события=0. Windows сообщает 
 
 ## Проверки и воспроизводимость
 
-Основной файл: `линукс/kernel/src/arch/arm/mach-milbeaut/z50-stages.c`, прежний
+Основной файл: [`линукс/kernel/src/arch/arm/mach-milbeaut/z50-stages.c`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/kernel/src/arch/arm/mach-milbeaut/z50-stages.c), прежний
 сохранён как z50-stages.c.r28.bak. Сборка: `линукс/buildenv/work/share/r29.sh`.
 Тест `r29_mmio_test.c` содержит функцию, извлечённую из фактического исходника, и модель
 MMIO. Прошёл с gcc: сохранение CKCTL/PHY, запрет посторонних MMIO-записей,

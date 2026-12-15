@@ -2,7 +2,7 @@
 
 [English version](result.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R5-2026-11-18\RESULT-RU.md, 2026-11-18.
+> Архивный документ. Первоисточник: [`Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R5-2026-11-18\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-RESUME-R5-2026-11-18/RESULT-RU.md), 2026-11-18.
 
 SAPP.BIN 5bdefc7e…, DIAGSTG.BIN 12555faf… (mv10/apps/out/sapp/resume-r5).
 Диод (со слов): 1–6, 1, 7, затем погас; экрана нет; по USB камера не определяется.

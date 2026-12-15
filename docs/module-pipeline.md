@@ -56,7 +56,7 @@ S78–S101 chain):
    records unchanged + 3 new + terminator; the edit is a single word at `0x10328598`).
 5. Recompute the module CRC and package CRC, assemble the container package.
 
-The builders are `build_*.py` in the workspace (`emulator/tools/`, outside this repo);
+The builders are `build_*.py` in the workspace ([`emulator/tools/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator/tools), outside this repo);
 finished builds land in `output/…/EG1630U*.BIN`. `tools/container/chain_rebuild.py`
 rebuilds the S78–S101 chain in order and stops at the first failure — the chain is
 sequential.
@@ -71,7 +71,7 @@ byte-exact selftest repack
       → camera: one SD card, short session, log over USB
 ```
 
-- `photo_safety_probe.py` (workspace `emulator/`) records: only the declared bytes
+- `photo_safety_probe.py` (workspace [`emulator/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16)) records: only the declared bytes
   changed, the photo path is untouched.
 - QEMU success ≠ camera; CRC ≠ signature; "it flashed" ≠ "it works".
 

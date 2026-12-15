@@ -52,7 +52,7 @@ python3 repack_firmware.py --key key.json [--sig sig.json] \
    без изменений + 3 свои + терминатор; правка `0x10328598`).
 5. Пересчитать CRC модуля и пакета, собрать пакет контейнера.
 
-Строители — `build_*.py` в рабочей среде (`emulator/tools/`, за пределами этого репо);
+Строители — `build_*.py` в рабочей среде ([`emulator/tools/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator/tools), за пределами этого репо);
 готовые сборки — `output/…/EG1630U*.BIN`. Цепочку S78–S101 пересобирает
 `tools/container/chain_rebuild.py` (он просто вызывает строители по порядку и
 останавливается на первой ошибке — цепочка последовательная).
@@ -67,7 +67,7 @@ python3 repack_firmware.py --key key.json [--sig sig.json] \
       → камера: одна флешка, короткая сессия, лог по USB
 ```
 
-- `photo_safety_probe.py` (в рабочей среде `emulator/`) фиксирует: изменённые байты —
+- `photo_safety_probe.py` (в рабочей среде [`emulator/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16)) фиксирует: изменённые байты —
   только заявленные, фото-путь не затронут.
 - QEMU-успех ≠ камера; CRC ≠ подпись; «прошилось» ≠ «работает».
 

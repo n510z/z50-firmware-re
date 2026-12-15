@@ -30,7 +30,7 @@ Thumb), таблица релокаций (смещения 32-битных сл
 - `arm-none-eabi-gcc`, Thumb, `-nostdlib`, линковка с адреса 0.
 - Нет libc, нет деления 64-битных чисел, нет плавающей точки через libgcc.
 - В `emulator`: `tools/build_nka.py <имя> --output <файл>`, приложение — строка в словаре `APPS`.
-- В `mv10/apps`: `python build_nes146.py` → `out/nesNNN/SNAKE.NKA`; код для ARM926 — `python -B build_hidh148.py`.
+- В [`mv10/apps`](../apps/): `python build_nes146.py` → `out/nesNNN/SNAKE.NKA`; код для ARM926 — `python -B build_hidh148.py`.
 
 ### 2.3 Что даёт загрузчик (`app_api_t`, версия 1)
 
@@ -55,8 +55,8 @@ Thumb), таблица релокаций (смещения 32-битных сл
 | `exclusive.h` | `ui_suspend`, `ui_resume` |
 | [`bt/btpad.h`](../apps/nes146/nes/bt/btpad.h), [`bt/padmap.h`](../apps/nes146/nes/bt/padmap.h) | Bluetooth-геймпад |
 
-Общие заголовки лежат в `emulator/tools/nka/`. В `mv10/apps/nes146/nes/` — только исходники NES и папка `bt/`;
-сборка `mv10/apps` берёт `z50.h` и остальные из `emulator/tools/nka/`, поэтому без папки `emulator` она не соберётся.
+Общие заголовки лежат в [`emulator/tools/nka/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools/nka). В [`mv10/apps/nes146/nes/`](../apps/nes146/nes/) — только исходники NES и папка `bt/`;
+сборка [`mv10/apps`](../apps/) берёт `z50.h` и остальные из [`emulator/tools/nka/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools/nka), поэтому без папки `emulator` она не соберётся.
 
 ### 2.5 Экран
 

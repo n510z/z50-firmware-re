@@ -2,7 +2,7 @@
 
 [Русская версия](result.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R4-2026-11-17\RESULT-RU.md, 2026-11-17.
+> Archival document. Original: [`Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R4-2026-11-17\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-RESUME-R4-2026-11-17/RESULT-RU.md), 2026-11-17.
 
 SAPP.BIN db572a52…, DIAGSTG.BIN df3cda42… (mv10/apps/out/sapp/resume-r4).
 LED (by verbal report): 1–6, then "8" (most likely a single one + 7), then the LED went out; no display for more than a minute.

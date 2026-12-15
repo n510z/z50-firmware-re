@@ -2,7 +2,7 @@
 
 [Русская версия](typing-b1.ru.md)
 
-> Archival document. Original: Z:\proshivka\firewere\docs\TYPING-B1-RU.md, 2026-11-09.
+> Archival document. Original: [`Z:\proshivka\firewere\docs\TYPING-B1-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TYPING-B1-RU.md), 2026-11-09.
 > The `tools/<name>.py` paths in the text are the `scripts/<name>.py` scripts of this repository;
 > `tools/ghidra-server/` and `tools/arm926/` are `scripts/local/` here.
 

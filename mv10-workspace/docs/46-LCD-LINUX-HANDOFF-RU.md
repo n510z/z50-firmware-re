@@ -14,19 +14,19 @@
   при включении → SAPP-загрузчик → Linux r48 с карты (ZIMAGE, Z50.DTB, INITRD.GZ в корне). Стоковая
   прошивка в этом режиме **не запускается вообще**: ни её драйверы, ни общение с микроконтроллером питания (MCU).
 - **USB-консоль** (Linux r48, CDC ACM, на ПК COM3) [К]: команды `peek ADDR [N≤1024]`, `poke ADDR VAL`,
-  `write FILE TEXT`, `cat`, `ls`, `dmesg`, `reboot` (исходник `линукс/debugshell_linux.go`). peek/poke идут через
+  `write FILE TEXT`, `cat`, `ls`, `dmesg`, `reboot` (исходник [`линукс/debugshell_linux.go`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/debugshell_linux.go)). peek/poke идут через
   /dev/mem в дочернем процессе. Внешний abort убивает только дочерний процесс, но **зависание шины (stall)
   вешает всю систему**: так было при чтении блока HDMI 0x2016C000 без такта.
 - **Скрипт на ПК**: `z50-cmds.ps1 -Port COM3 -Log файл -Wait 3 @команды` (плоский массив через splatting,
   ~0,35 с на команду). Хранится в scratchpad сессии (`…\scratchpad\lcd\`). Там же `make_replay.py`,
   `diff_pages.py`, `power_probe.py`, `pin_bp_probe.py`, `i2c_probe.py`.
 - **Приложения на стоке**: загрузчик NKA запускает `A:\SNAKE.NKA` из меню Apps стоковой прошивки.
-  Эксклюзивный режим (`emulator/tools/nka/exclusive.h`: `ui_suspend`/`ui_resume`) приостанавливает задачи
-  интерфейса камеры, тогда кнопки не проваливаются в меню. Тестовый стенд Unicorn: `emulator/emulator/test_apps_s140.py`.
+  Эксклюзивный режим ([`emulator/tools/nka/exclusive.h`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/nka/exclusive.h): `ui_suspend`/`ui_resume`) приостанавливает задачи
+  интерфейса камеры, тогда кнопки не проваливаются в меню. Тестовый стенд Unicorn: [`emulator/emulator/test_apps_s140.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/test_apps_s140.py).
 - **QEMU** доходит до включения ЖК только с `--lens-ack --calibration-nor --paired-tg` (~70 с). Python:
   `%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`,
   PYTHONPATH `%USERPROFILE%\Desktop\emulator\python-libs;Z:\proshivka\emulator\emulator;Z:\proshivka\emulator\tools`.
-- **Журналы опытов**: `линукс/usbtrace/runs/lcd-probe-20261123/` (NN-*.log, replay-*.txt, emu-*.json*,
+- **Журналы опытов**: [`линукс/usbtrace/runs/lcd-probe-20261123/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/usbtrace/runs/lcd-probe-20261123) (NN-*.log, replay-*.txt, emu-*.json*,
   stock-lcdsnap/, stock-paneltest*/).
 
 ## 2. Подсветка — РАБОТАЕТ [К]
@@ -96,9 +96,9 @@
 
 ## 5. Опыты на стоке
 
-- **PANELTEST 1** (`mv10/apps/paneltest`) [К]: читает калибровку и гамму, потом сбрасывает p1 b6 и шлёт 169 слов
+- **PANELTEST 1** ([`mv10/apps/paneltest`](../apps/paneltest/)) [К]: читает калибровку и гамму, потом сбрасывает p1 b6 и шлёт 169 слов
   «как Linux» (CS + EN + слово). Экран стока продолжил работать → **наш способ отправки панель принимает**.
-- **PANELTEST 2** (`mv10/apps/paneltest2`, эксклюзивный) [К]: 11 накопительных шагов, делающих сток «как Linux».
+- **PANELTEST 2** ([`mv10/apps/paneltest2`](../apps/paneltest2/), эксклюзивный) [К]: 11 накопительных шагов, делающих сток «как Linux».
   После каждого шага панель сбрасывается и заново получает слова. Итог второго прогона: **все 11 шагов пройдены,
   картинка осталась**; на каждом шаге экран гаснет ~1 с и возвращается (сброс + инициализация работают каждый раз).
   Шаги: контроль; p1 b6 в 0 на 3 с; p7 b13 в 0 на 3 с; 0x04280074 = A4; 0x04281028 |= 0xC0; такты 0x3C b1/4/6;
@@ -171,10 +171,10 @@ p1 b0 / p10 b13; такты `0x04281240 0x000B000F`; стоковые запис
 ## 11. Файлы
 
 - Память проекта: `%USERPROFILE%\.claude\projects\Z--proshivka\memory\z50-linux-lcd-bringup.md` (полная хронология).
-- Опыты: `линукс/usbtrace/runs/lcd-probe-20261123/` — replay-6/7/9/10, логи 32–63, `52-diff.txt`,
+- Опыты: [`линукс/usbtrace/runs/lcd-probe-20261123/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/usbtrace/runs/lcd-probe-20261123) — replay-6/7/9/10, логи 32–63, `52-diff.txt`,
   `emu-lcd-sequence.txt`, `emu-pin-calls.jsonl`, `emu-power-i2c*.jsonl`, `stock-lcdsnap/LCDSNAP.TXT`,
   `stock-paneltest-PANELTST.TXT`, `stock-paneltest2/PANELT2.TXT`.
-- Приложения: `mv10/apps/lcdsnap`, `mv10/apps/paneltest`, `mv10/apps/paneltest2` (исходники, тесты Unicorn, README-RU).
+- Приложения: [`mv10/apps/lcdsnap`](../apps/lcdsnap/), [`mv10/apps/paneltest`](../apps/paneltest/), [`mv10/apps/paneltest2`](../apps/paneltest2/) (исходники, тесты Unicorn, README-RU).
 - Стоковый снимок включённого экрана в режиме ПК: `линукс/out/debug-s70l/dump-1/` (для ЖК лучше LCDSNAP —
   обычный режим).
 - Декомпиляция: `firewere/firmware/auto/services/display/` (FUN_10371648, FUN_1037104A, FUN_10370FEC),

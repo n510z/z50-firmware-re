@@ -165,6 +165,6 @@ DIFF_SEEDS=400 python3 diffexec.py z50-eg-stock.bin work/export/functions.jsonl 
 
 ## Первоисточники
 
-workspace: git\src\tools\ghidra-server\run.sh, all.sh, status_server.py, ghidra_url.py, make_entries.py, match.py, diffexec.py, Z50FullSeed.java, Z50FullExport.java, Z50MmioFlow.java, 2026-11-05
-workspace: emulator\tools\ghidra_server.ps1; emulator\docs\research\GHIDRA-SERVER-RU.md, 2026-11-01
-workspace: emulator\docs\server-research\diffexec-all.jsonl, mmio_flow.jsonl, match\z50-z30.summary.json, match\z50-z6.summary.json, match\z50-z7.summary.json, 2026-11-05
+workspace: [`git\src\tools\ghidra-server\run.sh`](../scripts/server/run.sh), all.sh, status_server.py, ghidra_url.py, make_entries.py, match.py, diffexec.py, Z50FullSeed.java, Z50FullExport.java, Z50MmioFlow.java, 2026-11-05
+workspace: [`emulator\tools\ghidra_server.ps1`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/ghidra_server.ps1); [`emulator\docs\research\GHIDRA-SERVER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/GHIDRA-SERVER-RU.md), 2026-11-01
+workspace: [`emulator\docs\server-research\diffexec-all.jsonl`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/server-research/diffexec-all.jsonl), mmio_flow.jsonl, match\z50-z30.summary.json, match\z50-z6.summary.json, match\z50-z7.summary.json, 2026-11-05

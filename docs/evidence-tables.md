@@ -221,8 +221,8 @@ decrypted EG image (how to obtain one — [xor-and-keys.md](xor-and-keys.md)).
 
 ## Provenance
 
-- workspace: `Z:\proshivka\mv10\evidence\` — the originals of the tables
+- workspace: [`mv10/evidence`](../mv10-workspace/evidence/) — the originals of the tables
   (November 2026);
-- workspace: `Z:\proshivka\mv10\tools\` — the originals of the scripts;
-- workspace: `Z:\proshivka\mv10\socionext-docs\downloads\` — the public PDFs/HTML
+- workspace: [`mv10/tools`](../mv10-workspace/tools/) — the originals of the scripts;
+- workspace: [Socionext documentation index](https://github.com/n510z/z50-open-gate/tree/main/collection/nikon-research-landscape/docs/socionext-docs) — the public PDFs/HTML
   (the MB86S70/73 DTS from LKML, Socionext documents) used for the comparison.

@@ -232,8 +232,8 @@ peek/poke/call под видеогейтом, а отладочные сборк
 
 ## Первоисточники
 
-workspace: emulator\docs\research\Z50-RECONSTRUCTION-BLUEPRINT-RU.md (черновик реконструкции, сессии S0–S111), 2026-11
-workspace: emulator\docs\AGENTS.md (хронология сборок S0–S122), 2026-11
-workspace: firewere\docs\TYPING-B1-RU.md, [AI-NAVIGATION-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), TREE-MAP.md, [TKERNEL-Z50-SVC-MAP-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL-Z50-SVC-MAP-RU.md), 2026-11-09…2026-11-10
-workspace: emulator\tools\eg_atlas.py, eg_query.py; firewere\tools\repair_callgraph.py, gap_entries_scan.py, 2026-11
+workspace: [`emulator\docs\research\Z50-RECONSTRUCTION-BLUEPRINT-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/Z50-RECONSTRUCTION-BLUEPRINT-RU.md) (черновик реконструкции, сессии S0–S111), 2026-11
+workspace: [`emulator\docs\AGENTS.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/AGENTS.md) (хронология сборок S0–S122), 2026-11
+workspace: [`firewere\docs\TYPING-B1-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TYPING-B1-RU.md), [AI-NAVIGATION-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), TREE-MAP.md, [TKERNEL-Z50-SVC-MAP-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TKERNEL-Z50-SVC-MAP-RU.md), 2026-11-09…2026-11-10
+workspace: [`emulator\tools\eg_atlas.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/eg_atlas.py), eg_query.py; [`firewere\tools\repair_callgraph.py`](../scripts/repair_callgraph.py), gap_entries_scan.py, 2026-11
 repository: исходный текст этого документа — docs/methodology.ru.md репозитория z50-firmware-re (перенесён сюда и дополнен), 2026-12-05

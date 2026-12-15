@@ -29,7 +29,7 @@
 
 ## 3. Стоковые страницы USB-блока против Linux (S70L pg-dump6 при живом USB vs r43 pgdump)
 
-Скрипт: `линукс/usbtrace/tools/cmp_stock_pages.py` (там же `egdis.py`, `egcallers.py`, `egwords.py` — дизасм,
+Скрипт: [`линукс/usbtrace/tools/cmp_stock_pages.py`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/usbtrace/tools/cmp_stock_pages.py) (там же `egdis.py`, `egcallers.py`, `egwords.py` — дизасм,
 вызывающие, слова образа EG1630WI). Блок USB совпадает почти полностью:
 - 0x2AA20000 (glue) — одно отличие: **0x2AA20800 = 0 у стока, 2 у Linux** (в начале r43 тоже 0, потом становится 2;
   ядро туда не пишет);
@@ -41,7 +41,7 @@
 
 ## 4. USBTRACE4 (EG1630XX) — прямой поиск момента оживления у стока
 
-Папка `линукс/usbtrace` ([`README-USBTRACE4-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/usbtrace/README-USBTRACE4-RU.md), `CURRENT-USBTRACE4.txt`). Коротко:
+Папка [`линукс/usbtrace`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/usbtrace) ([`README-USBTRACE4-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/usbtrace/README-USBTRACE4-RU.md), `CURRENT-USBTRACE4.txt`). Коротко:
 - USBTRACE3 + 5 перехватов: 11 старт модуля/шлюз 0x103303c2, 12 включение USB 0x1033175e, 13 обработчик IRQ 237
   0x10330308 (кабель), 14 диспетчер событий 0x1036a164, 15 путь к init 0x1036aed8;
 - на каждом вызове хуков 2–15 (≈30 тыс. за сеанс) — тест записи GEVNTADR (старое значение сразу возвращается;
@@ -58,7 +58,7 @@
 
 ## 5. r44 (Linux) — матрица оставшихся кандидатов в одном прогоне
 
-`линукс/out/linux-r44` (README-RU.txt). z50-stages.c sha256 `4f02e492443b11b0a5860abe44bda1627be61541e7b7cf8478087fcf3d3a0395`
+[`линукс/out/linux-r44`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/linux-r44) (README-RU.txt). z50-stages.c sha256 `4f02e492443b11b0a5860abe44bda1627be61541e7b7cf8478087fcf3d3a0395`
 (копия r43 рядом: `z50-stages.c.r43`). До передачи контроллера драйверу, по одному шагу, после каждого — два
 независимых теста (GEVNTADR и SRAM 0x2AA10040), остановка на первом успехе с сохранением состояния:
 GDB-порт + дампы страниц → RAM_PD 0x58 биты 19/22/23/24/30, 0x5C бит 0 → домен 0x04281028 биты 6/7 (как EG
@@ -83,7 +83,7 @@ GDB-порт + дампы страниц → RAM_PD 0x58 биты 19/22/23/24/30
 
 С `--calibration-nor --paired-tg --sd-image` (новый флаг `boot_health.py --paired-tg`) питание впервые доходит до
 состояния 4, все этапы загрузки пройдены. Маска запрета записи (0x1034fb54 = PTP 0xD0A4) стала 0x4000 — ровно как
-живое чтение на камере в режиме видео. Кнопка REC (`emulator/rec_ui_probe.py`) запись пока не запускает: значок REC
+живое чтение на камере в режиме видео. Кнопка REC ([`emulator/rec_ui_probe.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/rec_ui_probe.py)) запись пока не запускает: значок REC
 перечёркнут, время «--m--s», мигает «Err». Подробно: [`emulator/S167-STATUS-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/S167-STATUS-RU.md).
 
 ## 8. Результаты на камере (23.11.2026) и r45
@@ -111,7 +111,7 @@ Linux 0x0f0f0002. Значит, переключатель — не регист
 отличие страниц сток/Linux (0x34 против 0x3C), отмеченное в §2. Стоп USB (0x10331c2a) делает обратное: 0x2B100004 = 1,
 0x10332850(1).
 
-**r45** (`линукс/out/linux-r45`, ZIMAGE f009e278…, z50-stages.c 98163ccd…, сессия `sapp/session-2026-11-23-r45`,
+**r45** ([`линукс/out/linux-r45`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/linux-r45), ZIMAGE f009e278…, z50-stages.c 98163ccd…, сессия `sapp/session-2026-11-23-r45`,
 тест загрузчика `sapp/test_r45_stocknopd.py` 2/2): r44 с матрицей r44 выключенной по умолчанию + после записей питания
 `0x2B000004 &= ~BIT(3)` и тест «r45 result: GEVNTADR …, SRAM 0x2aa10040 …».
 
@@ -130,7 +130,7 @@ Windows). DALEPENA 0x2f, DEPCMD: ep0 StartTransfer 0xa0a60000, ep1out UpdateTran
 0x50 (связь упала), отметки alive прекратились — ядро встало. Где именно (IN, OUT, адрес буфера, шторм прерываний) —
 не установлено.
 
-**r46** (`линукс/out/linux-r46`, ZIMAGE f7957b7d…, z50-stages.c 67cfc030…, сессия `sapp/session-2026-11-23-r46`):
+**r46** ([`линукс/out/linux-r46`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/linux-r46), ZIMAGE f7957b7d…, z50-stages.c 67cfc030…, сессия `sapp/session-2026-11-23-r46`):
 r45 + патч `dwc3-z50-r46.py` к drivers/usb/dwc3/gadget.c (строки `z50: r46 event/queue/done`: каждое событие, постановка
 запроса с физическим адресом буфера, завершение со статусом; первые 600, дальше каждая 50-я) + монитор до 600 с с
 DALEPENA/DEPCMD ep0–ep1 (печать при изменении счётчика IRQ/PHY или раз в 10 с, чтобы кольцо KERNLOG не затёрло начало).
@@ -150,7 +150,7 @@ DALEPENA/DEPCMD ep0–ep1 (печать при изменении счётчик
 На этом контроллере после STALL (dwc3_ep0_stall_and_restart) ep0 не восстанавливается. Почему STALL не срабатывает,
 пока не установлено (r47 пишет результат SetStall).
 
-**r47** (`линукс/out/linux-r47`, ZIMAGE bbfcf93c…, сессия `sapp/session-2026-11-23-r47`, патч `usb-z50-r47.py`):
+**r47** ([`линукс/out/linux-r47`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/linux-r47), ZIMAGE bbfcf93c…, сессия `sapp/session-2026-11-23-r47`, патч `usb-z50-r47.py`):
 r46 + `value = 0` для SEND_BREAK (ответ ACK) + журнал `z50: r47 setup <type> <req> <value> <index> <len> -> ret` и
 `z50: r47 ep0 STALL, SetStall <ret>, DEPCMD0 …`.
 
@@ -166,7 +166,7 @@ ep1out/ep1in = 0x808 (End Transfer + CmdIOC, CmdAct снят, статус 0) �
 выполняет End Transfer, но EPCMDCMPLT не генерирует.** (Заметка: печать SETUP в r47 для запросов с данными показывает
 мусор — ep0_trb к метке out уже перезаписан TRB данных; запросы без данных напечатаны верно.)
 
-**r48** (`линукс/out/linux-r48`, ZIMAGE 523a4b14…, сессия `sapp/session-2026-11-23-r48`, патч `dwc3-z50-r48.py`):
+**r48** ([`линукс/out/linux-r48`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/linux-r48), ZIMAGE 523a4b14…, сессия `sapp/session-2026-11-23-r48`, патч `dwc3-z50-r48.py`):
 после каждого End Transfer с CmdIOC через 2 мс work item под `dwc->lock` вызывает штатный
 `dwc3_gadget_endpoint_command_complete()` с синтезированным EPCMDCMPLT (строка `z50: r48 End Transfer complete
 (synthesized)`).

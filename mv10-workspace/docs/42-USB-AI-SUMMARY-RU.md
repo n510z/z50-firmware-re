@@ -18,7 +18,7 @@
   Скрипт релиза `work/share/rNN.sh`, комплект — `sapp/build_sapp_linux.py <bundle> out/linux-rNN --eg-stocknopd`.
   ВНИМАНИЕ: release.py в ВМ теряет bootargs r29c — в каждый комплект копировать DTB от r40
   (`sapp/session-2026-11-23-r43/fix_bundle_dtb_r43.py`).
-- Главный файл bring-up: `линукс/kernel/src/arch/arm/mach-milbeaut/z50-stages.c` (копии `.r40 … .r42` рядом).
+- Главный файл bring-up: [`линукс/kernel/src/arch/arm/mach-milbeaut/z50-stages.c`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/kernel/src/arch/arm/mach-milbeaut/z50-stages.c) (копии `.r40 … .r42` рядом).
   Патчи dwc3: `buildenv/work/share/dwc3-z50.py` (раскладка EP + цикл записи адреса), `dwc3-z50-r43.py`.
 - Прошивка камеры сейчас: EG1630XW (USBTRACE3, журнал в ОЗУ), откат — `E:\rollback-WI\EG1630WI.BIN`.
   Linux от прошивки не зависит.
@@ -39,14 +39,14 @@ GEVNTCOUNT всегда 0, прерываний 0. Без адреса собы�
 
 ## 2. Доказанные факты
 
-1. **Сток без кабеля выглядит как SAPP** (USBCLK 1, `линукс/out/camera-runs/usbclk-20261122-191628`):
+1. **Сток без кабеля выглядит как SAPP** (USBCLK 1, [`линукс/out/camera-runs/usbclk-20261122-191628`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/camera-runs/usbclk-20261122-191628)):
    GEVNTADR 0, окно 0, GDBGBMU 0, glue 0x408, PHY 0x2AA31080 = 0/0x74CD. Запись адреса там не проверялась.
 2. **Сток с поднятым USB** (USBCLK 2, `usbclk3-20261122-193925`): GEVNTADR = 0xC95C8C00 держит, GDBGBMU 0x20300000,
    окно живое, glue 0x403, PHY 0x1026/1, 0x2AA31108 = 0x40.
 3. **Между «без кабеля» и «USB поднят» у стока не меняется ни одно читаемое слово 0x042xxxxx** (клоки 0x04281038–4C,
    домены 0x04281020–30, RAM_PD 0x58/5C, CLKSTOP 0x04280024–88, пины 0x04281000–1C, мейлбокс 0x04287000, 0x0426A000,
    0x04264000, 0x04251000). Меняются только регистры USB-блока (DWC3, glue, PHY).
-4. **USBTRACE2/3** (перехваты в прошивке, `линукс/usbtrace/camera-runs/`): на входе в инициализацию ядра USB
+4. **USBTRACE2/3** (перехваты в прошивке, [`линукс/usbtrace/camera-runs/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/usbtrace/camera-runs)): на входе в инициализацию ядра USB
    (хук 6 = 0x10369890) GEVNTADR читается почти одинаковым мусором в разных включениях (0x58e21678 / 0x58f21678),
    то есть SRAM уже запитана. Между подключением кабеля и хуком 6 нет ни одного нового запроса через
    0x101d9250/9288 (клоки), 0x101d9444/94f8 (домены), 0x101d95d2 (RAM_PD). Сама инициализация:
@@ -135,7 +135,7 @@ GEVNTCOUNT всегда 0, прерываний 0. Без адреса собы�
    [`mv10/docs/40-SONY-ZVE10-USB-REPOS-RU.md`](40-SONY-ZVE10-USB-REPOS-RU.md)): USB30DRD_ACLK, IPRESET2 биты 9/10, TXVREFTUNE, ADPADDR/ADPDATA.
    Найти на Z50 точные эквиваленты именно ACLK шины (не путать с клоками ядра), в т.ч. в NIC/GPV.
 7. Дешёвая проверка на камере, если понадобится: приложение NKA в стоке без кабеля пишет GEVNTADR и читает обратно
-   (покажет, «мёртв ли BMU у стока до кабеля» по записи, а не по чтению). Шаблон — `линукс/sapp/session-2026-11-22/usbclk.c`
+   (покажет, «мёртв ли BMU у стока до кабеля» по записи, а не по чтению). Шаблон — [`линукс/sapp/session-2026-11-22/usbclk.c`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/sapp/session-2026-11-22/usbclk.c)
    (irq_off, ticks, лог на карту, проверено на камере).
 
 ## 6. Правила и ловушки

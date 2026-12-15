@@ -121,18 +121,18 @@ WonderLantern/nikon-fw-key-tool: извлечение XOR-ключей, расш
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\git\src\tools\z50_usb\` — оригиналы [`tools/usb/`](usb/) (2026-11-02…);
-- workspace: `Z:\proshivka\zf-research\` — рабочие копии скриптов доноров и их
+- workspace: [`git/src/tools/z50_usb`](usb/) — оригиналы [`tools/usb/`](usb/) (2026-11-02…);
+- workspace: [`zf-research`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/zf-research) — рабочие копии скриптов доноров и их
   результаты (`analysis.json`, `codec-marker-comparison.json`, 2026-11-12);
-- workspace: `Z:\proshivka\emulator\tools\` — строители, которые вызывает
+- workspace: [`emulator/tools`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools) — строители, которые вызывает
   `chain_rebuild.py` (цепочка S78–S101, ноябрь 2026);
-- workspace: `Z:\proshivka\mv10\tools\` — оригиналы [`tools/evidence-tools/`](evidence-tools/)
+- workspace: [`mv10/tools`](../mv10-workspace/tools/) — оригиналы [`tools/evidence-tools/`](evidence-tools/)
   (ноябрь 2026);
 - workspace: серия сборок S147–S156/SAPP рабочей среды — оригиналы
   [`tools/fwpatch/`](fwpatch/) (2026-11-15…18);
-- workspace: `Z:\proshivka\zf-research\` — оригиналы [`tools/zf-research/`](zf-research/)
+- workspace: [`zf-research`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/zf-research) — оригиналы [`tools/zf-research/`](zf-research/)
   (2026-11-12…13);
-- workspace: `Z:\proshivka\z50-work\` — клон `nikon-fw-key-tool`, рабочие
+- workspace: [`z50-work`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/z50-work) — клон `nikon-fw-key-tool`, рабочие
   копии которого составляют [`tools/nikon-fw-key-tool/`](nikon-fw-key-tool/) (2026-11-05);
 - workspace: серия SAPPSTP/EXEMU/fwupd рабочей среды — оригиналы
   [`tools/research-scripts/`](research-scripts/) (2026-11-17…20).

@@ -2,7 +2,7 @@
 
 [English version](04-usb.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\mv10\docs\04-USB-RU.md, 2026-11-14.
+> Архивный документ. Первоисточник: [`Z:\proshivka\mv10\docs\04-USB-RU.md`](../../mv10-workspace/docs/04-USB-RU.md), 2026-11-14.
 
 Обозначения (теги оригинала приведены к латинским): [STATIC] — статика (разбор образа и декомпилята); [CAM] — проверено на камере; [UNI] — Unicorn на настоящем коде прошивки; [EMU] — только модель (стенд с поддельной камерой); [QEMU] — загрузка в QEMU.
 
@@ -88,7 +88,7 @@
 
 ## 5. Инструменты на ПК
 
-Папка `emulator/tools/z50_usb/`:
+Папка [`emulator/tools/z50_usb/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools/z50_usb):
 
 | Скрипт | Назначение |
 |---|---|

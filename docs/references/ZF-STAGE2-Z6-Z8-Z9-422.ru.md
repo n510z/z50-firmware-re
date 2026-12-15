@@ -2,7 +2,7 @@
 
 [English version](ZF-STAGE2-Z6-Z8-Z9-422.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\zf-research\STAGE2-Z6-Z8-Z9-422-RU.md, 2026-11-12.
+> Архивный документ. Первоисточник: [`Z:\proshivka\zf-research\STAGE2-Z6-Z8-Z9-422-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/zf-research/STAGE2-Z6-Z8-Z9-422-RU.md), 2026-11-12.
 
 
 Дата: 2026-11-12. Дополнение к REPORT-RU.md. Статический анализ оригинальных образов; патч камеры не создавался.

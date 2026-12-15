@@ -88,9 +88,9 @@ summershrimp/NikonUnlock (Python, проверен на Z6 C3.80).
 
 | Инструмент | Дом | Где документация |
 |---|---|---|
-| [`z50_ptp.py`](../tools/usb/z50_ptp.py), [`z50_debug.py`](../tools/usb/z50_debug.py), [`z50_probe.py`](../tools/usb/z50_probe.py), [`z50_record_test.py`](../tools/usb/z50_record_test.py), [`z50_firmware_identity.py`](../tools/usb/z50_firmware_identity.py), [INSTRUCTION.ru.md](../tools/usb/INSTRUCTION.ru.md) | рабочая среда `git/src/tools/z50_usb/` (копии в [`tools/usb/`](../tools/usb/) здесь) | этот репозиторий |
+| [`z50_ptp.py`](../tools/usb/z50_ptp.py), [`z50_debug.py`](../tools/usb/z50_debug.py), [`z50_probe.py`](../tools/usb/z50_probe.py), [`z50_record_test.py`](../tools/usb/z50_record_test.py), [`z50_firmware_identity.py`](../tools/usb/z50_firmware_identity.py), [INSTRUCTION.ru.md](../tools/usb/INSTRUCTION.ru.md) | рабочая среда [`git/src/tools/z50_usb/`](../tools/usb/) (копии в [`tools/usb/`](../tools/usb/) здесь) | этот репозиторий |
 | [`z50_console.py`](../mv10-workspace/apps/usb/z50_console.py), [`z50_remote.py`](../mv10-workspace/apps/usb/z50_remote.py), [`z50_bootlog.py`](../mv10-workspace/apps/usb/z50_bootlog.py) | рабочая среда `git/src/apps/usb/` | **z50-apps-menu** (полный консольный референс `b*`-моста VDLAB) |
-| `pgdump` (дамп страниц MMIO по флагу `z50_stages.pgdump=1`, пример: страницы клок-блока 0x04280000 в `r89-fault-…txt`) | рабочая среда `линукс/` (не сканируется автоматически) | **z50-linux** |
+| `pgdump` (дамп страниц MMIO по флагу `z50_stages.pgdump=1`, пример: страницы клок-блока 0x04280000 в `r89-fault-…txt`) | рабочая среда [`линукс/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102) (не сканируется автоматически) | **z50-linux** |
 | `hwprobe` (NKA-приложение аппаратных проб; VFP/NEON/клок) | рабочая среда [`mv10/apps/hwprobe/`](../mv10-workspace/apps/hwprobe/) | **z50-cpu-perf** |
 | диагностические сборки FEE0–FEE7 (`build_usbwrite.py` и др.) | рабочая среда `git/src/apps/fwpatch/`, [`emulator/tools/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools) | этот репозиторий (пайплайн — [module-pipeline.ru.md](module-pipeline.ru.md)) |
 

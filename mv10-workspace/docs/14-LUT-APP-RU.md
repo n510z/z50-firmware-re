@@ -97,7 +97,7 @@ NLOG ≈25,9 — константа по построению. Сток: ≈12/�
 LOG10, LOG12, NLOG) — 2 с записи; затем свип выдержки −3…+2 EV по шагу 1 EV. LUTLAB пишет заголовки
 клипов в `A:\LUTLAB.TXT` (кривая/маска/loads/SIG/время — для сопоставления файлов).
 
-ПК-скрипт (numpy+PyAV; `emulator/tools/analyze_movie_frames.py` классифицирует только живость —
+ПК-скрипт (numpy+PyAV; [`emulator/tools/analyze_movie_frames.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/analyze_movie_frames.py) классифицирует только живость —
 нужен компаньон): гистограммы, коды/EV, остатки подгонки. **Численные критерии:**
 1. Лог-ность: коды/EV в свипе = 31,9/25,5/21,3 ±15% на каждом уровне; max/min наклон ≤ 1,35
    (сток ≈ 3,6). PASS = в файле настоящий лог.

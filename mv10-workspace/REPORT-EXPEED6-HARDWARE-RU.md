@@ -67,7 +67,7 @@ EXPEED 6 — отдельный заказной кристалл Nikon той �
 
 Реальные доноры — моды для Z30, Z5, Z6, Z7, а не GoPro или Ricoh. Переносится логика с пересчётом адресов; на Z50 ничего из этого не проверялось.
 
-| Источник (локально в `emulator/upstream` или `zf-research`) | Что есть | Перенос на Z50 |
+| Источник (локально в [`emulator/upstream`](https://github.com/n510z/z50-qemu-emulator/blob/main/docs/upstream-repos.ru.md) или `zf-research`) | Что есть | Перенос на Z50 |
 |---|---|---|
 | `wonder-lantern-z30` (Z30 C1.20) | `bitrate-slowmo-uncap`: профили битрейта до 400 Мбит/с, slow-mo 3→25 мин, разбиение файлов FAT32 | Да — правка таблиц; в коде таблица только для 1080p |
 | `wonder-lantern-z30` | `module-host`: загрузчик модулей с SD + кэш на 2 ядра | Да |

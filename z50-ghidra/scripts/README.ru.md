@@ -101,5 +101,5 @@ capstone ([eg_query.py](eg_query.py) для `dis`, [gap_entries_scan.py](gap_ent
 
 ## Первоисточники
 
-workspace: firewere\tools\*.py (корень scripts/), firewere\tools\ghidra-server\ (server/), git\src\tools\ghidra\ (targeted/), firewere\tools\arm926\ и восстановленные копии (local/), 2026-11-05…2026-11-12
-workspace: emulator\tools\eg_atlas.py, eg_query.py, ghidra_server.ps1, 2026-11-05
+workspace: firewere\tools\*.py (корень scripts/), [`firewere\tools\ghidra-server\`](local/) (server/), [`git\src\tools\ghidra\`](targeted/) (targeted/), [`firewere\tools\arm926\`](local/) и восстановленные копии (local/), 2026-11-05…2026-11-12
+workspace: [`emulator\tools\eg_atlas.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/eg_atlas.py), eg_query.py, ghidra_server.ps1, 2026-11-05

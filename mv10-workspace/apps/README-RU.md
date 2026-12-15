@@ -296,7 +296,7 @@ S146 = копия исходников S145 (`nes146/nes`, `nes146/nes/bt`; ко
 - после SEARCH первый найденный геймпад (основной класс 5) подключается без нажатий;
 - после неудачи — жёлтая подсказка `NO ANSWER: PRESS PAIR 3 S AGAIN` (вывод BTSCAN v7).
 Сборка `python build_nes146.py` → `out/nes146/SNAKE.NKA`; стенд `python -B test_nes146.py` (стенд S145 из
-`emulator/emulator/test_apps_s145.py` на этой сборке + тест автоподключения): 5 пройдено, ручной выбор пропущен.
+[`emulator/emulator/test_apps_s145.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/test_apps_s145.py) на этой сборке + тест автоподключения): 5 пройдено, ручной выбор пропущен.
 Инструкция — `out/nes146/README-RU.txt`. На камере не проверено.
 
 Что не решено: сопряжение начнёт сам геймпад, когда камера откроет его канал HID 0x11 (так делают устройства
@@ -488,4 +488,4 @@ bsetting` (нужен VDLAB 2 с открытым экраном USB и прош
 **S155-LOG** (`fwpatch/build_log155.py` + `log155.c` → `out/usbw/EG1630WN.BIN`, поверх WM): журнал включения
 камеры в ОЗУ `0xd0388000` — 18 перехватов (APPCTL, машина питания, ответы MCU, служба дисплея, интерфейс).
 Чтение по USB: `usb/z50_bootlog.py`. Стенд `test_log155.py` [U] 43/43, QEMU-загрузка и `photo_safe` пройдены,
-журнал в QEMU — `emulator/bootlog_qemu.py`. На камере ещё не стояла. Подробно — [`docs/15-EMULATOR-RU.md`](../docs/15-EMULATOR-RU.md) §7.9.
+журнал в QEMU — [`emulator/bootlog_qemu.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/bootlog_qemu.py). На камере ещё не стояла. Подробно — [`docs/15-EMULATOR-RU.md`](../docs/15-EMULATOR-RU.md) §7.9.

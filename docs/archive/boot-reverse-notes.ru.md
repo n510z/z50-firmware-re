@@ -86,4 +86,4 @@ filesize = S + 16, S >= 1. Полезная нагрузка получает у
 
 ## Первоисточники
 
-- `<workspace>` — рабочее пространство исследования `Z:\proshivka` (не входит в репозиторий).
+- `<workspace>` — рабочее пространство исследования [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.ru.md) (не входит в репозиторий).

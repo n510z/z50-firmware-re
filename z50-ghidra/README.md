@@ -150,6 +150,6 @@ repositories and projects listed in the Credits section.
 
 ## Provenance
 
-workspace: firewere\tools\ (pipeline scripts), firewere\symbols\ (symbol maps), firewere\docs\TYPING-B1-RU.md, [AI-NAVIGATION-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), TREE-MAP.md, 2026-11-05…2026-11-12
-workspace: git\src\tools\ghidra-server\, git\src\tools\ghidra\ (server and targeted scripts), 2026-11-01…2026-11-05
-workspace: emulator\tools\eg_atlas.py, eg_query.py, ghidra_server.ps1; emulator\docs\research\GHIDRA-SERVER-RU.md, Z50-RECONSTRUCTION-BLUEPRINT-RU.md, 2026-11-01…2026-11-05
+workspace: [`firewere\tools\`](scripts/) (pipeline scripts), firewere\symbols\ (symbol maps), [`firewere\docs\TYPING-B1-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TYPING-B1-RU.md), [AI-NAVIGATION-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), TREE-MAP.md, 2026-11-05…2026-11-12
+workspace: [`git\src\tools\ghidra-server\`](scripts/server/), [`git\src\tools\ghidra\`](scripts/targeted/) (server and targeted scripts), 2026-11-01…2026-11-05
+workspace: [`emulator\tools\eg_atlas.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/eg_atlas.py), eg_query.py, ghidra_server.ps1; [`emulator\docs\research\GHIDRA-SERVER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/GHIDRA-SERVER-RU.md), Z50-RECONSTRUCTION-BLUEPRINT-RU.md, 2026-11-01…2026-11-05

@@ -2,7 +2,7 @@
 
 [Русская версия](04-usb.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\docs\04-USB-RU.md, 2026-11-14.
+> Archival document. Original: [`Z:\proshivka\mv10\docs\04-USB-RU.md`](../../mv10-workspace/docs/04-USB-RU.md), 2026-11-14.
 
 Tags (the tags of the original are given in Latin form): [S] — static (image and decompiled-code analysis); [К] — verified on the camera; [U] — Unicorn on real firmware code; [М] — model only (fake-camera test stand); [Q] — QEMU boot.
 Date: 2026-11-14. Sources: [`emulator/docs/research/PTP-DEBUGGER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/PTP-DEBUGGER-RU.md), [`USB-DEBUG-PLAN-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/USB-DEBUG-PLAN-RU.md),
@@ -88,7 +88,7 @@ height, filters. The values survive until power-off. The procedure of such an ex
 
 ## 5. PC-side tools
 
-Folder `emulator/tools/z50_usb/`:
+Folder [`emulator/tools/z50_usb/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools/z50_usb):
 
 | Script | Purpose |
 |---|---|

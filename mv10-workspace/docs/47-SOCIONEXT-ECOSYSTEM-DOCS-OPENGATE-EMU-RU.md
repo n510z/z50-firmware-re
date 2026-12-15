@@ -3,7 +3,7 @@
 Отчёт по задаче 1 раунда 24.11 (плюс дополнительная охота за документами по списку сайтов).
 Основа — документ «История, технологии и клиенты Socionext» (текст извлечён в
 `isledovania\2026-11-24-socionext-lcd\docx\socionext-history.txt`, 318 абзацев, 117 ссылок; три иллюстрации
-в docx — инфографика без технических данных) и всё, что уже было в `Z:\proshivka`.
+в docx — инфографика без технических данных) и всё, что уже было в [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.ru.md).
 
 Метки: **[Код]** прочитано в исходнике, **[API]** данные GitHub API, **[В]** внешний источник, **[Р]** расчёт,
 **[К]** камера, **[S]** статика прошивки.
@@ -17,7 +17,7 @@
 
 ## 0. Итог коротко
 
-1. **Скачано 69 новых папок в `mv10\sources`** (всего стало 186; проверено лично по списку): Nikon EXPEED 6/7
+1. **Скачано 69 новых папок в [`mv10\sources`](https://github.com/n510z/z50-open-gate/blob/main/collection/nikon-research-landscape/docs/sources-mirror-index.ru.md)** (всего стало 186; проверено лично по списку): Nikon EXPEED 6/7
    (моды, QEMU-машины, SDK расширений), GoPro GP1/GP2, Pentax/Ricoh, Leica, Sigma, Olympus/OM. Из них 4 —
    только дерево (без чекаута), 2 — с неполным чекаутом.
 2. **Ближайший серийный прецедент «Linux на том же кремнии» был у нас всё время**:
@@ -66,7 +66,7 @@ Die shot EXPEED 6/Milbeaut в открытом доступе нет (у Kurnal 
 
 ### 2.1 Nikon EXPEED 6 (наш класс)
 
-| Репо (папка в `mv10\sources`) | Что даёт | Заметка координатора |
+| Репо (папка в [`mv10\sources`](https://github.com/n510z/z50-open-gate/blob/main/collection/nikon-research-landscape/docs/sources-mirror-index.ru.md)) | Что даёт | Заметка координатора |
 |---|---|---|
 | `WonderLantern_z7-qemu` | QEMU Z7 «RAW/ISP/LCD» | [Код] `qemu\nikon-z7-lab.c` (~2464–2845) моделирует `0x20140000–0x2014C000` **с той же раскладкой блоков, что у Z50** (чтение 3 в `0x20141100`/`0x20145100`, «hold» `0x2014d100`, `0x2014c0a0`) — семейство EXPEED 6 делит IP дисплея |
 | `tylermcm_WonderLanternZ7` | расширения прошивки Z7 C 3.80 (grids, battery %, «LCD DISP…») | [Код] есть `CLEAN_DISPLAY_RESEARCH.md` и трассы событий съёмки — образец того, как сток рисует оверлеи |
@@ -106,7 +106,7 @@ Linux/BusyBox для Z5II, `FirmwareChkLib.c` (чекаут неполный). �
 
 ## 3. Что скачано и в каком состоянии
 
-- `mv10\sources`: **186 папок, 69 новых за 24.11** (список имён — [`a1-github\INTERIM-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a1-github/INTERIM-RU.md) §2).
+- [`mv10\sources`](https://github.com/n510z/z50-open-gate/blob/main/collection/nikon-research-landscape/docs/sources-mirror-index.ru.md): **186 папок, 69 новых за 24.11** (список имён — [`a1-github\INTERIM-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a1-github/INTERIM-RU.md) §2).
   Только дерево: `ahonn_GRKit`, `gopro_OpenGoPro`, `i-am-shodan_PHDK`, `simeonpilgrim_nikon-firmware-tools`.
   Неполный чекаут: `Fly-beep-256_z62_qemu`, `He0xD4C0_Nikon_Z5_2-firmware-research`.
 - Веб-архив (20+ текстов, `a1-github\web\`): Wikipedia Milbeaut/EXPEED, hypoxic GP1/GP2/GP3, TechInsights GP2,
@@ -190,7 +190,7 @@ MB86S27 `sn_pr20151022_01e`, `pr2017069`, `sn_pr20180320/20180928/20190717_01e`.
 | Дамп MCU через UART-бутлоадер | `hypoxic_m16c-interface` | EX MCU (STM32F4) имеет свой бутлоадер | частично |
 | Контейнер + hash chain, восстановление сборки | `matnetik_m11-firmware-notes`, `He0xD4C0…` | кросс-проверка нашей модели контейнера (docs/32) | да |
 | Ghidra-модуль процессора с декомпилятором | `nsud-dev_ghidra-mn103` | если встретится неизвестное ядро (EX MCU?) | нет |
-| «Снимок-с-трассой» на стоке (NKA-приложение поллит регистры и пишет изменения с временем) | `mv10\apps\lcdsnap` → `LCDSNAP.TXT` | **метод, который в этом раунде нашёл динамические последовательности** (docs/48 §2.3) | да |
+| «Снимок-с-трассой» на стоке (NKA-приложение поллит регистры и пишет изменения с временем) | [`mv10\apps\lcdsnap`](../apps/lcdsnap/) → `LCDSNAP.TXT` | **метод, который в этом раунде нашёл динамические последовательности** (docs/48 §2.3) | да |
 | Эмуляция чужого ISP-ядра, Unicorn-проверка геттеров | `flatpanda_om-emu`, `Meghnus_oly-truepic-harness`, `Aristyo2006` | как у нас (Unicorn/QEMU) | да |
 | Die shot / FCC photo | Kurnal (только EXPEED 7) | нет | нет |
 
@@ -301,7 +301,7 @@ ProRes RAW в EG Z50 не существует (строк `hvc1/hev1/hvcC/HEVC/
 
 ### 7.1 Почему сейчас файла нет [Код, A2a]
 
-| Звено | Состояние в `Z:\proshivka\emulator\emulator\` |
+| Звено | Состояние в [`Z:\proshivka\emulator\emulator\`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator) |
 |---|---|
 | Сенсор | синтетический трапециевидный Bayer (`qemu\nikon-z50-v6-models.h:730`); можно подставить готовую сцену из файла 5600×3728 LE16 через `Z50_FRAME_SCENE` (`nikon-z50-frame-device.h:85-96, 245-255`) |
 | RAW → ресайзер | моделируется (`frame-device.h:114-132`), выход `resizer.raw12` один раз за прогон |
@@ -394,7 +394,7 @@ Nikon Z 6II на двух EXPEED 6, прошивка 1.70: живой вид, м
 (`create_sd.py`, SDHCI) — не хватает всего, что до неё.
 
 **Два решения за владельцем проекта** (без них У3 не двигается):
-1. Разрешение менять модель эмулятора (`Z:\proshivka\emulator`) — или работать копией в `isledovania` и отдавать
+1. Разрешение менять модель эмулятора ([`Z:\proshivka\emulator`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16)) — или работать копией в `isledovania` и отдавать
    патч для ручного применения. По действующим правилам папка эмулятора для агентов закрыта.
 2. Приоритет: быстрый уровень «кадры ресайзера + заглушка ISP на хосте» (проверять геометрию open gate уже сейчас)
    или полный У3 (прошивка сама доходит до файла).

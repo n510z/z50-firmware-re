@@ -70,5 +70,5 @@ these five files remain under GPL-3.0.
 
 ## Provenance
 
-- workspace: `Z:\proshivka\z50-work\` — the local `nikon-fw-key-tool` clone;
+- workspace: [`z50-work`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/z50-work) — the local `nikon-fw-key-tool` clone;
 - file dates: 2026-11-05 (from `FILES.tsv`).

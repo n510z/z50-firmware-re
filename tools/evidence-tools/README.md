@@ -63,12 +63,12 @@ GNU GPL v3.0 or later (the [LICENSE](../../LICENSE) file in the repository root)
 
 ## Provenance
 
-- workspace: `Z:\proshivka\mv10\tools\` — the originals of the scripts (November 2026);
-- workspace: `Z:\proshivka\mv10\evidence\` — the workspace copies of the tables whose
+- workspace: [`mv10/tools`](../../mv10-workspace/tools/) — the originals of the scripts (November 2026);
+- workspace: [`mv10/evidence`](../../mv10-workspace/evidence/) — the workspace copies of the tables whose
   copies live in [`evidence/`](../../evidence/README.md);
-- workspace: `Z:\proshivka\mv10\socionext-docs\downloads\` — SoC PDFs, the DTS HTML
+- workspace: [Socionext documentation index](https://github.com/n510z/z50-open-gate/tree/main/collection/nikon-research-landscape/docs/socionext-docs) — SoC PDFs, the DTS HTML
   and the tron.org downloads (the PDFs themselves are public Socionext/TRON documents,
   not copied into the repository);
-- workspace: `Z:\proshivka\emulator\firmware\extracted\z50-eg-stock.bin` — the image
+- workspace: `Z:\proshivka\emulator\firmware\extracted\z50-eg-stock.bin` (local only) — the image
   read by `dump_ranges.py`, `dump_sysconf.py`, `find_bl_xrefs.py` and
   `find_secondary_core_start.py`.

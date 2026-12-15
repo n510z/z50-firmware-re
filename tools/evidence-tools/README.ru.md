@@ -62,12 +62,12 @@ python -I tools/evidence-tools/tron_media_inventory.py --out <inventory.json> --
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\mv10\tools\` — оригиналы скриптов (ноябрь 2026);
-- workspace: `Z:\proshivka\mv10\evidence\` — рабочие копии таблиц, копии которых
+- workspace: [`mv10/tools`](../../mv10-workspace/tools/) — оригиналы скриптов (ноябрь 2026);
+- workspace: [`mv10/evidence`](../../mv10-workspace/evidence/) — рабочие копии таблиц, копии которых
   лежат в [`evidence/`](../../evidence/README.ru.md);
-- workspace: `Z:\proshivka\mv10\socionext-docs\downloads\` — PDF о SoC, HTML DTS
+- workspace: [Указатель документации Socionext](https://github.com/n510z/z50-open-gate/tree/main/collection/nikon-research-landscape/docs/socionext-docs) — PDF о SoC, HTML DTS
   и выгрузки tron.org (сами PDF — публичные документы Socionext/TRON, в
   репозиторий не копируются);
-- workspace: `Z:\proshivka\emulator\firmware\extracted\z50-eg-stock.bin` — образ,
+- workspace: `Z:\proshivka\emulator\firmware\extracted\z50-eg-stock.bin` (только локально) — образ,
   который читают `dump_ranges.py`, `dump_sysconf.py`, `find_bl_xrefs.py`,
   `find_secondary_core_start.py`.

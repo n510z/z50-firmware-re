@@ -8,7 +8,7 @@
 ## 1. Прошивка размер не ограничивает [U]
 
 Настоящий конструктор параметров `0x102aa8b2` и сериализатор `0x102aac10` из стоковой C2.60 (стенд
-`emulator/emulator/encoder_geometry_lab.py`, лесенка `emulator/reports/encoder-size-ladder.json`) принимают любой
+[`emulator/emulator/encoder_geometry_lab.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/encoder_geometry_lab.py), лесенка [`emulator/reports/encoder-size-ladder.json`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/reports/encoder-size-ladder.json)) принимают любой
 размер от 3840×2160 до 8192×8192: уровень остаётся 51, всегда 89 записей регистров. От размера зависят
 `0x24070E00 = 0x8000 | W`, `0x24070E04 = H`, `0x24070C80 = число макроблоков` (5600×3728 → 81 550), обрезка
 `0x24070E38/E44` для ширины не кратной 16; код частоты — `0x24070E0C`, `0x24070C84`. Предел — только железо и буферы.
@@ -31,8 +31,8 @@
 
 ## 3. Живой сеанс 4K30 [К]
 
-Снят 2026-11-14 скриптом `emulator/tools/z50_usb/z50_encoder_capture.py` (запись по USB, чтение только памяти
-через FEE2); отчёт `emulator/reports/usb-captures/20261114-194418-enc-4k/report.json`.
+Снят 2026-11-14 скриптом [`emulator/tools/z50_usb/z50_encoder_capture.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/z50_usb/z50_encoder_capture.py) (запись по USB, чтение только памяти
+через FEE2); отчёт [`emulator/reports/usb-captures/20261114-194418-enc-4k/report.json`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/reports/usb-captures/20261114-194418-enc-4k/report.json).
 
 | Что | Значение |
 |---|---|

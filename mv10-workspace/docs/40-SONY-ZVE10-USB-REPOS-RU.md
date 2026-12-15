@@ -71,4 +71,4 @@ creators-app-patcher, tether-studio.
 ## 5. Что дальше
 
 1. Результат r32. Если USB оживёт — оставить в загрузчике только нужные биты (бисекция по 4 словам).
-2. Для эмулятора: взять модель `cxd90045_dwc3.c` как основу DWC3 в `emulator/emulator/qemu`.
+2. Для эмулятора: взять модель `cxd90045_dwc3.c` как основу DWC3 в [`emulator/emulator/qemu`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator/qemu).

@@ -2,7 +2,7 @@
 
 [Русская версия](result.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R5-2026-11-18\RESULT-RU.md, 2026-11-18.
+> Archival document. Original: [`Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R5-2026-11-18\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-RESUME-R5-2026-11-18/RESULT-RU.md), 2026-11-18.
 
 SAPP.BIN 5bdefc7e…, DIAGSTG.BIN 12555faf… (mv10/apps/out/sapp/resume-r5).
 LED (by verbal report): 1–6, 1, 7, then went out; no display; the camera is not detected over USB.

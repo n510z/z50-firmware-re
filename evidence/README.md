@@ -104,9 +104,9 @@ families · [docs/tkernel-os.md](../docs/tkernel-os.md) ·
 
 ## Provenance
 
-- workspace: `Z:\proshivka\mv10\evidence\` — the originals of all 17 files
+- workspace: [`mv10/evidence`](../mv10-workspace/evidence/) — the originals of all 17 files
   (November 2026, copied into the repository with unchanged content);
-- workspace: `Z:\proshivka\mv10\tools\` — the originals of the scripts
+- workspace: [`mv10/tools`](../mv10-workspace/tools/) — the originals of the scripts
   ([`tools/evidence-tools/`](../tools/evidence-tools/));
 - the payload files named in the headers (`eg1630_026000.bi.payload`,
   `eg1620_038000.bi.payload`, `z30-eg-stock.bin`, the eg2070 payload of the Z8) are

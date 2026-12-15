@@ -60,4 +60,4 @@ Z30/Z6/Z7 — в репозиторий не входят; база атласа
 ## Первоисточники
 
 workspace: git\src\tools\ghidra-server\ (run.sh, all.sh, status_server.py, ghidra_url.py, make_entries.py, match.py, diffexec.py, Z50FullSeed.java, Z50FullExport.java, Z50MmioFlow.java), 2026-11-05
-workspace: emulator\tools\ghidra_server.ps1, 2026-11-01
+workspace: [`emulator\tools\ghidra_server.ps1`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/ghidra_server.ps1), 2026-11-01

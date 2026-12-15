@@ -2,7 +2,7 @@
 
 [Русская версия](result.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R3-2026-11-17\RESULT-RU.md, 2026-11-17.
+> Archival document. Original: [`Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R3-2026-11-17\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-RESUME-R3-2026-11-17/RESULT-RU.md), 2026-11-17.
 
 SAPP.BIN e0ac8997…, DIAGSTG.BIN 7f644866… (mv10/apps/out/sapp/resume-r3).
 LED (as reported): 1–6, then two single flashes, then lit.

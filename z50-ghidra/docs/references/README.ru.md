@@ -37,5 +37,5 @@ gcc-проверка ([`cc_check.py`](../../scripts/cc_check.py)), QEMU для �
 
 ## Первоисточники
 
-workspace: emulator\docs\research\GHIDRA-SERVER-RU.md, 2026-11-01
-workspace: firewere\docs\TYPING-B1-RU.md, 2026-11-09
+workspace: [`emulator\docs\research\GHIDRA-SERVER-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/GHIDRA-SERVER-RU.md), 2026-11-01
+workspace: [`firewere\docs\TYPING-B1-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TYPING-B1-RU.md), 2026-11-09

@@ -4,7 +4,7 @@
 
 Дата: 2026-11-22. Сессия r26–r39 + приложение USBCLK 1–3. Это главный документ по задаче: что сделано, что
 доказано, что опровергнуто, какие были ошибки и что делать дальше. Предыдущие доки: 35, 36, 37 (тулбокс), 38, 39,
-40 (Sony ZV-E10). Скрипты сессии: `линукс/sapp/session-2026-11-22/`. Отвечать пользователю — **по-русски**.
+40 (Sony ZV-E10). Скрипты сессии: [`линукс/sapp/session-2026-11-22/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/sapp/session-2026-11-22). Отвечать пользователю — **по-русски**.
 
 ---
 
@@ -78,7 +78,7 @@
 
 ## 4. Полный стоковый снимок при живом USB (USBCLK 2/3) против SAPP
 
-Файлы: `линукс/out/camera-runs/usbclk3-20261122-193925/USBCLK.TXT`, `run36-20261122-200239/USBCLK.TXT`.
+Файлы: [`линукс/out/camera-runs/usbclk3-20261122-193925/USBCLK.TXT`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/out/camera-runs/usbclk3-20261122-193925/USBCLK.TXT), `run36-20261122-200239/USBCLK.TXT`.
 
 | Регистр | Сток, USB поднят | SAPP исходно | Что делали |
 |---|---|---|---|
@@ -130,7 +130,7 @@
 Изучено: доки 35–40; GPL-ядро Sony ZV-E10 (USB часть); 12 репозиториев ZV-E10 (`mv10/sources/zve10-2026-11-22`);
 ядро GoPro GP2 4.19 (`dwc3-milbeaut.c`, `reset-milbeaut.c`: M20V, к Z50 по адресам не ложится); M10V SDK/
 `dwc3-sn.c` (RAM_PD EXS+0x40 бит 7; адреса Z50 другие); PDF «Портирование Linux на цифровые камеры» (обзор, без
-деталей USB); стоковые дампы S70L/S70R (`линукс/out/debug-s70l`), декомпиляция EG (`firewere/firmware/auto`).
+деталей USB); стоковые дампы S70L/S70R ([`линукс/out/debug-s70l`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/debug-s70l)), декомпиляция EG (`firewere/firmware/auto`).
 
 Не изучено / не сделано:
 - что делает с регистрами **сама процедура USB-подъёма EG по порядку** на железе (трасса USBCLK 2 началась, когда USB
@@ -162,7 +162,7 @@
    окне 0xC9xxxxxx (reserved-memory). Сборка: `линукс/buildenv/work/share/r29.sh` в VM.
 3. **Снять трассу подъёма USB в стоке правильно**: не через приложение (камера его закрывает), а через прошивку с
    логгером (как диагностические S20–S48 в [`emulator/AGENTS.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/AGENTS.md)) или через USB-отладчик S148 (FEE2/FEE3/FEE4,
-   `mv10/apps/live`) в момент подключения; нужна последовательность записей EG в 0x0428xxxx/0x2AAxxxxx/0x2B1xxxxx.
+   [`mv10/apps/live`](../apps/live/)) в момент подключения; нужна последовательность записей EG в 0x0428xxxx/0x2AAxxxxx/0x2B1xxxxx.
 4. Альтернатива архитектуры: загрузить Linux **из работающей EG** (приложение NKA или хук прошивки, которые прыгают
    в zImage после того, как EG уже подняла USB) — тогда USB-инициализация стоковая.
 
@@ -176,7 +176,7 @@
   `PYTHONPATH=%USERPROFILE%\.codex\python-libs` (keystone, capstone, unicorn); для WPD/камеры ещё
   `%USERPROFILE%\Desktop\emulator\python-libs` (comtypes). git и gh на этом ПК нет (GitHub — zip с codeload).
 - Инструменты Edit/Write на диск Z: заблокированы: правки делать Python-скриптами из временной папки и
-  `Copy-Item -LiteralPath … -Destination …`. Скрипты сессии лежат в `линукс/sapp/session-2026-11-22/`
+  `Copy-Item -LiteralPath … -Destination …`. Скрипты сессии лежат в [`линукс/sapp/session-2026-11-22/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/sapp/session-2026-11-22)
   (`patch_rNN_loader.py` правит `build_sapp_linux.py` и `read_z50_card.py`, `make_rNN.py` собирает комплект
   `линукс/out/linux-rNN` и копирует тест, `test_rNN_*.py`).
 - Тесты загрузчика (Unicorn, обязательно перед картой):

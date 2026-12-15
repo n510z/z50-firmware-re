@@ -92,6 +92,6 @@ GNU GPL v3.0 or later (the [LICENSE](../../LICENSE) file in the repository root)
 
 ## Provenance
 
-- workspace: `Z:\proshivka\zf-research\` — the stage scripts and reports (the
+- workspace: [`zf-research`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/zf-research) — the stage scripts and reports (the
   originals of `docs/references/ZF-*`);
 - file dates: 2026-11-12…2026-11-13 (from `FILES.tsv`).

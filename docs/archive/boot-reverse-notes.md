@@ -86,4 +86,4 @@ filesize = S + 16, S >= 1. Payload entered at loadaddr (ARM if even/Thumb if bit
 
 ## Provenance
 
-- `<workspace>` — the research workspace `Z:\proshivka` (not part of the repository).
+- `<workspace>` — the research workspace [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.md) (not part of the repository).

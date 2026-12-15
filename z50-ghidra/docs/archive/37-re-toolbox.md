@@ -2,10 +2,10 @@
 
 [Русская версия](37-re-toolbox.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\docs\37-RE-TOOLBOX-RU.md, 2026-11-22.
+> Archival document. Original: [`Z:\proshivka\mv10\docs\37-RE-TOOLBOX-RU.md`](../../../mv10-workspace/docs/37-RE-TOOLBOX-RU.md), 2026-11-22.
 
 
-Date: 2026-11-22. Compiled from a review of ALL downloaded repositories (`mv10/sources/`), our own tools, and the web. Format: "technique | path | gist | how to apply it to the Z50 | [NEW] — we have not tried this yet". Two source reports: `tmp/usb43-fix-2026-11-21/round2/re-tools/NOTES-round2-re-tools.md` (parsers/crypto/Ghidra/emulation) and `tmp/usb43-fix-2026-11-21/round2/re-hw/01…06*.md` (sensors/live debugging/channels/porting). The reference is self-sufficient: another worker can work from this file plus the paths in it alone.
+Date: 2026-11-22. Compiled from a review of ALL downloaded repositories ([`mv10/sources/`](https://github.com/n510z/z50-open-gate/blob/main/collection/nikon-research-landscape/docs/sources-mirror-index.md)), our own tools, and the web. Format: "technique | path | gist | how to apply it to the Z50 | [NEW] — we have not tried this yet". Two source reports: `tmp/usb43-fix-2026-11-21/round2/re-tools/NOTES-round2-re-tools.md` (parsers/crypto/Ghidra/emulation) and `tmp/usb43-fix-2026-11-21/round2/re-hw/01…06*.md` (sensors/live debugging/channels/porting). The reference is self-sufficient: another worker can work from this file plus the paths in it alone.
 
 ## 0. Classification of "novelty"
 
@@ -45,7 +45,7 @@ Date: 2026-11-22. Compiled from a review of ALL downloaded repositories (`mv10/s
 
 | Technique | Path | Gist | Z50 |
 |---|---|---|---|
-| Our pipeline (the base) | `firewere/tools/` | [`import_ghidra.py`](../../scripts/import_ghidra.py) (a Ghidra export → a tree `<module>/<addr8>_<name>.c` + protos + INDEX.csv), [`gen_type_seed.py`](../../scripts/gen_type_seed.py) (verified.json → type_seed; arm_entries by the E92D… signatures), [`reexport_typed.py`](../../scripts/reexport_typed.py) (analyzeHeadless, the Z50TypeSeed preScript BEFORE the analysis), [`merge_atlas_symbols.py`](../../scripts/merge_atlas_symbols.py) (47k functions, manual labels take priority), [`check_tree.py`](../../scripts/check_tree.py), [`cc_check.py`](../../scripts/cc_check.py) (gcc -fsyntax-only, strict/relaxed), `build_image.py`+`qemu_recon_evidence.py` | [BASE] |
+| Our pipeline (the base) | [`firewere/tools/`](../../scripts/) | [`import_ghidra.py`](../../scripts/import_ghidra.py) (a Ghidra export → a tree `<module>/<addr8>_<name>.c` + protos + INDEX.csv), [`gen_type_seed.py`](../../scripts/gen_type_seed.py) (verified.json → type_seed; arm_entries by the E92D… signatures), [`reexport_typed.py`](../../scripts/reexport_typed.py) (analyzeHeadless, the Z50TypeSeed preScript BEFORE the analysis), [`merge_atlas_symbols.py`](../../scripts/merge_atlas_symbols.py) (47k functions, manual labels take priority), [`check_tree.py`](../../scripts/check_tree.py), [`cc_check.py`](../../scripts/cc_check.py) (gcc -fsyntax-only, strict/relaxed), `build_image.py`+`qemu_recon_evidence.py` | [BASE] |
 | **Ghidra Version Tracking / FunctionID / BSim** | web (CHDK wiki workflow) | A correlation of functions between versions/models; BSim for nameless functions; SVD-Loader loads the peripherals from CMSIS-SVD | [NEW] VT between EG 2.60 and the decompiled code of the M10V neighbors (GR4/K3III — the same SoC!) will give names to the Nikon functions |
 | movw/movt paired xref | `cqkking_ricoh-gr4-4k-mod/tools/rtos_analyzer.py` | A search for `MOVW lo; MOVT hi` in a ±8-word window with the mask 0x0FFF0FFF — more precise than literal-sweep | [NEW] add it to our EG sweep (ARM code; for Thumb2 — the movw/movt T3 forms) |
 | Active vs GC-stripped strings | same place `rtos_decompilation_audit.md` | A "src/X.cpp" string can come from --gc-sections: count only the strings with an active xref | [NEW] an audit of the EG 2.60 strings (it is GC-stripped) |
@@ -179,9 +179,9 @@ There are NO Milbeaut specifics (RX65N/STM32H7 references); the value — T-Moni
 | run_kernel_unicorn.py | same place | A real zImage+DTB+initramfs in Unicorn (the state after the SAPP linux-r2); the z50led=/z50log= markers | no interrupts — a stop at the first wait |
 | klog_v2.py / z50_service.py / read_z50_card.py | same place | A decoder of KERNLOG.BIN v2; the boot-mark service (MAILBOX 0xA0001000); reading the card logs (stdlib only) | — |
 | sapp1-layout.json | same place | The map: 0xA0000000-0xDFFFFFFF respond; zImage 0xa2000000, dtb 0xa8000000, initramfs 0xa8100000; the LCD plans @0xdfc00000 | — |
-| exemu2/ex_feed.py | `mv10/tmp/exemu2/` | A co-simulator of the EX MCU (STM32F4): feeding frames into USART2 RX 0x40004400 (IRQ 38), CDSC_FLAG 0x2000F8C6, cmd landing zones | the watchpoints are manual; no timers |
+| exemu2/ex_feed.py | [`mv10/tmp/exemu2/`](../../../tools/research-scripts/exemu2/) | A co-simulator of the EX MCU (STM32F4): feeding frames into USART2 RX 0x40004400 (IRQ 38), CDSC_FLAG 0x2000F8C6, cmd landing zones | the watchpoints are manual; no timers |
 | egdis/flow/boot_scan/ptrscan/xref.py | `mv10/tmp/` | A Capstone disassembly of the EG (VA=file+0x10020000); a recursive-descent flood ARM+Thumb; the HWBOOT scans; a search for the pointers to strings | the paths are hardcoded — copy and edit |
-| firewere/tools | `firewere/tools/` | The Ghidra pipeline: import_ghidra, gen_type_seed, reexport_typed, merge_atlas_symbols, check_tree, cc_check, build_image, qemu_recon_evidence | analyzeHeadless — not on the network drive |
+| firewere/tools | [`firewere/tools/`](../../scripts/) | The Ghidra pipeline: import_ghidra, gen_type_seed, reexport_typed, merge_atlas_symbols, check_tree, cc_check, build_image, qemu_recon_evidence | analyzeHeadless — not on the network drive |
 | mv10/tools | [`mv10/tools/`](../../../mv10-workspace/tools/) | compare_irq_mb86s7x, dump_ranges, dump_sysconf, find_bl_xrefs, find_secondary_core_start, tron_media_inventory | for T-Kernel/M10V |
 | nikon-z50-display.c + prepare_z50.py | [`emulator/emulator/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator) | The QEMU model (4945 lines): cortex-a15×2, catch-all z50_unknown_ops, SDHCI+SD, the Z50_BOOTLOADER mode from the HWBOOT dump, GPIO service-boot bit9 | no strict-stop/halt-window/session.json (see §5) |
 

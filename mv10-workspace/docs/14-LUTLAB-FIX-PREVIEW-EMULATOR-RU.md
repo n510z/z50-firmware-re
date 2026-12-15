@@ -138,7 +138,7 @@ Z30-протокол слотов: 9 ячеек, 614 Б = **одноканаль
 ## 4. Аудит эмулятора: что не доделано и как доделать
 
 Полный аудит против TZ-EMULATOR v9 (проект ушёл дальше: TZ v10 от 02.11, S79-S149) —
-`Z:\proshivka\emulator`, отчёт `../tmp/research-2026-11-16/AGENT-EMULATOR-AUDIT.txt`.
+[`Z:\proshivka\emulator`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16), отчёт `../tmp/research-2026-11-16/AGENT-EMULATOR-AUDIT.txt`.
 
 ### 4.1 Статус задач Т1-Т9 (сверено с кодом/отчётами, не с ТЗ)
 
@@ -229,7 +229,7 @@ Ghidra). Плюс: убрать `--disable-vnc` из `build-windows.sh:8` → VN
 
 `mv10/apps/test_*.py` — Unicorn-стенды (дешёво доказывают поведение нативных API), QEMU —
 интеграцию MMIO/IRQ/таймингов. Приложения уже работают пробниками внутри QEMU
-(`emulator/reports/hwprobe4-qemu.json` — hwprobe загрузился в QEMU 14.11); свежие камеры-снятия
+([`emulator/reports/hwprobe4-qemu.json`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/reports/hwprobe4-qemu.json) — hwprobe загрузился в QEMU 14.11); свежие камеры-снятия
 (live-camera-20261115, enctest2-camera, sro-pdaf 15-16.11) — источник эталонов для предсказаний
 эмулятора.
 

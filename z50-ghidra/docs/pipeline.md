@@ -270,8 +270,8 @@ Server path: `bash scripts/server/run.sh <EG.bin> [threads] [full|quick]`, then
 
 ## Provenance
 
-workspace: firewere\tools\import_ghidra.py, build_symbols.py, check_tree.py, apply_callgraph.py, repair_callgraph.py, gen_data_protos.py, gap_entries_scan.py, gap_entries_filter.py, Makefile, 2026-11-07…2026-11-12
-workspace: firewere\build\import-typed-final.log, ghidra-typed\entries.tsv, cccheck_typed.log, 2026-11-07
-workspace: git\src\tools\ghidra-server\Z50FullExport.java, Z50MmioFlow.java; emulator\docs\server-research\mmio_flow.jsonl, 2026-11-05
-workspace: git\src\tools\ghidra\Z50Export.java, Z50Inspect.java, *-targets.txt; emulator\tools\eg_atlas.py, eg_query.py, 2026-11-05
-workspace: firewere\docs\AI-NAVIGATION-RU.md, TREE-MAP.md, TYPING-B1-RU.md, 2026-11-09
+workspace: [`firewere\tools\import_ghidra.py`](../scripts/import_ghidra.py), build_symbols.py, check_tree.py, apply_callgraph.py, repair_callgraph.py, gen_data_protos.py, gap_entries_scan.py, gap_entries_filter.py, Makefile, 2026-11-07…2026-11-12
+workspace: firewere\build\import-typed-final.log (local only), ghidra-typed\entries.tsv, cccheck_typed.log, 2026-11-07
+workspace: [`git\src\tools\ghidra-server\Z50FullExport.java`](../scripts/server/Z50FullExport.java), Z50MmioFlow.java; emulator\docs\server-research\mmio_flow.jsonl, 2026-11-05
+workspace: [`git\src\tools\ghidra\Z50Export.java`](../scripts/targeted/Z50Export.java), Z50Inspect.java, *-targets.txt; [`emulator\tools\eg_atlas.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/eg_atlas.py), eg_query.py, 2026-11-05
+workspace: [`firewere\docs\AI-NAVIGATION-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/AI-NAVIGATION-RU.md), TREE-MAP.md, TYPING-B1-RU.md, 2026-11-09

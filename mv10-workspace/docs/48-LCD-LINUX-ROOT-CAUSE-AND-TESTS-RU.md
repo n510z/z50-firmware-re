@@ -8,7 +8,7 @@
 (`eg1630_026000.bi`, база 0x10020000), **[SDK]** вендорский SDK/GPL-исходник на тот же IP (не железо Z50),
 **[Q]** модель QEMU, **[Г]** гипотеза.
 
-Папка раунда: `Z:\proshivka\isledovania\2026-11-24-socionext-lcd\`. Ничего не удалялось и не редактировалось
+Папка раунда: [`Z:\proshivka\isledovania\2026-11-24-socionext-lcd\`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/README.ru.md). Ничего не удалялось и не редактировалось
 вне её; прошивка и камера не трогались (камера к ПК не подключена, портов нет).
 
 ---
@@ -46,7 +46,7 @@
 7. **[SDK] Получена полная карта регистров IP дисплея JDSDISP3A** (0x20140000–0x2014FFFF) с именами полей —
    готовая основа драйвера (раздел 3).
 
-8. **[S+К] Строб при загрузке уже выполняет наш SAPP-загрузчик** (`DOM8_ASM` в `линукс\sapp\build_sapp_linux.py` —
+8. **[S+К] Строб при загрузке уже выполняет наш SAPP-загрузчик** (`DOM8_ASM` в [`линукс\sapp\build_sapp_linux.py`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/sapp/build_sapp_linux.py) —
    та же последовательность, что `FUN_1024d00c`: домен 8 вкл и изоляция → конфиг 0x2C/3 → вкл → селектор 9), и он
    же шлёт блоку `0x04287000` boot-команды 0, 1, 3 (`MBOX_ASM`; на камере зафиксировано «answered 0/1/3, status
    0x3F → 0x34»). То есть строб был, но при выключенном острове захвата — поэтому теперь первый опыт «остров 3 →
@@ -314,7 +314,7 @@ SDK RTOS (`basefw\fj\disp\src\disp.c`, `fj_disp_lcd_config`): `CLKSTOP3_LCDCK(с
 - SMP r48: ядро-1 выпускается из ROM-park `0x04008FF0` / `0x04008FF8 = 0xBABEBABE` + `sev`
   (`kernel\src\arch\arm\mach-milbeaut\z50-stages.c:434-467`) — LINUXAPP обязан оставить ядро-1 там же.
 - Состояние, в котором окажется NKA-приложение: MMU **вкл** (TTBR0 = 0x10030000, DACR 0x55555555,
-  SCTLR M=1,C=1,I=1), VBAR 0x10034140 (`mv10\evidence\z50-boot-sequence.txt`); GICD `0x04301000`,
+  SCTLR M=1,C=1,I=1), VBAR 0x10034140 ([`mv10\evidence\z50-boot-sequence.txt`](../evidence/z50-boot-sequence.txt)); GICD `0x04301000`,
   GICC `0x04302000` (CBAR 0x04300000); MPIDR `0x80000F00/01`, ACTLR 0x6040, NSACR 0, CPACR 0 [К].
 - В T-Kernel 2.0/SMP **нет** `tk_loc_cpu/tk_unl_cpu`; `tk_dis_dsp` действует только на своём ядре. Второе
   ядро можно остановить только обработчиком прерывания (`tk_def_int` + SGI на ядро-1) — **не проверено**.

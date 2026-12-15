@@ -30,7 +30,7 @@
 
 ### 2.2 Правка (S161)
 
-`emulator/emulator/prepare_z50.py`, блок «S161 LCD unit enable»: восемь регистров `0x2014N000` (N = 0…7) —
+[`emulator/emulator/prepare_z50.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/prepare_z50.py), блок «S161 LCD unit enable»: восемь регистров `0x2014N000` (N = 0…7) —
 бит 0 разрешён, значение сохраняется и читается обратно. Синхронизации кадров, прерываний или «готово»
 правка не добавляет. Сгенерированный `qemu/nikon-z50-display.c` отличается от прежнего только этими строками
 (проверено `diff`). Копии до правки: `emulator/emulator/backups/s161/`.

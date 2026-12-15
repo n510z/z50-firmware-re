@@ -1,5 +1,28 @@
 # Nikon Z50 firmware reverse engineering: container, XOR keys, module pipeline, USB debugging, T-Kernel
 
+<!-- quick-start -->
+## Проверка на ПК · Offline check
+
+| Русский | English |
+|---|---|
+| Запустите тесты контейнера на синтетических данных с Python 3.12 и NumPy. Ожидайте `Ran 18 tests` и `OK`. Камера и файл прошивки не нужны. | Run synthetic container tests with Python 3.12 and NumPy. Expect `Ran 18 tests` and `OK`. No camera or firmware file is required. |
+| Для анализа реального пакета понадобится свой файл Nikon. Для сборки XZ используйте [z50-sd-mods](https://github.com/n510z/z50-sd-mods). | Supply your own Nikon package for real data. Use [z50-sd-mods](https://github.com/n510z/z50-sd-mods) for the XZ build. |
+
+**PowerShell · из корня проекта / from the repository root**
+
+```powershell
+Set-Location tools/nikon-fw-key-tool
+py -3.12 -m pip install numpy
+py -3.12 -m unittest discover -s tests -p test_validation.py
+```
+
+**RU** · [Контейнер](docs/container-format.ru.md) · [Модули](docs/module-pipeline.ru.md) · [Ghidra](z50-ghidra/README.ru.md)
+
+**EN** · [Container](docs/container-format.md) · [Modules](docs/module-pipeline.md) · [Ghidra](z50-ghidra/README.md)
+
+[Опыты по теме / Related tests (reports in Russian)](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/README.md) · [Все 12 серий / All 12 series](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/README.md)
+<!-- /quick-start -->
+
 [Русская версия](README.ru.md)
 
 [Ghidra and function indexes](z50-ghidra/README.md)
@@ -177,19 +200,19 @@ repositories and projects listed in the Credits section.
 
 The material was assembled from a local workspace; its original paths for reference:
 
-- workspace: `Z:\proshivka\firewere\` — decompile tree (`firmware\auto`, 47k files),
+- workspace: [EG reconstruction](https://github.com/n510z/z50-firmware-reconstruction/blob/main/README.md) — decompile tree (`firmware\auto`, 47k files),
   symbol maps, tooling; `firmware\INDEX.csv` now lives in z50-ghidra as [`index/INDEX.csv`](z50-ghidra/index/INDEX.csv).
-- workspace: `Z:\proshivka\z50-work\` — stock images and the chain rebuild tool; the
+- workspace: [`z50-work`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/z50-work) — stock images and the chain rebuild tool; the
   `nikon-fw-key-tool` clone.
-- workspace: `Z:\proshivka\zf-research\` — donor firmware research (unpacked Z6/Z8/Z9
+- workspace: [`zf-research`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/zf-research) — donor firmware research (unpacked Z6/Z8/Z9
   directories, stage reports — the originals of `docs/references/ZF-*`).
-- workspace: `Z:\proshivka\emulator\` — QEMU model, debug-build engine, research notes
+- workspace: [`emulator`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16) — QEMU model, debug-build engine, research notes
   (`docs\research\` — the original of `docs/references/PTP-DEBUGGER`);
-- workspace: `Z:\proshivka\mv10\` — the evidence tables (`evidence\` — the originals of
+- workspace: [`mv10`](mv10-workspace/) — the evidence tables (`evidence\` — the originals of
   [`evidence/`](evidence/)), the scripts that produced them (`tools\` — the originals of
   [`tools/evidence-tools/`](tools/evidence-tools/)) and the Socionext materials (`socionext-docs\`) used in the
   comparisons (November 2026).
-- workspace: `Z:\proshivka\git\src\tools\` — USB tools (the originals of [`tools/usb/`](tools/usb/)),
+- workspace: [`git/src/tools`](tools/usb/) — USB tools (the originals of [`tools/usb/`](tools/usb/)),
   Ghidra server recipes (now in z50-ghidra), NKA app sources.
 
 ## Update 2026-12-16

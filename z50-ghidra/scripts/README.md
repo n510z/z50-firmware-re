@@ -101,5 +101,5 @@ by [paths.py](paths.py), [merge_atlas_symbols.py](merge_atlas_symbols.py) and
 
 ## Provenance
 
-workspace: firewere\tools\*.py (scripts/ root), firewere\tools\ghidra-server\ (server/), git\src\tools\ghidra\ (targeted/), firewere\tools\arm926\ and restored copies (local/), 2026-11-05…2026-11-12
-workspace: emulator\tools\eg_atlas.py, eg_query.py, ghidra_server.ps1, 2026-11-05
+workspace: firewere\tools\*.py (scripts/ root), [`firewere\tools\ghidra-server\`](local/) (server/), [`git\src\tools\ghidra\`](targeted/) (targeted/), [`firewere\tools\arm926\`](local/) and restored copies (local/), 2026-11-05…2026-11-12
+workspace: [`emulator\tools\eg_atlas.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/eg_atlas.py), eg_query.py, ghidra_server.ps1, 2026-11-05

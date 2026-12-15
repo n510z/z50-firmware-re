@@ -138,16 +138,16 @@ gate-free — compare its value in photo and in video on the camera first, and o
 gate the writes.
 
 Verified 2026-11-02 (the camera was NOT tested):
-- `emulator/test_usb_debug_s69.py` (Unicorn, 14 tests, all passed): byte-exact rebuild;
+- [`emulator/test_usb_debug_s69.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/test_usb_debug_s69.py) (Unicorn, 14 tests, all passed): byte-exact rebuild;
   in the S57 body only the word `0x10328598` changed; the relocated table reproduces the
   161 stock records; the stock getter/lookup find the old and the new codes, the unknown
   FD01 — not; chk per the whitelists; FEE1 without a gate; FEE2 reads MMIO as words only
   and refuses with a closed gate / unaligned / foreign address; FEE0 begin/data repeat
   the shape of the stock 0x1034858a; r4–r11 and sp are preserved, the stack is 8-aligned
   at calls. External functions are stubs, USB is not modelled.
-- `emulator/photo_safety_probe.py` → reports/s69-photo-safety.json: photo_safe true,
+- [`emulator/photo_safety_probe.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/photo_safety_probe.py) → reports/s69-photo-safety.json: photo_safe true,
   QEMU boot to the checkpoint, only `0x10328598..9a` changed.
-- `emulator/s69_native_probe.py` → reports/s69-native-probe.json: in the real QEMU core
+- [`emulator/s69_native_probe.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/s69_native_probe.py) → reports/s69-native-probe.json: in the real QEMU core
   the getter returns the new table, the lookup finds all codes, `0x10172412(0x2100)` is
   called from a task without a fault (in QEMU = 0 — that is no proof about the camera),
   chk executes from the appended block, no exceptions.

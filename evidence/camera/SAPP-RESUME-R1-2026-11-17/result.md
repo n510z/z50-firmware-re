@@ -2,7 +2,7 @@
 
 [Русская версия](result.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R1-2026-11-17\RESULT-RU.md, 2026-11-17.
+> Archival document. Original: [`Z:\proshivka\mv10\evidence\camera\SAPP-RESUME-R1-2026-11-17\RESULT-RU.md`](../../../mv10-workspace/evidence/camera/SAPP-RESUME-R1-2026-11-17/RESULT-RU.md), 2026-11-17.
 
 SAPP.BIN 25a6af11…, DIAGSTG.BIN cdf3d7c6… (mv10/apps/out/sapp/resume-r1).
 LED (by verbal report): groups 1–6, then stays lit continuously.

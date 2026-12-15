@@ -2,7 +2,7 @@
 
 [English version](typing-b1.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\firewere\docs\TYPING-B1-RU.md, 2026-11-09.
+> Архивный документ. Первоисточник: [`Z:\proshivka\firewere\docs\TYPING-B1-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/TYPING-B1-RU.md), 2026-11-09.
 > Пути `tools/<имя>.py` в тексте — скрипты `scripts/<имя>.py` этого репозитория; `tools/ghidra-server/` и `tools/arm926/` — `scripts/local/`.
 
 Дата: 2026-11-09. Ярус B1 плана [GAPS-AND-IMPROVEMENT-PLAN-RU.md](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/firewere-docs/GAPS-AND-IMPROVEMENT-PLAN-RU.md) (документ не входит в репозиторий).

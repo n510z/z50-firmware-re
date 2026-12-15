@@ -295,7 +295,7 @@
 | Шаг | Команда | Что меняет | Ожидание | Риск |
 |---|---|---|---|---|
 | 1 | `python -B apps/live/pdaf_range_probe.py list --last 15` | ничего (чтение списка объектов) | ролики 2026-11-16 после `DSC_0268` (13:27–13:44) с их номерами объектов | нет |
-| 2 | из `Z:\proshivka\emulator`: `python -B tools/z50_usb/z50_fetch_object.py <номера> --out-dir reports/sro-pdaf` | ничего (скачивание) | 4–5 роликов 3840×2560 | нет |
+| 2 | из [`Z:\proshivka\emulator`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16): `python -B tools/z50_usb/z50_fetch_object.py <номера> --out-dir reports/sro-pdaf` | ничего (скачивание) | 4–5 роликов 3840×2560 | нет |
 | 3 | для каждого: `python apps/live/analysis/seam5.py F.MOV`; `python apps/live/analysis/pdaf_rowfix.py F.MOV --analyze`; `python apps/live/analysis/botcrop.py F.MOV F-bottom.png 24` | ничего (ПК) | s26: полосы нет, снизу ~7 тёмных строк; **s26-y4: полосы нет, низ чистый**; s14: одна группа 2364–2367 [Р]; i8: смотреть сдвиг кадра | нет |
 | 4 | `python -B apps/live/pdaf_range_probe.py snap og --rec`, затем в меню штатный 4K: `… snap stock4k --rec` | обычная запись 2 с | `after_stop_request_tg_lines`: какие запросы сенсора идут на стопе; кадр `0xD0395E00` | как обычная запись |
 | 5 | `… snap og-pdaf --rec --groups ram pdaf` и `… snap stock4k-pdaf --rec --groups ram pdaf`, затем `… diff A.json B.json` | обычная запись, плюс чтение нового блока `0x2006B300` | поля PdAf по режимам | чтение незнакомого блока; при зависании — батарея |
@@ -330,7 +330,7 @@
 
 Карта была отформатирована, ролики 16.11 пропали, поэтому всё снято заново. Open Gate выбран по USB без меню:
 `OGT1` в `REQ 0xD0395EC0`, затем D0A0 7 → 1 (как обработчик строки меню S136); `ACT` стал `OGT1`, TG 3780 строк.
-Перед записями — `live_layout.py`. Ролики в `emulator/reports/sro-pdaf/`, отчёты c2 в `apps/live/reports/20261120-04*`.
+Перед записями — `live_layout.py`. Ролики в [`emulator/reports/sro-pdaf/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/reports/sro-pdaf), отчёты c2 в `apps/live/reports/20261120-04*`.
 
 | Ролик | Команда `c2.py b --ref1 0xF236B000 --d0a0 2 …` | Полоса 2364–2375 (Y RMS, чистые 0,13–0,16) | Низ | Верх |
 |---|---|---|---|---|

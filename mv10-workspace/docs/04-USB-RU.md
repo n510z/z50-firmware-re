@@ -83,7 +83,7 @@
 
 ## 5. Инструменты на ПК
 
-Папка `emulator/tools/z50_usb/`:
+Папка [`emulator/tools/z50_usb/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools/z50_usb):
 
 | Скрипт | Назначение |
 |---|---|

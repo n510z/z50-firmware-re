@@ -62,5 +62,5 @@ a workspace-only dependency, not included) — [docs/dependencies.md](../docs/de
 
 ## Provenance
 
-workspace: firewere\symbols\verified.json, symbols.json, modules.json, modules-arm926.json, symbols-arm926.json, tkernel\*, 2026-11-12
-workspace: firewere\build\varargs.tsv, arm_entries.txt (entry lists), 2026-11-07…2026-11-12
+workspace: firewere\symbols\verified.json (local only), symbols.json, modules.json, modules-arm926.json, symbols-arm926.json, tkernel\*, 2026-11-12
+workspace: firewere\build\varargs.tsv (local only), arm_entries.txt (entry lists), 2026-11-07…2026-11-12
