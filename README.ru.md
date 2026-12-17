@@ -1,19 +1,24 @@
 # Реверс-инжиниринг прошивки Nikon Z50: контейнер, XOR-ключи, конвейер модулей, USB-отладка, T-Kernel
 
+[English version](README.md)
+
 <!-- quick-start -->
-## Проверка на ПК · Offline check
+**RU**  Этот проект документирует устройство пакета обновления Nikon Z50 и разбор его модулей. Начните с проверки того, как программа отличает корректные контейнеры от повреждённых.
+
+**EN**  Explore the Nikon Z50 update package and its modules. Start by testing how the parser distinguishes valid containers from damaged ones.
+
+## Проверка на ПК · Check on your PC
 
 | Русский | English |
 |---|---|
-| Запустите тесты контейнера на синтетических данных с Python 3.12 и NumPy. Ожидайте `Ran 18 tests` и `OK`. Камера и файл прошивки не нужны. | Run synthetic container tests with Python 3.12 and NumPy. Expect `Ran 18 tests` and `OK`. No camera or firmware file is required. |
-| Для анализа реального пакета понадобится свой файл Nikon. Для сборки XZ используйте [z50-sd-mods](https://github.com/n510z/z50-sd-mods). | Supply your own Nikon package for real data. Use [z50-sd-mods](https://github.com/n510z/z50-sd-mods) for the XZ build. |
+| Python 3.12 и NumPy. Тестовые контейнеры создаются на ПК. Файл Nikon и подключение USB не нужны. | Use Python 3.12 and NumPy. Tests use synthetic containers on your PC. No Nikon download or USB connection required. |
+| `CONTAINER-PASS` означает, что пройдены 18 тестов. Для разбора реальной прошивки нужен свой пакет Nikon. | `CONTAINER-PASS` confirms 18 tests. To analyse a real firmware package, supply your own Nikon file. |
 
-**PowerShell · из корня проекта / from the repository root**
+**Code → Download ZIP** · Распакуйте проект и откройте PowerShell в папке с [reproduce.py](reproduce.py). / Extract the project and open PowerShell in the folder containing [reproduce.py](reproduce.py).
 
 ```powershell
-Set-Location tools/nikon-fw-key-tool
 py -3.12 -m pip install numpy
-py -3.12 -m unittest discover -s tests -p test_validation.py
+py -3.12 -B reproduce.py
 ```
 
 **RU** · [Контейнер](docs/container-format.ru.md) · [Модули](docs/module-pipeline.ru.md) · [Ghidra](z50-ghidra/README.ru.md)
@@ -21,9 +26,8 @@ py -3.12 -m unittest discover -s tests -p test_validation.py
 **EN** · [Container](docs/container-format.md) · [Modules](docs/module-pipeline.md) · [Ghidra](z50-ghidra/README.md)
 
 [Опыты по теме / Related tests (reports in Russian)](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/README.ru.md) · [Все 12 серий / All 12 series](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/README.ru.md)
-<!-- /quick-start -->
 
-[English version](README.md)
+<!-- /quick-start -->
 
 [Ghidra и индексы функций](z50-ghidra/README.ru.md)
 
